@@ -61,9 +61,9 @@ function renderNotes(){
    <section class="ns recall ${r.rec.length?"":"isempty"}"><h2>🧠 Recall</h2><ol class="recl">${r.rec.map((x,j)=>{const l=r.rl&&r.rl[j];return `<li ${l?`data-rl="${esc(l)}"`:""}><span class="rt">${inl(x)}</span> ${l?`<button class="rlink" contenteditable="false" data-qlesson="${l}">⚡ 溫習</button>`:""}</li>`}).join("")}</ol></section>
    <section class="ns"><div class="mdb ned" data-f="notes" data-ph="喺度打字…">${md2html(r.notes)}</div></section>
    <section class="ns sumry ${r.sum?"":"isempty"}"><h2>🔑 Summary</h2><div class="mdb ned" data-f="sum" data-ph="寫低重點…">${md2html(r.sum||"")}</div></section>
-   ${r.mcq.length?`<section class="ns"><h2>✅ MCQ 練習 (${r.mcq.length})</h2><div id="mcqbox"><button class="b" data-mcqstart="${r.id}">開始練習</button>${V2.mcq[r.id]?`<span class="small"> 上次：${V2.mcq[r.id].s}/${V2.mcq[r.id].n}</span>`:""}</div></section>`:""}
+   ${r.mcq.length||chapTopics2(r).length?`<section class="ns"><h2>✅ MC</h2><div class="small" style="margin-bottom:8px">先合埋 note，用英文講 3 個重點，再做 MC。</div><div id="mcqbox"><button class="b" ${r.mcq.length?`data-mcqstart="${r.id}"`:`data-rv="mc" data-nid="${esc(r.id)}"`}>開始 MC</button>${V2.mcq[r.id]?`<span class="small"> 上次：${V2.mcq[r.id].s}/${V2.mcq[r.id].n}</span>`:""}</div></section>`:""}
    ${ls.length?`<section class="ns"><h2>🎯 課堂</h2>${ls.map(n=>`<button class="nbr" data-lesson="${esc(n.x.l.id)}"><i class="sti s${LV.st.done[n.x.l.id]?3:0}"></i><span class="tt">${esc(n.x.l.title)}</span></button>`).join("")}</section>`:""}
-   <div class="acts"><button class="b ${rd?"g":""}" data-nread="${esc(r.id)}">${rd?"✓ 已睇":"標記已睇"}</button></div>
+   <div class="acts"><button class="b ${rd?"g":""}" data-nread="${esc(r.id)}">${rd?"✓ 已睇":"標記已睇"}</button><span class="small" id="rvline">${rvText(r)}</span></div>
    <div class="pn">${i>0?`<button class="b g" data-nles="${esc(L[i-1].id)}">← ${esc(L[i-1].t)}</button>`:"<span></span>"}${i<L.length-1?`<button class="b" data-nles="${esc(L[i+1].id)}">${esc(L[i+1].t)} →</button>`:""}</div></article>`;
   const hs=()=>[...box.querySelectorAll("[data-f=notes] .nh,[data-f=notes] h2,[data-f=notes] h3")],toc=box.querySelector(".ntoc");
   toc.ontoggle=()=>{toc.lastElementChild.innerHTML=hs().map((h,j)=>`<button data-j="${j}" class="${h.tagName==="H2"?"":"sub"}">${esc(h.textContent)}</button>`).join("")};
@@ -71,13 +71,13 @@ function renderNotes(){
   window.scrollTo({top:0})}
 function mcqRun(id){const r=ND().find(x=>x.id===id);let qi=0,score=0;const box=$("#mcqbox");
   const show1=()=>{const q=r.mcq[qi];box.innerHTML=`<div class="small">${qi+1} / ${r.mcq.length}</div><div class="mq">${inl(q.q)}</div>`+Object.entries(q.o).map(([k,v],j)=>`<button class="opt" data-n="${j+1}" data-ok="${k===q.a?1:0}" data-k="${k}">${k}. ${inl(v)}</button>`).join("")+`<div id="mfb"></div>`;
-    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="1")x.classList.add("right")});const ok=b.dataset.ok==="1";if(ok)score++;else b.classList.add("wrong");
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="1")x.classList.add("right")});const ok=b.dataset.ok==="1";if(ok)score++;else b.classList.add("wrong");missUpd([{t:"mcq",m:q}],[ok]);v2save();
       $("#mfb").innerHTML=`<div class="${ok?"fbok":"fbno"}">${ok?"✅ Correct":"❌ Correct answer: "+q.a}${q.why?`<div class="small why1">${inl(q.why)}</div>`:""}${q.zh?`<div class="small why1">💡 ${inl(q.zh)}</div>`:""}</div><button class="b" id="mnext">${qi<r.mcq.length-1?"Next":"Finish"}</button>`;$("#mnext").onclick=()=>{qi++;qi<r.mcq.length?show1():fin()}})};
   const fin=()=>{V2.mcq[r.id]={s:score,n:r.mcq.length,t:Date.now()};v2save();box.innerHTML=`<div class="done-screen"><h2>${score} / ${r.mcq.length}</h2><div class="say">${score/r.mcq.length>=.8?"Great!":"Review the notes and try again."}</div><button class="b" data-mcqstart="${r.id}">再做一次</button></div>`};show1()}
 document.addEventListener("click",e=>{
   const l=e.target.closest("[data-nles]");if(l){nLesson=l.dataset.nles;if(view!=="notes")show("notes");else renderNotes();return}
   if(e.target.closest("[data-nback]")){nLesson=null;show("learn");return}
-  const rd=e.target.closest("[data-nread]");if(rd){const k="n:"+rd.dataset.nread;if(V2.noted[k])delete V2.noted[k];else V2.noted[k]=Date.now();v2save();rd.textContent=V2.noted[k]?"✓ 已睇":"標記已睇";rd.classList.toggle("g",!!V2.noted[k]);return}
+  const rd=e.target.closest("[data-nread]");if(rd){const k="n:"+rd.dataset.nread;if(V2.noted[k])delete V2.noted[k];else V2.noted[k]=Date.now();v2save();rd.textContent=V2.noted[k]?"✓ 已睇":"標記已睇";rd.classList.toggle("g",!!V2.noted[k]);$("#rvline").textContent=rvText(ND().find(x=>x.id===rd.dataset.nread));return}
   const ql=e.target.closest("[data-qlesson]");if(ql){startLesson(ql.dataset.qlesson);return}
   const m=e.target.closest("[data-mcqstart]");if(m){mcqRun(m.dataset.mcqstart)}});
 

@@ -42,8 +42,8 @@ const isNew=c=>!srs[c._k];
 function save(){try{localStorage.setItem("cadetSRS",JSON.stringify(srs))}catch(e){}try{localStorage.setItem("cadetCards",JSON.stringify(store));localStorage.setItem("cadetDaily",JSON.stringify(daily))}catch(e){}}
 
 /* ---------- V2：已讀 note、自訂編輯（topic／card 改、刪、新增）— 會同步 ---------- */
-let V2={skip:{},noted:{},edits:{topics:{},cards:{},del:{},add:[],notes:{}}};
-try{const x=JSON.parse(localStorage.getItem("cadetV2")||"null");if(x){V2.mcq=x.mcq||{};V2.noted=x.noted||{};V2.skip=x.skip||{};V2.edits=Object.assign(V2.edits,x.edits||{})}}catch(e){}
+let V2={skip:{},noted:{},rv:{},miss:{},edits:{topics:{},cards:{},del:{},add:[],notes:{}}};
+try{const x=JSON.parse(localStorage.getItem("cadetV2")||"null");if(x){V2.mcq=x.mcq||{};V2.rv=x.rv||{};V2.miss=x.miss||{};V2.noted=x.noted||{};V2.skip=x.skip||{};V2.edits=Object.assign(V2.edits,x.edits||{})}}catch(e){}
 function v2save(){try{localStorage.setItem("cadetV2",JSON.stringify(V2))}catch(e){}save()}
 const uid=()=>"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* ---------- 穩定 card key：用題目 hash（唔再用位置 index），加減 card 唔會令進度錯位 ---------- */
