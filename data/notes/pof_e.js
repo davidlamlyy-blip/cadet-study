@@ -23,7 +23,7 @@ notes:`## 1. Mach number 同 speed of sound
 - Wing 上面 airflow 比 free stream 快（尤其 camber 位）。**Mcrit** ＝ 令 wing 上**最快一點剛好 M = 1** 時嘅 **free-stream Mach**；呢個時候 aircraft 本身仲係 subsonic。
 - 高過 Mcrit：wing 上面出現 **normal shock**，之後 airflow 變返 subsonic。
 - M 再加：shock **向後移**，下面都出 shock，最後 M ≈ 1 以上出 **bow wave**。
-- Shock 後面pressure急升，**boundary layer** 容易 **separation**。
+- Shock 後面 pressure 急升，**boundary layer** 容易 **separation**。
 ![Boundary layer（FAA PHAK 圖）：shock 令 boundary layer 分離，就係 buffet 同 drag 嘅來源](img/phak/boundary-layer.png)
 - 提高 Mcrit：airfoil 薄、**sweepback**、**supercritical airfoil**。
 
@@ -79,7 +79,7 @@ sum:`- **M = TAS ÷ a**，a = √(γRT) 只隨 temperature 變；高空 a 細。
 - Supercritical airfoil、area rule、vortex generators、yaw damper 都係為咗 high-speed flight 而設。`,
 mcq:[
 {q:"The local speed of sound in air depends primarily on:",o:{A:"Air pressure",B:"Air temperature",C:"Aircraft weight",D:"Air density only"},a:"B",why:"a = √(γRT), so only temperature matters.",zh:"a 只靠 temperature。"},
-{q:"Critical Mach number is the free-stream Mach number at which:",o:{A:"The aircraft first flies at M = 1",B:"A shock wave first appears at the tail",C:"Local airflow over the wing first reaches M = 1",D:"The wing stalls"},a:"C",why:"The fastest point on the wing reaches sonic speed while the aircraft is still subsonic.",zh:"fuselage未到 M1，翼面最快處先到。"},
+{q:"Critical Mach number is the free-stream Mach number at which:",o:{A:"The aircraft first flies at M = 1",B:"A shock wave first appears at the tail",C:"Local airflow over the wing first reaches M = 1",D:"The wing stalls"},a:"C",why:"The fastest point on the wing reaches sonic speed while the aircraft is still subsonic.",zh:"fuselage 未到 M1，翼面最快處先到。"},
 {q:"What mainly causes the sharp drag rise (drag divergence) near Mcrit?",o:{A:"Induced drag",B:"Skin friction",C:"Shock waves and boundary layer separation",D:"Wingtip vortices"},a:"C",why:"Energy loss through shocks and separated flow is wave drag.",zh:"Shock 同 separation 造成 wave drag。"},
 {q:"Mach tuck is caused by:",o:{A:"A forward shift of the centre of pressure",B:"A rearward shift of the centre of pressure and reduced tail effectiveness",C:"Loss of lift at the wing tip",D:"Dutch roll"},a:"B",why:"CP moves aft, giving a nose-down moment.",zh:"CP 後移 → nose-down。"},
 {q:"Which is the best fix for Mach tuck in a transport aircraft?",o:{A:"Larger rudder",B:"Higher flap setting",C:"Vortex generators on the tail only",D:"Mach trim or a trimmable horizontal stabilizer"},a:"D",why:"They provide the pitching moment needed to counter the nose-down tendency.",zh:"用 trim 抵銷 nose-down。"},

@@ -68,7 +68,7 @@ notes:`## 1. 基本電學
 - DA40：有 emergency switch，essential bus 約 **30 分鐘**（以 AFM 為準）。
 
 ## 4. Circuit breaker reset
-- 等大約 **90 秒**俾 bimetal 冷卻，只 **reset 一次**。
+- 等大約 **90 秒**俾 bimetal 冷卻，只 **reset 一次**，而且只 reset 飛行必需嘅系統。
 - 有**煙或燒焦味：唔好 reset**。
 - 可以嘅話先關咗嗰件設備。
 - 再跳 = 真故障。
@@ -101,7 +101,7 @@ notes:`## 1. Brakes
 | Dynamic | 水楔托起 tyre |
 | Reverted rubber | 鎖死 wheel，熱力生蒸氣 |
 | Viscous | 薄水層，配合光滑 surface |
-- 教材 rule of thumb：**Speed ≈ 9 × √tyre pressure (psi)**，單位 kt。呢個係 lecture 數字，標咗待驗證；考試或實機以官方資料為準。`,
+- 教材 rule of thumb：**Speed ≈ 9 × √tyre pressure (psi)**，單位 kt。呢個係 FAA 教材通用 rule of thumb，只適用 dynamic hydroplaning；實機以官方資料為準。`,
 sum:`- 細機 single disc pilot pressure；大機 multi-disc hydraulic。
 - **Fusible plug 防 tyre burst**。
 - Tricycle：刹車安全，視野好。

@@ -92,7 +92,7 @@ Cadet.add({
   T("adferr","NDB / ADF","ADF Limitations","Static、night effect、coastal refraction 等。",["Night effect（skywave）","Coastal refraction","Mountain effect","Quadrantal / dip error"],["propag","ndb","ndbrange"],"RNAV01 ch3; Ebook ch6"),
   T("homing","NDB / ADF","Homing vs Tracking","Homing 針永遠指 0 → 風令路徑彎；Tracking 加 WCA 保持 track。",["Homing 簡單低效","Tracking：圖像、intercept、maintain","需 WCA","Crosswind 令 homing 彎曲"],["ndb","thdw"],"RNAV01 ch3; Ebook ch6"),
   T("holding","NDB / ADF","Holding Pattern","等候用 racetrack：standard right turns、rate one、1 min legs。",["Rate one turn（3°/s）","ICAO 計 outbound；FAA 計 inbound","Standard 右轉","> 14000 ft 通常 1.5 min（ICAO）"],["holdentry","ndb"],"RNAV01 NDB holding slide; ICAO general", true),
-  T("holdentry","NDB / ADF","Holding Entry","按到達 heading 分 Direct、Parallel、Teardrop 三區（70° 線）。",["Direct：250°→360°→070°","Parallel：070°→180°","Teardrop：180°→250°","以 inbound=360、右轉計"],["holding"],"ICAO general (not in course notes)", true),
+  T("holdentry","NDB / ADF","Holding Entry","按到達 heading 分 Direct、Parallel、Teardrop 三區（70° 線）。",["Direct：heading 290°→360°→110°","Parallel：heading 180°→290°","Teardrop：heading 110°→180°","以 inbound = 360、右轉計；左轉就左右對調"],["holding"],"ICAO general (not in course notes)", true),
   // ===== VOR / DME
   T("vor","VOR / DME","VOR Principle","VHF 108–118 MHz；比較 reference 同 rotating phase 得 radial。",["360 radials（magnetic）","Reference + variable phase","Ident ~每 10 s","Station 非 heading-sensitive"],["cdi","vorerr","vorrange"],"Ebook Nav ch7; RNAV01"),
   T("cdi","VOR / DME","OBS, CDI, TO/FROM","OBS 設 course；CDI 示偏差；flag 示 TO / FROM。",["5 dots × 2° = 10° full scale","Needle 示 course 喺邊","TO/FROM 解決歧義","Heading 唔影響"],["vor","tofrom","hsi"],"Ebook Nav ch7; RNAV01 cockpit display"),
@@ -123,7 +123,7 @@ Cadet.add({
   T("baro","GNSS","Barometric Aiding","用 altimeter 數據當額外 satellite 範圍。",["少一粒 sat 都得","加強 RAIM","唔同於 alt = GPS alt","Altimeter 設定要啱"],["raim"],"RNAV02; Ebook ch9"),
   T("gpserr","GNSS","GPS Errors","Iono / tropo、multipath、clock、ephemeris、receiver noise。",["Iono 慢信號","Multipath 反射","Datum 差異","Interference"],["pdop","wgs84"],"RNAV02; Ebook ch9"),
   T("sps","GNSS","SPS vs PPS","SPS 民用 C/A (L1)；PPS 軍用 P code (L1+L2)。",["SA 2000 年關","Ebook typical: C/A ~29 m","Slides: SPS ±30 m / PPS ±6 m","DGPS ~3 m"],["gpserr","dgps"],"RNAV02 slide; Ebook ch9", true),
-  T("wgs84","GNSS","WGS 84 Datum","GPS 同 ICAO 都用 WGS 84；其他 datum 差好遠。",["Datum 不同 → 位置偏數百 m","圖資料要核對","ICAO 採用","GLONASS 用 PE-90"],["gnss","gpserr"],"RNAV02; Ebook ch9"),
+  T("wgs84","GNSS","WGS 84 Datum","GPS 同 ICAO 都用 WGS 84；其他 datum 差好遠。",["Datum 不同 → 位置偏數百 m","圖資料要核對","ICAO 採用","GLONASS 用 PZ-90（又寫 PE-90）"],["gnss","gpserr"],"RNAV02; Ebook ch9"),
   T("dgps","GNSS","DGPS / GBAS","地面站量度誤差，傳修正俾飛機。",["GBAS：Precision Approach Service","GBAS Positioning Service","Accuracy ~ metres","Airport 附近"],["sps","raim"],"RNAV02; Ebook ch9"),
   T("gpshf","GNSS","GPS Human Factors","Mode error、data entry error、complacency。",["Cross-check 其他 navaid","驗證 waypoint","Current database","保持 situational awareness"],["raim"],"Ebook ch9"),
   T("rnav","GNSS","RNAV & RNP","RNAV 容許任意航點；RNP 加 on-board monitoring + alerting。",["Conventional → RNAV → RNP","Curved paths","Narrow obstacle clearance","RNAV(RNP) approach 例子"],["gnss","raim"],"RNAV02 slide; ATP ch2", true),

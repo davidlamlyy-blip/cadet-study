@@ -30,9 +30,9 @@ T("g1000haz",GG,"TAWS, SVT & Traffic Limits","全部只係情境意識，唔係 
 // ===== Piston fuel/oil =====
 T("octane","Fuel & Induction","Octane & Fuel Grades","Octane＝抗 detonation，唔係能量。",["80 紅、100 綠、100LL 藍","Jet A 無色／草黃，唔可入 piston","MOGAS 揮發性高，除非有批准","舊燃料 octane 會跌","用低 octane → detonation"],["detonation","fuelcontam","fuelinj"],P2+" / "+RB+" / "+PH,false);
 T("fuelcontam","Fuel & Induction","Fuel Contamination","最常見係水；每次飛前 drain 檢查。",["Sump／strainer／tank 都要放","用透明容器睇水同雜質","夜凍 → condensation；tank 滿啲減少","檢出水：重複放到清，搖翼","冬天水凍堵管；暖天流入 carb"],["fuelsys","fuelicing","octane"],PH+" / "+RB+" / "+P2,false);
-T("fuelfeed","Fuel & Induction","Gravity vs Pump Feed","高翼靠weight；低翼要 pump。",["Gravity：tank 高過 carb","Pump：engine-driven＋electric boost","Boost 用於 start、TO、LDG、轉 tank","Primer 直接噴入 intake manifold","Gauge 只保證 empty 準；睇 tank"],["fuelsys","fuelselector","da40fuel"],PH+" / "+RB,false);
+T("fuelfeed","Fuel & Induction","Gravity vs Pump Feed","高翼靠 gravity；低翼要 pump。",["Gravity：tank 高過 carb","Pump：engine-driven＋electric boost","Boost 用於 start、TO、LDG、轉 tank","Primer 直接噴入 intake manifold","Gauge 只保證 empty 準；睇 tank"],["fuelsys","fuelselector","da40fuel"],PH+" / "+RB,false);
 T("fuelselector","Fuel & Induction","Fuel Selector & Tank Management","揀錯 tank＝fuel starvation 常見原因。",["LEFT／RIGHT／BOTH／OFF","唔好飛乾一個 tank → 吸氣 vapour lock","轉 tank 前開 boost pump","唔好喺低altitude轉；睇 fuel pressure","注意 placard（如 level flight only）"],["fuelfeed","fuelsys","da40fuel"],PH+" / "+RB,false);
-T("fuelicing","Fuel & Induction","Fuel System Icing","燃料入面嘅水icing堵 filter。",["Free water 沉底；entrained 懸浮","icing堵 screen／strainer／filter","EGME 0.15% 抑制（FAA 資料）","Additive 唔取代 carb heat","凍住嘅 drain 要暖機庫解凍"],["fuelcontam","carbice"],PH,true);
+T("fuelicing","Fuel & Induction","Fuel System Icing","燃料入面嘅水結冰會塞住 filter。",["Free water 沉底；entrained 懸浮","冰塞住 screen／strainer／filter","EGME 0.15% 抑制（FAA 資料）","Additive 唔取代 carb heat","凍住嘅 drain 要暖機庫解凍"],["fuelcontam","carbice"],PH,true);
 T("refuel","Fuel & Induction","Refuelling & Bonding","靜電火花會點fuel氣：先 bond／接地。",["先接地 aircraft，再開 cap","Nozzle bond 到fuselage並保持","Drum：drum→地→機→nozzle","Chamois 增靜電；唔用膠桶","engine同 ignition 要關"],["fuelsys","octane"],PH+" / "+RB,false);
 T("mixcons","Fuel & Induction","Rich/Lean Consequences & ICO","微 rich 冷卻缸；太 lean 高 power → detonation。",["Over-rich：低 power、火咀積碳","Over-lean 高 power：CHT 升","Power >75% 用 full rich（Robson）","巡航高過 5000 ft 通常要 lean","ICO 關機：燒淨 manifold 內混合氣"],["mixture","detonation","egtcht"],RB,true);
 T("lubfun","Oil, Cooling, Exhaust","Functions & Properties of Oil","五大功能：Lube、Cool、Clean、Seal、Protect。",["Viscosity 係最重要特性","Multigrade 例如 15W50","高溫變稀、低溫變稠","Oil cooler 帶走熱","混油短期冇事；冇油先致命"],["lube","oilprob","oilind"],RB+" / "+P2,false);
@@ -63,7 +63,7 @@ T("structforms",GF,"Airframe Forms & Rigger's Angle","Monocoque／externally bra
 T("deiceboots",GI,"Anti-ice vs De-ice & Boots","Anti-ice 防止；de-ice 去除。",["Boot 由 pneumatic 脹開打碎冰","Bridging 喺現代 boots 不存在（PHAK）","可一見冰就 cycle","睇 suction／pneumatic gauge","保護：前緣、pitot、vent、風擋、prop"],["thermalai","pneu","pitotstatic"],PH,false);
 T("thermalai",GI,"Thermal & TKS Anti-ice","Bleed air 或電熱；TKS 流出防凍液。",["Turbine：compressor bleed air 熱前緣","ThermaWing：電熱 graphite foil","TKS：細孔流出 antifreeze","入冰前先開","唔係長時間飛冰設計"],["deiceboots","pneuuse","propai"],PH,false);
 T("propai",GI,"Prop, Windscreen & Pitot Heat","Alcohol 或電加熱。",["Prop：alcohol 沿葉前緣；或電 boot","Boot 一葉唔熱 → 不平衡震動","Windscreen 電熱：只可飛行中用","可令 compass 偏差達 40°","Pitot heat：power-on 燈＋ammeter"],["deiceboots","pitotstatic","compass"],PH+" / "+AT,false);
-T("icebasic",GI,"Fuel & Induction Ice Links","icing唔止翼：carb、fuel、pitot 都有。",["Carb ice：venturi 降溫","Fuel ice：水icing堵 filter","Pitot ice：IAS 錯","Alternate air／static source 備用","入冰前檢查系統"],["carbice","fuelicing","blockage"],PH,false);
+T("icebasic",GI,"Fuel & Induction Ice Links","icing唔止翼：carb、fuel、pitot 都有。",["Carb ice：venturi 降溫","Fuel ice：水結冰塞 filter","Pitot ice：IAS 錯","Alternate air／static source 備用","入冰前檢查系統"],["carbice","fuelicing","blockage"],PH,false);
 
 // ===== Oxygen / pressure =====
 T("o2req",GO,"Oxygen Requirements & Hypoxia","altitude越高氧分壓越低。",["FAA 例子：12,500–14,000 ft 超 30 分鐘","14,000 ft 以上持續用","15,000 ft 以上所有乘員要有","日間 10,000 ft、夜間 5,000 ft 建議用（PHAK）","CASA／HK CAD 數字唔同，需核對"],["o2types","decomp","pressurisation"],PH+" ch7",true);
@@ -79,7 +79,7 @@ T("cabinheat","Pneumatic & Pressurisation","Cabin Heating Types","Exhaust muff�
 T("altsetting","Instruments","Altimeter Settings & Errors","設定錯就讀數錯；temperature影響 true altitude。",["QNH／STD 29.92 inHg／1013 hPa","設定偏高 → 讀數偏高","約 1,000 ft 對 1 inHg（ATP）","冷於 standard → true 低過 indicated","地面誤差 >75 ft（FAA）需存疑"],["altvsi","pitotstatic","asi"],AT+" ch2",true);
 T("machmeter","Instruments","Machmeter & Air Data","Mach＝speed／聲速，用 pitot＋static。",["IAS 只喺海平面標準一致","TAS 高空通常高過 IAS","Machmeter 經 altimeter 機件修正","Jet 常有三套 pitot-static","Aux 系統供非飛行instrument"],["asi","pitotstatic","g1000adc"],AT+" ch2",false);
 T("stallwarn","Instruments","Stall Warning","飛機快stall時發聲。",["DA40：吸力 orifice 喺左翼前緣","高過stall約 5–10 kt 響","越近越大聲","Orifice 有紅圈標記","Preflight 要測試（按 AFM）"],["blockage","da40"],AF+" 7.13",false);
-T("tailwheel","Landing Gear & Brakes","Trike vs Tailwheel Handling","CG 位置決定directional stability。",["Trike：CG 喺主輪前，抗 ground loop","Trike：視野好、可大力刹車","Tailwheel：CG 喺主輪後，易 ground loop","Tailwheel 適合 unimproved field","過高落groundspeed度 → wheelbarrowing"],["gearcfg","nosegear","brakes"],PH+" / "+RB,false);
+T("tailwheel","Landing Gear & Brakes","Trike vs Tailwheel Handling","CG 位置決定directional stability。",["Trike：CG 喺主輪前，抗 ground loop","Trike：視野好、可大力刹車","Tailwheel：CG 喺主輪後，易 ground loop","Tailwheel 適合 unimproved field","著陸 speed 過高 → wheelbarrowing"],["gearcfg","nosegear","brakes"],PH+" / "+RB,false);
 
 // ===== DA40 =====
 T("da40fuel","Aircraft Types","DA40 Fuel System","Mechanical＋electric pump，selector 有安全掣。",["Standard 20 US gal／tank，LR 25 gal","Selector：LEFT／RIGHT／OFF","電動 pump：起動、TO、LDG、轉 tank","每 tank 兩條 vent（capillary＋check valve）","Gascolator 喺最低位，可 drain"],["fuelfeed","fuelselector","da40"],AF+" 7.10",false);
@@ -141,11 +141,11 @@ K("octane","Identify AVGAS colours.","80 red, 100 green, 100LL blue; Jet A is co
 K("octane","What happens if you use lower-octane fuel than recommended?","Detonation can occur, causing power loss and engine damage.","低 octane。");
 K("fuelcontam","Where do you sample fuel on preflight?","From the strainer quick drain and each tank sump into a clear container.","Drain 位置。");
 K("fuelcontam","Why keep tanks full overnight?","Less air space means less condensation and water in the tanks.","減 condensation。");
-K("fuelfeed","Why do low-wing aircraft need fuel pumps?","Tanks are below the engine so gravity cannot feed it.","低翼無weight。");
+K("fuelfeed","Why do low-wing aircraft need fuel pumps?","Tanks are below the engine so gravity cannot feed it.","低翼 gravity 供唔到油。");
 K("fuelfeed","When is the electric boost pump used?","Start, take-off, landing, tank changes and low fuel pressure.","Boost pump。");
 K("fuelselector","What is the risk of running a tank dry?","Air enters the fuel system and may cause vapour lock that is hard to clear.","Vapour lock。");
 K("fuelselector","What should you do before switching tanks?","Turn on the boost pump and monitor fuel pressure.","轉 tank。");
-K("fuelicing","Why does water in fuel matter at altitude?","It can freeze and block screens, strainers and filters.","水icing。");
+K("fuelicing","Why does water in fuel matter at altitude?","It can freeze and block screens, strainers and filters.","水結冰。");
 K("refuel","What is the bonding sequence from a drum?","Drum to ground, ground to aircraft, then nozzle or drum to aircraft before removing the cap.","接地順序。");
 K("mixcons","What are the risks of an over-lean mixture at high power?","High cylinder head temperature and detonation.","太 lean。");
 K("mixcons","Why use idle cut-off to shut down?","It burns off the fuel-air mixture so none remains in the manifold.","ICO。");
@@ -220,7 +220,7 @@ L("gfc700","gfcmodes","GFC 700 通過按掣揀 mode");
 L("g1000ela","da40elec","Load analysis 證明 DA40 電網夠用");
 L("g1000lean","mixcons","Lean assist 幫手搵 peak 避免過 lean");
 L("octane","detonation","Octane 太低 → detonation");
-L("fuelcontam","fuelicing","水污染 → icing堵 filter");
+L("fuelcontam","fuelicing","水污染 → 結冰塞 filter");
 L("fuelfeed","fuelselector","Pump 系統下要小心轉 tank");
 L("lubfun","oilprob","功能失效 → pressure／temperature異常");
 L("cowlflap","cooling","Cowl flaps 控制冷卻airflow");

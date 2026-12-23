@@ -28,7 +28,7 @@ topics:[
 {id:"perf.index",g:"Moment & CG",t:"Index Units",d:"Moment 除以固定數，數字細啲易計。",pts:["Charlie: IU = kg.mm / 100","CG(mm) = IU x 100 / weight","Bravo: moment/1000"],rel:["perf.loadsys","perf.cgcalc"],src:"CASA workbook p13; BAK"},
 {id:"perf.mac",g:"Moment & CG",t:"MAC & %MAC",d:"用 Mean Aerodynamic Chord 表達 CG。大型機用。",pts:["%MAC = (CG-LEMAC)/MAC x100","MAC = LEMAC 至 TEMAC","CG 常見 10-35% MAC"],rel:["perf.cgcalc","perf.envelope"],src:"MB01"},
 {id:"perf.cgshift",g:"Moment & CG",t:"Load to Shift",d:"搬貨令 CG 移位：移動weight x 距離 = GW x CG 變化。",pts:["w x d = GW x ΔCG","GW 唔變","d = 兩個 station 距離"],rel:["perf.cgaddremove","perf.cgcalc"],src:"BAK p371"},
-{id:"perf.cgaddremove",g:"Moment & CG",t:"Add / Remove Weight",d:"加減weight：新 CG = 新總 moment / 新總 weight。",pts:["例: 450000 N, 15.6 m +10000 N@12 m","新 CG 15.52 m = 56% MAC"],rel:["perf.cgshift","perf.ballast"],src:"MB01 MAC question; BAK p371"},
+{id:"perf.cgaddremove",g:"Moment & CG",t:"Add / Remove Weight",d:"加減weight：新 CG = 新總 moment / 新總 weight。",pts:["例: 440000 N@15.6 m +10000 N@12 m","新 CG 15.52 m = 56% MAC"],rel:["perf.cgshift","perf.ballast"],src:"MB01 MAC question; BAK p371"},
 {id:"perf.fuelburn",g:"Moment & CG",t:"CG Shift with Fuel Burn",d:"燒油會改變 CG，所以 ZFW 同 TOW 兩點都要喺 envelope 入面。",pts:["Fuel arm 通常近 CG","兩點連線 = fuel軌跡"],rel:["perf.zfwtow","perf.envelope"],src:"AAEP Alpha 6; CASA workbook"},
 // ---------- Envelope & Loading
 {id:"perf.envelope",g:"CG Envelope & Loading",t:"CG Envelope",d:"Weight vs CG 圖，限定許可範圍（前限、後限、MTOW）。",pts:["前限隨 weight 變","後限常固定","出界 = 唔准飛"],rel:["perf.cgcalc","perf.zfwtow","perf.fwdcg","perf.aftcg"],src:"MB01; C172S POH s2/s6; DA40 AFM s2"},

@@ -100,7 +100,7 @@ notes:`## 1. Airfoil 術語 (Terminology)
 
 ## 6. Washout 同 stall strip
 - **Washout**：wingtip 嘅 incidence 細過 root → tip 嘅 AoA 細啲 → **root 先 stall**。
-- **Stall strip**：喺 root LE 加細楔，令呢度早啲 stall（例如 C172 類輕型機）。
+- **Stall strip**：喺 root LE 加細楔，令呢度早啲 stall（例如 DA40）。
 - 好處：stall 時 tip 仍然未 stall，**aileron 仍有效**，nose 下垂易 recover。
 - Swept wing 因為 tip stall 風險，常配 washout 或其他裝置。
 ![Lift／drag 對 AoA（FAA PHAK 圖）：CL max 之後 airflow separation → stall](img/phak/lift-drag-curve.png)`,
@@ -132,7 +132,7 @@ notes:`## 1. Drag 概覽
 | 種類 | 來源 | 減法 |
 | Form (pressure) drag | 形狀、frontal area、separation | streamlining |
 | Skin friction | surface 粗糙、viscosity | 光滑 surface、清潔 |
-| Interference | 部件交界（wing root、strut）airflow互相干擾 | fairings |
+| Interference | 部件交界（wing root、strut）airflow 互相干擾 | fairings |
 - 注意：放 landing gear、flaps、開 canopy 都加 parasite drag。
 
 ## 3. Induced drag 同 wingtip vortices
@@ -163,7 +163,7 @@ notes:`## 1. Drag 概覽
 
 ## 7. 面試要記
 - 先講「兩大類」，再講點受 speed 影響。
-- 低過 minimum drag speed 屬「back of the power curve」：加 speed 反而減 drag。`,
+- 低過 minimum drag speed：加 speed 反而減 drag。Prop 機講「back of the power curve」就用 min power speed 做界，比 min drag speed 更慢。`,
 sum:`- **Total drag = parasite + induced**；parasite ∝ **V²**，induced ∝ **1/V²**。
 - Parasite 包括 **form、skin friction、interference**；用 fairings 減 interference。
 - **Induced drag** 由 **wingtip vortices → downwash** 造成；低速、重、大 AoA 最大。

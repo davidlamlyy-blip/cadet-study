@@ -103,8 +103,8 @@ Cadet.course({key:"agk",name:"Aircraft General Knowledge",emoji:"⚙️",color:"
   {t:"mcq",q:"A 28 V bus supplies 10 A. The power is:",opts:["280 W","38 W","2.8 W"],a:0,why:"P = V × I = 28 × 10."},
   {t:"teach",title:"C172SP",say:"<b>28 V DC</b>、belt-driven <b>60 A alternator</b>、<b>24 V battery</b>。Avionics master 隔離 transient。",viz:{k:"agk",t:"C172SP DC System"}},
   {t:"tf",q:"The avionics master protects electronics from transients, such as during start.",a:true,why:"It isolates the avionics bus."},
-  {t:"teach",title:"Alternator 壞咗",say:"靠 battery → <b>shed load、盡快落地</b>。CB：等 <b>90 秒</b>，只 reset <b>一次</b>，有煙唔 reset。"},
-  {t:"mcq",q:"What is the circuit breaker rule?",opts:["Wait about 90 s and reset once if no smoke","Reset repeatedly until it holds","Never touch it in flight under any condition"],a:0,why:"A second trip means a real fault."},
+  {t:"teach",title:"Alternator 壞咗",say:"靠 battery → <b>shed load、盡快落地</b>。CB：等 <b>90 秒</b>，只 reset 必需系統 <b>一次</b>，有煙唔 reset。"},
+  {t:"mcq",q:"What is the circuit breaker rule?",opts:["If essential and no smoke, wait about 90 s and reset once","Reset repeatedly until it holds","Never touch it in flight under any condition"],a:0,why:"A second trip means a real fault."},
   {t:"mcq",q:"Ammeter shows excessive charge on the C172SP. You:",opts:["Turn the alternator off and land soon","Turn the battery off","Add more electrical load"],a:0,why:"Keep BAT on, shed load and land as soon as practical."}
  ]},
  {id:"agk-2-3",title:"Gear 同 hydroplaning",icon:"🛞",topic:"agk.brakes",topics:["agk.brakes","agk.gearcfg","agk.hydroplane"],steps:[
@@ -146,7 +146,7 @@ Cadet.course({key:"agk",name:"Aircraft General Knowledge",emoji:"⚙️",color:"
   {t:"order",q:"Put the AFCS flow in order",items:["Sensors measure","Computers analyse","Outputs move the surfaces","Feedback compares the result"],why:"It is a closed loop."},
   {t:"teach",title:"FD 同 AP",say:"<b>FD</b> 只顯示 command bar，<b>唔控制飛機</b>。<b>AP</b> 先至郁 control surfaces。冇 guidance 時 AP 入 basic mode。"},
   {t:"tf",q:"A flight director moves the control surfaces.",a:false,why:"It only shows commands."},
-  {t:"teach",title:"FMA",say:"<b>綠 = active；藍 = armed</b>。每次改 mode 都要讀 FMA。"},
+  {t:"teach",title:"FMA",say:"Airbus：綠 = active；藍 = armed（Boeing armed 用白色）。每次改 mode 都要讀 FMA。"},
   {t:"mcq",q:"Why check the FMA after a mode change?",opts:["It shows what the aircraft is actually doing","It sets the fuel load","It tests the magnetos"],a:0,why:"The FMA confirms the active modes."},
   {t:"mcq",q:"Green on the FMA means:",opts:["Active","Armed","Failed"],a:0,why:"Blue means armed."}
  ]},
@@ -175,7 +175,7 @@ Cadet.course({key:"agk",name:"Aircraft General Knowledge",emoji:"⚙️",color:"
   {t:"match",q:"Match the alert with the response",pairs:[["Warning","Immediate action"],["Caution","Action soon"],["Advisory","When convenient"]]},
   {t:"teach",title:"GPWS 同 EGPWS",say:"GPWS 靠 <b>radio altimeter</b>，睇唔到前面。<b>EGPWS 加 look-ahead terrain</b>。"},
   {t:"mcq",q:"Which adds a look-ahead terrain function?",opts:["EGPWS","Basic GPWS","Yaw damper"],a:0,why:"Basic GPWS cannot see ahead."},
-  {t:"teach",title:"TCAS",say:"<b>TA</b>（約 40 秒）：「Traffic」，冇動作指令。<b>RA</b>（約 25 秒）：「Climb」／「Descend」。"},
+  {t:"teach",title:"TCAS",say:"<b>TA</b>（約 20–48 秒）：「Traffic」，冇動作指令。<b>RA</b>（約 15–35 秒）：「Climb」／「Descend」。"},
   {t:"match",q:"Match the TCAS symbol",pairs:[["Open diamond","Other traffic"],["Solid diamond","Proximate"],["Amber circle","TA"],["Red square","RA"]]},
   {t:"tf",q:"A TCAS RA gives a vertical manoeuvre.",a:true,why:"A TA gives no manoeuvre."},
   {t:"teach",title:"Windshear escape",say:"<b>AP off、TO/GA、max thrust、wings level、pitch 約 15°、收 speedbrakes、唔郁 gear 同 flap</b>。"},

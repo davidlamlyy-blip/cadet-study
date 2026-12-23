@@ -33,11 +33,11 @@ const TP=[
 ["agk.carb","fi","Carburettor","Venturi 低壓抽油；throttle 控量、mixture 控比。",["Throttle ＝ butterfly valve","Mixture ＝ needle","Float chamber 控油面","Venturi 引致降溫"],["agk.carbice","agk.mixture"],S1+" / "+S2],
 ["agk.carbice","fi","Carburettor Icing","三種：induction、fuel evaporation、throttle ice。",["Venturi 冷卻 → icing","可喺 OAT 高時發生","RPM 跌、rough"],["agk.carb","agk.carbheat"],S2+" / "+RB],
 ["agk.carbheat","fi","Carburettor Heat","用熱空氣融冰，但會令 power 少啲。",["Hot air 繞過 air filter","RPM 先跌後升＝有冰","C172SP 係 fuel injected → 冇 carb heat"],["agk.carbice","agk.altair"],S2+" / "+C172],
-["agk.fuelinj","fi","Fuel Injection","Pump、control unit、distributor、nozzle。",["優：少 icing、反應快","優：分trim均、易冷啟動","缺：熱機難起動","缺：vapour lock"],["agk.carb","agk.mixture","agk.c172sp"],S1+" / "+FC],
+["agk.fuelinj","fi","Fuel Injection","Pump、control unit、distributor、nozzle。",["優：少 icing、反應快","優：分配平均、易冷啟動","缺：熱機難起動","缺：vapour lock"],["agk.carb","agk.mixture","agk.c172sp"],S1+" / "+FC],
 ["agk.mixture","fi","Mixture & Leaning","混合比；巡航 lean、落降前 rich。",["Rich：冷卻較好","Lean：慳油、EGT 升","DA40 lean assist：peak 後 enrich −100","落降前 rich；高 density altitude 跟 POH"],["agk.egtcht","agk.carb","agk.fuelinj"],FC+" / "+C172],
 ["agk.altair","fi","Alternate Air","Air filter 塞咗，開 door 吸機艙空氣。",["C172SP：spring-loaded door","全throttle約失 10% power","DA40：手動 lever","MAP 突降時用"],["agk.carbheat","agk.fuelinj"],C172+" / "+DA],
 ["agk.egtcht","fi","EGT vs CHT","EGT＝exhaust gas temperature；CHT＝cylinder head temperature。",["EGT 準確反映混合比","CHT 反映 power stroke 熱量","DA40 CHT max 500°F"],["agk.mixture","agk.cooling"],S2+" / "+DA],
-["agk.boost","fi","Supercharger vs Turbocharger","加壓進氣令高空保持 manifold pressure。",["Super：齒輪由 engine 驅動","Turbo：排氣驅動 turbine","Wastegate 控 boost","落 MAP 計睇"],["agk.critalt","agk.mapcsp"],S4],
+["agk.boost","fi","Supercharger vs Turbocharger","加壓進氣令高空保持 manifold pressure。",["Super：齒輪由 engine 驅動","Turbo：排氣驅動 turbine","Wastegate 控 boost","睇 MAP 錶知 boost"],["agk.critalt","agk.mapcsp"],S4],
 ["agk.critalt","fi","Rated vs Critical Altitude","Turbo 擎維持 MAP 嘅最高altitude。",["Rated power：最大連續 power","Rated altitude＝full throttle height","Critical alt：以上 MAP 維持唔到","空氣density隨altitude跌"],["agk.boost"],S4],
 
 ["agk.lube","oc","Lubrication System","減摩、冷卻、清潔、密封。",["Oil tank、pump、filter、cooler","Pressure relief valve","Cooler bypass","Scavenge pump（dry sump）"],["agk.oilind","agk.cooling"],S2+" / "+RB],
@@ -66,7 +66,7 @@ const TP=[
 
 ["agk.brayton","gt","Brayton Cycle","連續燃燒：Intake→Compress→Burn→Expand。",["比 Otto 連續 power","Power-to-weight 高","T = m(Vj − Vi)","Newton 2nd／3rd law"],["agk.turbtypes","agk.compressor","agk.turbine"],S6],
 ["agk.turbtypes","gt","Turbine Engine Types","Turbojet／turbofan／turboprop／turboshaft。",["Fan 加thrust（bypass）","Turboprop：推 prop","Turboshaft：驅動 rotor","Cold section／hot section"],["agk.brayton","agk.spools"],S6],
-["agk.intake","gt","Intake","Divergent duct：升static pressure、airflow平順亞speed of sound。",["最少能量損失","Smooth、subsonic","GE90 static test 用特別 intake"],["agk.compressor"],S6],
+["agk.intake","gt","Intake","Divergent duct：升static pressure、airflow平順、subsonic。",["最少能量損失","Smooth、subsonic","GE90 static test 用特別 intake"],["agk.compressor"],S6],
 ["agk.compressor","gt","Compressor","Centrifugal／Axial／Compound。",["Centrifugal：夠 robust、少 surge","Axial：高效、高 ratio、易 FOD","每 stage ratio ~1.1–1.2:1","Compound＝兩者結合"],["agk.intake","agk.combustor","agk.spools"],S6,true],
 ["agk.combustor","gt","Combustor","Can／annular；diffuser 降速增壓。",["Diffuser：全 engine 最高壓","Fuel nozzle：約 15:1 stoichiometric（lecture）","Igniter：起動；惡劣天氣可 continuous ignition","Primary／dilution／cooling air"],["agk.compressor","agk.turbine"],S6],
 ["agk.turbine","gt","Turbine","抽取熱氣能量驅動 compressor。",["Impulse：像水車","Reaction：氣動lift","NGV 導向","同 compressor 同軸"],["agk.combustor","agk.turbcool","agk.brayton"],S6],
@@ -87,7 +87,7 @@ const TP=[
 ["agk.elecback","el","Backup Power","Emer gen（hyd 驅動）／RAT／battery。",["Gen 全失 → emergency config","RAT 隨speed變","Battery 40 Ah only ESS bus","Static inverter DC → AC"],["agk.acairliner","agk.hydsource"],S7],
 
 ["agk.hydprin","hy","Hydraulic Principles","液體不可壓縮；Pascal：pressure平均傳遞。",["P = F / A","F = P × A","Force × distance 守恆","細 area 行得遠"],["agk.hydparts","agk.brakes"],S7+" / "+S8],
-["agk.hydfluid","hy","Hydraulic Fluid","Mineral（MIL-5606）／Skydrol。",["低黏度、不燃、低凝點","唔可以混用","Skydrol：phosphate-ester、防火","配 butyl 類 seal"],["agk.hydparts"],S8],
+["agk.hydfluid","hy","Hydraulic Fluid","Mineral（MIL-5606）／Skydrol。",["理想：低黏度、難燃、低凝點","唔可以混用","Skydrol：phosphate-ester、防火","配 butyl 類 seal"],["agk.hydparts"],S8],
 ["agk.hydparts","hy","Hydraulic Components","Reservoir、pump、filter、accumulator。",["Filter bypass pop-up indicator","Pump 後有 pressure sensor","Actuator：single／double acting","Hydraulic motor"],["agk.hydprin","agk.accum","agk.hydvalves"],S7+" / "+S8],
 ["agk.hydvalves","hy","Hydraulic Valves","Check、relief、selector valve。",["Check：單向","Relief：限壓回 reservoir","Selector：揀流向"],["agk.hydparts"],S8],
 ["agk.accum","hy","Accumulator","氮氣＋油；穩壓、緊急pressure、停車 brake。",["Floating piston","減輕pressure波動","Pump fail → 儲備","檢查 charge 要先洩壓"],["agk.hydparts","agk.hydsource"],S8],
@@ -289,7 +289,7 @@ K("agk.csu2","Describe the second force pair in a governor.","Speeder spring pus
 K("agk.csu2","What happens in an overspeed condition?","Flyweights fly outward, lift the pilot valve, oil flows to the hub, pitch coarsens, RPM falls.","過速 → coarse。");
 K("agk.csu2","What happens if the prop lever is moved forward?","Speeder spring tension increases, valve moves down, oil drains from the hub, pitch fines and RPM rises.","Lever 前 → RPM 升。");
 K("agk.mapcsp","Why use MAP with a constant speed prop?","RPM is held by the governor so cannot show power; manifold pressure shows engine power.","RPM 固定。");
-K("agk.mapcsp","What does MAP measure?","Absolute pressure in the induction manifold just before the inlet valves, in inches of mercury.","進pressure。");
+K("agk.mapcsp","What does MAP measure?","Absolute pressure in the induction manifold just before the inlet valves, in inches of mercury.","進氣壓力。");
 K("agk.proploss","Where do blades go with oil loss on a single-engine CSP?","To fine pitch (high RPM) as spring and twisting moment are no longer opposed; control RPM with throttle.","失油 → fine。");
 K("agk.proploss","What happens on loss of oil in a DA40?","The governor sets the finest pitch, giving high RPM; regulate RPM with throttle and avoid exceeding 2700 RPM.","DA40 失油。");
 K("agk.feather","What is feathering?","Blades rotate to almost 90 degrees so the leading edge faces the airflow, giving minimum drag.","葉近 90°。");

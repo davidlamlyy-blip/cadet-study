@@ -36,8 +36,8 @@ notes:`## 1. Static vs Dynamic stability
 - CG 一定要喺 **POH／AFM 限制範圍**內，前後限都係。
 
 ## 5. Lateral stability (Roll)
-- 目標：被擾動 roll 之後，wing自動回到水平。
-- **Dihedral**：wing向上斜。Sideslip 時低嗰邊 wing AoA 較大 → lift 多 → 把 wing 抬返。
+- 目標：被擾動 roll 之後，wing 自動回到水平。
+- **Dihedral**：wing 向上斜。Sideslip 時低嗰邊 wing AoA 較大 → lift 多 → 把 wing 抬返。
 - **Sweepback**：產生 dihedral effect。
 - **High wing／keel effect**：fuselage 喺 wing 下面似 keel，sideslip 時把 longitudinal axis 轉入 relative wind；CG 低過 wing 有 pendulum effect。Low wing 通常要多啲 dihedral。
 
@@ -94,7 +94,7 @@ notes:`## 1. Forces in a turn
 ## 3. Balanced turn: slip & skid
 - Ball 喺中間 ＝ **balanced (coordinated)**。
 | 狀況 | Ball | 原因 | 處理 |
-| Slip | 偏向 turn 內側 | Bank 多過該 rate 所需 | 減 bank 或加外側 rudder 修正 |
+| Slip | 偏向 turn 內側 | Bank 多過該 rate 所需 | 減 bank，或加 turn 內側 rudder（step on the ball） |
 | Skid | 偏向 turn 外側 | Rate 多過該 bank 所需（rudder 過多） | 減 rudder |
 - 口訣「**Step on the ball**」：踩 ball 偏向嗰邊 rudder。
 - 低速 skidding 或 slipping turn 同 stall／spin 有關，要小心。
@@ -113,7 +113,7 @@ notes:`## 1. Forces in a turn
 
 ## 6. Manoeuvring speed VA
 - **VA ＝ 以下單一舵面全偏轉一次，機先 stall，再超 limit load factor**（stall 係保護）。
-- 教材話舊輕機 VA 約 1.7 × Vs（待驗證），以 POH 為準；weight 輕 → VA 降。
+- 理論 VA ≈ Vs × √n limit：normal category n = 3.8，即約 1.95 × Vs；教材寫舊輕機約 1.7 × Vs。以 POH 為準；weight 輕 → VA 降。
 - **唔保護**多軸或反覆輸入；turbulence 入面減到 VA 以下。
 
 ## 7. V-g diagram & Limit/Ultimate load

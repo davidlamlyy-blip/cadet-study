@@ -6,9 +6,9 @@ rl:["agk-3-1","agk-3-1","agk-3-1","agk-3-1","agk-3-1"],
 notes:`## 1. Warning classes
 | Level | 顏色 | 行動 |
 | Warning | Red | 即時 |
-| Caution | Amber | 盡快 |
-| Advisory | － | 方便時 |
-- CS 25.1322：red warning、amber caution、green safe operation。
+| Caution | Amber／yellow | 盡快 |
+| Advisory | 唔用 red，亦唔好同 caution 混淆 | 方便時 |
+- CS 25.1322：red ＝ warning、amber／yellow ＝ caution；advisory 用其他顏色。
 - 通常 aural + visual。
 
 ## 2. Fire 同 yaw damper
@@ -22,8 +22,8 @@ notes:`## 1. Warning classes
 - GPWS 靠 radio altimeter，**睇唔到前面**；**EGPWS 加 look-ahead terrain** alert 同 display。
 
 ## 4. TCAS
-- **TA**（約 40 秒前）：「Traffic」，**唔指令動作**。
-- **RA**（約 25 秒前）：「Climb」／「Descend」，**vertical manoeuvre**。
+- **TA**（視 altitude，約 20–48 秒前）：「Traffic」，**唔指令動作**。
+- **RA**（視 altitude，約 15–35 秒前）：「Climb」／「Descend」，**vertical manoeuvre**。
 - 解除：「Clear of Conflict」。
 | Symbol | 意思 |
 | 白色空心 diamond | Other traffic |

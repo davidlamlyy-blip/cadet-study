@@ -74,7 +74,7 @@ T("adfintercept","NDB / ADF","ADF Intercept In / Outbound","保持 intercept HDG
 T("adfstn","NDB / ADF","NDB Station Passage","接近時 needle 愈敏感；掠過時由前掃到後。",["近站穩定 heading","正上方：急速轉 180","旁邊過：慢慢跌","Needle 過 090／270 = abeam"],["ndb","adfintercept"],"Ebook Nav ch6"),
 T("nightfx","NDB / ADF","Night Effect (Sky Wave)","Ground wave + sky wave 混合，夜間／日出日落 needle 飄。",["Ionosphere 日 ~30 mi、夜 ~200 mi","加 power 都冇用","Locator 低功率較少","ERSA 有 day／night range"],["propag","adferr"],"Ebook Nav ch6"),
 T("coastfx","NDB / ADF","Coastal & Terrain Effects","電波斜過海岸被折射，NDB 睇落較近海岸。",["Coastal refraction","垂直海岸最細誤差","水面 range 大；沙／山細","Mountain effect 反射"],["adferr","ndbrange"],"Ebook Nav ch6"),
-T("adfacc","NDB / ADF","Overall ADF Accuracy","喺 rated coverage 內以 ground wave 為主，約 ±5°。",["Sky wave／反射令準確度descent","Tune 錯係大風險","要識 ident","Thunderstorm 會拉 needle"],["adferr","ndbrange"],"Ebook Nav ch6"),
+T("adfacc","NDB / ADF","Overall ADF Accuracy","喺 rated coverage 內以 ground wave 為主，約 ±5°。",["Sky wave／反射令準確度下降","Tune 錯係大風險","要識 ident","Thunderstorm 會拉 needle"],["adferr","ndbrange"],"Ebook Nav ch6"),
 T("vorsys","VOR / DME","VOR System Facts","108–118 MHz VHF，160 channels，ident 1,020 Hz 約每 10 s。",["Reference phase（全向）","Variable phase（旋轉 1,800 rpm）","相位差 = radial","Radial = magnetic bearing from"],["vor","cdi"],"Ebook Nav ch7"),
 T("vorcmd","VOR / DME","Command OBS Setting","OBS 設成想飛嘅 track，CDI 就指向要轉嘅一邊。",["Outbound：FROM + OBS = track","Inbound：TO + OBS = track","反向飛要重設 OBS","唔 command 會反方向"],["cdi","tofrom"],"Ebook Nav ch7"),
 T("vorplot","VOR / DME","Plot a VOR Position Line","OBS 對中、FROM，讀 radial；轉 true 用 station variation。",["CDI 中 + FROM = radial","Bearing 量度喺 station","Var 用 VOR 附近","NDB 相反：用 aircraft var"],["adfplot","vorvar"],"Ebook Nav ch7; RNAV01 slide"),

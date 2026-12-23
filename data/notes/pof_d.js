@@ -27,6 +27,7 @@ notes:`## 1. Climb 嘅 forces
 ![CL、CD 同 L/D 隨 AoA 變化（FAA PHAK Fig 5-5）：best L/D 喺某個 AoA。](img/phak/lift-drag-curve.png)
 
 ## 4. Power curve 同 back of the power curve
+- 以下以 propeller 機計；jet 嘅 best endurance 約喺 min drag speed，best range 就更快。
 - **Min power speed** ≈ best **endurance**；**Min drag speed (L/Dmax)** ≈ best **range**／best glide。
 - 慢過 min power speed：想慢，反而要**更多 power**（因為 induced drag 升得快）—— 呢個區叫 **back of the power curve**（region of reverse command）。
 - 實際影響：approach 同 flare 附近，pitch 控制 speed 但 power 控制 descent；低速要預早加 power，唔好等 sink 出現先處理。
@@ -45,7 +46,7 @@ notes:`## 1. Climb 嘅 forces
 - Glide（T = 0）：**sinθ = D / W**；**最細 drag ＝ 最平 glide angle**＝ best L/D speed。
 - Weight 唔改 glide **angle／distance**，只係令 best glide speed 提高（rate 變快）。
 - Headwind 縮短 glide distance；放 flaps 同 sideslip 都加 drag，令 glide 更陡。
-- **Max range**：飛 L/Dmax speed（教材話大約 4° AoA，待驗證）；揀有 tailwind 嘅 altitude。**Max endurance**：飛最低 power 嘅 speed，piston 機低飛通常 endurance 好啲（待驗證，視機型）。`,
+- Propeller 機 **max range**：飛 L/Dmax speed（教材話大約 4° AoA，待驗證）；揀有 tailwind 嘅 altitude。**Max endurance**：飛最低 power 嘅 speed，piston 機低飛通常 endurance 好啲（待驗證，視機型）。`,
 sum:`- Climb：**T > D**，因為 **Weight 有後向分力**；**sinγ = (T − D) / W**。
 - Pitch 定 speed／AoA，power 定 rate；每個 IAS 只有一個 level pitch。
 - **Vx** ＝ 最大 angle（excess thrust），**Vy** ＝ 最大 rate（excess power）；高 altitude 兩者靠近，absolute ceiling 重合。
@@ -106,7 +107,7 @@ sum:`- 順時針 prop 單 engine：**Torque、Corkscrew slipstream、Gyroscopic 
 mcq:[
 {q:"Which of these is NOT one of the four classic left-turning tendencies?",o:{A:"Torque reaction",B:"Corkscrew slipstream",C:"Gyroscopic precession",D:"Ground effect"},a:"D",why:"The four are torque, corkscrew slipstream, gyroscopic precession and P-factor.",zh:"Ground effect 係另一個題目。"},
 {q:"Which statement about P-factor is correct for a clockwise propeller?",o:{A:"The ascending blade creates more thrust, yawing the aircraft right",B:"It is strongest at high speed and low power",C:"The descending blade has a larger AoA, shifting thrust to the right and yawing left",D:"It only exists on tailwheel aircraft"},a:"C",why:"With a high pitch attitude the descending (right) blade has more AoA and thrust.",zh:"右 blade AoA 大，thrust 偏右，nose 向左。"},
-{q:"Torque reaction causes the aircraft to:",o:{A:"Roll left (with a clockwise propeller)",B:"Roll right",C:"Pitch up",D:"Yaw right"},a:"A",why:"The fuselage reacts opposite to the propeller rotation (Newton's third law).",zh:"prop 順時針，fuselage反作用向左 roll。"},
+{q:"Torque reaction causes the aircraft to:",o:{A:"Roll left (with a clockwise propeller)",B:"Roll right",C:"Pitch up",D:"Yaw right"},a:"A",why:"The fuselage reacts opposite to the propeller rotation (Newton's third law).",zh:"prop 順時針，fuselage 反作用向左 roll。"},
 {q:"These tendencies are strongest when:",o:{A:"High speed and low power",B:"Descending with idle power",C:"Cruising at high speed",D:"High power, low airspeed and high pitch attitude"},a:"D",why:"Slipstream is tight and P-factor large at high power and low speed.",zh:"take-off／go-around 時最明顯。"},
 {q:"Gyroscopic precession means that a force applied to the propeller disc acts:",o:{A:"90° ahead in the direction of rotation",B:"At the point of application",C:"90° opposite the direction of rotation",D:"At the centre only"},a:"A",why:"Precession occurs 90° in the direction of rotation from the applied force.",zh:"力喺旋轉方向 90° 後生效。"},
 {q:"What does the pilot normally use to counter the left-turning tendencies during take-off?",o:{A:"Right rudder",B:"Left rudder",C:"Left aileron only",D:"Reduce power to idle"},a:"A",why:"Right rudder opposes the yaw to the left.",zh:"踩右 rudder。"},
@@ -117,10 +118,10 @@ mcq:[
 rec:["Ground effect 係咩？大約喺幾高會出現？","Ground effect 點影響 induced drag、lift、AoA？","Take-off 離開 ground effect 時要注意咩？","Wingtip vortices 點形成？轉向點？","邊啲條件令 wake turbulence 最強？","Approach 同 take-off 時點避開前機 wake？"],
 rl:[null,null,null,null,null,null],
 notes:`## 1. Ground effect 係咩
-- wing貼近地面（大約 **1 個 wingspan 以內**）時，地面限制 **downwash 同 wingtip vortices** 嘅發展。
-- 結果：**induced drag ↓、lift ↑**（同 AoA 下），wing有效 AoA 增加。
+- wing 貼近地面（大約 **1 個 wingspan 以內**）時，地面限制 **downwash 同 wingtip vortices** 嘅發展。
+- 結果：**induced drag ↓、lift ↑**（同 AoA 下），wing 有效 AoA 增加。
 - 越近地面效果越明顯；高過約 1 wingspan 就好細。詳細百分比數字教材未有確定 → 「待驗證」，唔好硬記。
-- Low-wing 機通常比 high-wing 機感覺更明顯，因為wing更近地面。
+- Low-wing 機通常比 high-wing 機感覺更明顯，因為 wing 更近地面。
 
 ## 2. 點樣影響 flare 同 landing
 - Flare 入 ground effect：飛機會**floating**，因為 drag 低、lift 多，speed 降得慢。
@@ -134,7 +135,7 @@ notes:`## 1. Ground effect 係咩
 
 ## 4. Wingtip vortices
 - Wing 下面高 pressure、上面低 pressure → 喺 wingtip 附近空氣由下向上漏 → 形成旋轉嘅 **vortices**。
-- 由飛機後面睇：**右翼 vortex 逆時針、左翼順時針**，即係喺兩 vortex 之間向下、向外旋轉。
+- 由飛機後面睇：**右翼 vortex 逆時針、左翼順時針**，即係兩個 vortex 之間空氣向下（downwash），wingtip 外側向上。
 - 近地面時，vortices 會向兩邊散開；有 crosswind 會令一邊 vortex 留喺 runway 附近更耐。
 
 ## 5. Wake turbulence 強度

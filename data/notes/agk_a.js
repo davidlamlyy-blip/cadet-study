@@ -98,7 +98,7 @@ notes:`## 1. Fuel system
 
 ## 3. Carburettor icing
 三種：**impact (induction) ice、fuel evaporation ice、throttle ice**。
-- Fuel 蒸發同 venturi 減壓都會**降溫**，所以**暖天濕空氣都會結冰**（OAT 高過 0°C 幾度都可以）。
+- Fuel 蒸發同 venturi 減壓都會**降溫**，所以**暖天濕空氣都會結冰**（高 humidity 時，OAT 去到 20°C 以上都有可能）。
 - 症狀：RPM 跌、engine rough。
 
 ## 4. Carburettor heat
@@ -109,7 +109,7 @@ notes:`## 1. Fuel system
 
 ## 5. Mixture、EGT、CHT
 - **Rich**：冷卻好，耗油多。**Lean**：慳油，EGT 升。
-- 下降、落地、go-around、高 power 之前 **full rich**（以機型 POH／AFM 為準）。
+- 下降、落地、go-around、高 power 之前通常 **full rich**；高 density altitude 機場要按 POH lean（以機型 POH／AFM 為準）。
 - **EGT**：排氣溫度，最準反映 mixture。
 - **CHT**：缸頭溫度，反映 power stroke 熱量。DA40 CHT max 500°F。
 
