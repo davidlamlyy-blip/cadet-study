@@ -1,5 +1,5 @@
 /* Cadet 學習站 core — data 喺 data/*.js，用 Cadet.add({...}) 註冊科目；UI 喺 ui.js */
-const Cadet={subjects:{},order:[],cross:[],_v:0,_iv:-1,
+const Cadet={subjects:{},order:[],cross:[],quizQ:{},quiz(id,mc,sc){this.quizQ[id]={mc,sc}},_v:0,_iv:-1,
  allLinks(){return this.order.flatMap(k=>this.subjects[k].links||[]).concat(this.cross)},
  add(s){this.subjects[s.key]=s;this.order.push(s.key);this._v++},
  extend(k,o){const s=this.subjects[k];if(!s){console.error('extend: 冇科目',k);return}['topics','cards','links','anims'].forEach(f=>{s[f]=(s[f]||[]).concat(o[f]||[])});if(o.src)s.src=(s.src||'')+' · '+o.src;this._v++},

@@ -48,7 +48,12 @@ function chapNotes(n){const S=SUBJ(n.k),x=s=>String(s).replace(/\*/g,"∗").repl
   const md=chapTopics2(n).map((t,i)=>[`## ${i+1}. ${x(t.t)}${impOf(t.id)===1?" ★":""}`,t.check?"> ⚠️ 未確認，以官方文件為準":"",x(t.d||""),(t.pts||[]).map(p=>"- "+x(p)).join("\n"),(by[t.id]||[]).map(c=>`- **${x(c.q)}** ${x(c.a)}`).join("\n")].filter(Boolean).join("\n\n")).join("\n\n");
   return n.base?n.base+"\n\n# 全部重點同 Q&A\n\n"+md:md}
 (function(){const L=Cadet.lnotes=Cadet.lnotes||[];L.forEach(n=>n.base=n.notes);
-  Cadet.order.forEach(k=>Cadet.groupsOf(k).forEach(g=>{if(L.some(n=>n.k===k&&n.g===g))return;const n={id:"gn."+k+"."+g.toLowerCase().replace(/[^a-z0-9]+/g,"-"),k,g,t:g.replace(/^\d+ /,""),src:[],rec:[],notes:"",sum:"",mcq:[],base:""};if(chapTopics2(n).length)L.push(n)}))})();
+  Cadet.order.forEach(k=>Cadet.groupsOf(k).forEach(g=>{if(L.some(n=>n.k===k&&n.g===g))return;const n={id:"gn."+k+"."+g.toLowerCase().replace(/[^a-z0-9]+/g,"-"),k,g,t:g.replace(/^\d+ /,""),src:[],rec:[],notes:"",sum:"",mcq:[],base:""};if(chapTopics2(n).length)L.push(n)}));
+  /* data/quiz：正確答案寫第一個，用題目文字做 seed 固定洗牌成 A–D（每次載入次序一樣） */
+  const mix=(q,o)=>{let h=2166136261;for(const c of q)h=Math.imul(h^c.charCodeAt(0),16777619);o=o.slice();for(let i=o.length-1;i>0;i--){h=Math.imul(h^h>>>15,2246822519);const j=(h>>>0)%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o};
+  Object.entries(Cadet.quizQ).forEach(([id,z])=>{const n=L.find(n=>n.id===id);if(!n)return console.warn("quiz: 冇呢個 chapter",id);
+    n.mcq=n.mcq.concat(z.mc.map(([q,a,b,c,d,why,zh])=>{const o=mix(q,[a,b,c,d]);return {q,o:{A:o[0],B:o[1],C:o[2],D:o[3]},a:"ABCD"[o.indexOf(a)],why,zh}}));
+    n.sc=z.sc.map(([sit,q,a,b,c,why])=>({t:"scenario",sit,q,opts:[a,b,c],a:0,why}))})})();
 const notesOf=k=>{const G=Cadet.groupsOf(k);return ND().filter(n=>n.k===k).sort((a,b)=>G.indexOf(a.g)-G.indexOf(b.g))};
 function renderNotes(){
   const box=$("#v-notes"),r=ND().find(x=>x.id===nLesson);if(!r){show("learn");return}

@@ -62,8 +62,9 @@ function rvAdvance(n){const v=rvOf(n),t=todayS();if(!v)return;const d7=addD(days
 function rvText(n){const v=rvOf(n);if(!v)return "撳「標記已睇」，就會自動排 Day 2 Full Quiz 同 Day 7 Recall。";
   return v.s===0?`下一步：Full Quiz · ${v.due}`:v.s===1?`✅ Full Quiz · 下一步：Recall Quiz · ${v.due}`:"✅ Full Quiz · ✅ Recall · 之後由 flash card 繼續溫"}
 const chCards=n=>{const M=model();return shuf(chapTopics2(n).flatMap(t=>(M.byTopic.get(t.id)||[]).filter(c=>c.st!=="todo"))).sort((a,b)=>impOf(a.topic)-impOf(b.topic)||((srs[a._k]||{}).t||0)-((srs[b._k]||{}).t||0))};
-const scenes=()=>buildPath().filter(x=>x.x).flatMap(({x,k,g})=>x.l.steps.filter(s=>s.t==="scenario").map(s=>{const L="ABCD",ord=shuf(s.opts.map((o,i)=>i)),o={};ord.forEach((i,j)=>o[L[j]]=s.opts[i]);
-  return{t:"mcq",k,g,m:{q:"✈️ "+s.sit+" "+s.q,o,a:L[ord.indexOf(s.a)],why:s.why||s.fb[s.a]},topics:x.l.topics||(x.l.topic?[x.l.topic]:[])}}));
+const scenes=()=>buildPath().filter(x=>x.x).flatMap(({x,k,g})=>x.l.steps.filter(s=>s.t==="scenario").map(s=>[s,k,g,x.l.topics||(x.l.topic?[x.l.topic]:[])]))
+  .concat(ND().flatMap(n=>(n.sc||[]).map(s=>[s,n.k,n.g,chapterTopics(n.k,n.g)]))).map(([s,k,g,topics])=>{const L="ABCD",ord=shuf(s.opts.map((o,i)=>i)),o={};ord.forEach((i,j)=>o[L[j]]=s.opts[i]);
+  return{t:"mcq",k,g,m:{q:"✈️ "+s.sit+" "+s.q,o,a:L[ord.indexOf(s.a)],why:s.why||s.fb[s.a]},topics}});
 const noteMcq=n=>(n.mcq||[]).map(m=>({t:"mcq",m,topics:chapterTopics(n.k,n.g)}));
 function pick(list,n,f){const o=[];for(const x of list){if(o.length>=n)break;const y=f(x);if(y)o.push(y)}return o}
 function missDue(){const t=todayS(),ks=new Set(Object.keys(V2.miss).filter(k=>!V2.miss[k].x&&V2.miss[k].d<=t));if(!ks.size)return[];
