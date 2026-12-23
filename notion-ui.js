@@ -1,9 +1,7 @@
-/* yno 自己嘅 Notion 筆記（CORE SUBJECT）閱讀頁＋MCQ 練習。資料：data/notion.js（Cadet.notion）。 */
+/* 章節 note 頁（全部科目）＋MCQ 練習。資料：Cadet.lnotes；冇整理好 note 嘅 chapter 由 topics＋cards 組成。 */
 V2.mcq=V2.mcq||{};try{const x=JSON.parse(localStorage.getItem("cadetV2")||"null");if(x&&x.mcq)V2.mcq=x.mcq}catch(e){}
-const NK={pof:"POF",agk:"AGK",perf:"PERF",nav:"NAV",met:"MET",fp:"FP",law:"AIR LAW"};
-let noteTab="guide",nSubj=null,nLesson=null;
-const nid=id=>id.replace(/-/g,"");
-const nurl=id=>"https://www.notion.so/"+nid(id);
+const NK={pof:"POF",agk:"AGK",perf:"PERF",nav:"NAV",met:"MET",fp:"FP",law:"AIR LAW",rt:"RT",hf:"HF",ac_da40:"DA40"};
+let nLesson=null;
 function tex(s){ // 簡化 LaTeX → 可讀文字
   let t=s;for(let i=0;i<4;i++)t=t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,"($1)/($2)");
   t=t.replace(/\\text\{([^{}]*)\}/g,"$1").replace(/\\(?:mathrm|mathbf|operatorname)\{([^{}]*)\}/g,"$1").replace(/\\times/g,"×").replace(/\\cdot/g,"·").replace(/\\rho/g,"ρ").replace(/\\theta/g,"θ").replace(/\\phi/g,"φ").replace(/\\alpha/g,"α").replace(/\\Delta/g,"Δ").replace(/\\pi/g,"π").replace(/\\sqrt\{([^{}]*)\}/g,"√($1)").replace(/\\approx/g,"≈").replace(/\\leq?/g,"≤").replace(/\\geq?/g,"≥").replace(/\\rightarrow|\\to/g,"→").replace(/\\left|\\right/g,"").replace(/\\,|\;|\\ /g," ").replace(/\\%/g,"%");
@@ -42,44 +40,45 @@ function md2html(md){const L=md.replace(/\r/g,"").split("\n"),o=[];let i=0;
     else if(ln.trim())o.push(`<p>${inl(ln)}</p>`);
     i++}
   return o.join("")}
-const _renderNotesOld=window.__rnSrc;
-const ND=()=>noteTab==='guide'?(Cadet.lnotes||[]):(Cadet.notion||[]);
-const lessonsOf=k=>ND().filter(r=>r.k===k&&(noteTab!=="guide"||V2.noted["n:"+r.id]||r.id===nLesson));
+const ND=()=>Cadet.lnotes||[];
+/* 每個 chapter 一篇 note：有整理好嘅 note 就放前面，後面係由 topics＋card 組成嘅全部重點；冇嘅就只用後者。 */
+function chapTopics2(n){const S=SUBJ(n.k);return (S.topics||[]).filter(t=>gname(t)===n.g&&!t.todo&&(S.optional||impOf(t.id)<=IMPLV()))}
+function chapNotes(n){const S=SUBJ(n.k),x=s=>String(s).replace(/\*/g,"∗").replace(/\s*\n\s*/g," "),by={};
+  (S.cards||[]).forEach(c=>{if(c.topic&&!c._del&&c.st!=="todo")(by[c.topic]=by[c.topic]||[]).push(c)});
+  const md=chapTopics2(n).map((t,i)=>[`## ${i+1}. ${x(t.t)}${impOf(t.id)===1?" ★":""}`,t.check?"> ⚠️ 未確認，以官方文件為準":"",x(t.d||""),(t.pts||[]).map(p=>"- "+x(p)).join("\n"),(by[t.id]||[]).map(c=>`- **${x(c.q)}** ${x(c.a)}`).join("\n")].filter(Boolean).join("\n\n")).join("\n\n");
+  return n.base?n.base+"\n\n# 全部重點同 Q&A\n\n"+md:md}
+(function(){const L=Cadet.lnotes=Cadet.lnotes||[];L.forEach(n=>n.base=n.notes);
+  Cadet.order.forEach(k=>Cadet.groupsOf(k).forEach(g=>{if(L.some(n=>n.k===k&&n.g===g))return;const n={id:"gn."+k+"."+g.toLowerCase().replace(/[^a-z0-9]+/g,"-"),k,g,t:g.replace(/^\d+ /,""),src:[],rec:[],notes:"",sum:"",mcq:[],base:""};if(chapTopics2(n).length)L.push(n)}))})();
+const notesOf=k=>{const G=Cadet.groupsOf(k);return ND().filter(n=>n.k===k).sort((a,b)=>G.indexOf(a.g)-G.indexOf(b.g))};
 function renderNotes(){
-  const box=$("#v-notes");
-  const tabs=`<div class="modes"><button class="mode ${noteTab==="guide"?"on":""}" data-ntab="guide">📘 學習筆記</button><button class="mode ${noteTab==="src"?"on":""}" data-ntab="src">📚 來源整理（AI）</button></div>`;
-  if(noteTab==="src"){_renderNotesOld();box.insertAdjacentHTML("afterbegin",tabs);return}
-  const N=ND();
-  if(!nLesson){
-    const ks=[...new Set(N.filter(r=>noteTab!=="guide"||V2.noted["n:"+r.id]).map(r=>r.k))];if(!ks.length){box.innerHTML=tabs+`<div class="empty">仲未睇過任何筆記。去 <button class="b" data-tolearn="1">學習路徑</button>，每個 chapter 第一關就係 Note，睇完會自動收埋喺呢度。</div>`;return}if(!nSubj||!ks.includes(nSubj))nSubj=ks[0];
-    const L=lessonsOf(nSubj);
-    box.innerHTML=tabs+`<div class="small chap-hint">呢度收集你睇過嘅筆記（Recall → Notes → Summary → MCQ）。未睇嘅 chapter 喺學習路徑每章第一關。已收集 ${N.filter(r=>V2.noted["n:"+r.id]).length} / ${N.length} 章。</div>
-    <div class="subtabs">${ks.map(k=>`<button class="tab ${k===nSubj?"on":""}" data-nsubj="${k}">${SUBJ(k)?SUBJ(k).emoji:""} ${NK[k]||k} <small>${lessonsOf(k).length}</small></button>`).join("")}</div>
-    <div class="llist">${L.map((r,i)=>{const rd=V2.noted["n:"+r.id],sc=V2.mcq[r.id];return `<button class="lrow2" data-nles="${r.id}"><span class="no">${String(i+1).padStart(2,"0")}</span><span class="lt2">${esc(r.t.replace(/^(POF|AGK|MET|AS|FP|PERF|GNAV|RNAV|NAV)[ /-]*(LESSON\s*)?[-\s]*/i,"")||r.t)}</span>${r.mcq.length?`<span class="mm">${sc?`${sc.s}/${sc.n}`:`MCQ ${r.mcq.length}`}</span>`:""}<span class="st" style="color:${rd?"#2f7d4f":"#a8a395"}">${rd?"●":"○"}</span></button>`}).join("")}</div>`;return}
-  const r=N.find(x=>x.id===nLesson),L=lessonsOf(r.k),i=L.indexOf(r),rd=!!V2.noted["n:"+r.id];
-  box.innerHTML=tabs+`<div class="nav2"><button class="b g" data-nback="1">← ${NK[r.k]||r.k} 列表</button> <span class="small">${i+1} / ${L.length}</span></div>
-  <article class="note notion" data-nid="${esc(r.id)}" style="--c:${SUBJ(r.k)?SUBJ(r.k).color:"#ff6a2b"}">
-   <div class="small">${SUBJ(r.k)?SUBJ(r.k).emoji+" "+esc(SUBJ(r.k).name):""}</div><h1 data-f="t">${esc(r.t)}</h1>${(r.src&&r.src.length)?`<div class="srcs">${r.src.map(x=>`<span class="sc">📂 ${esc(x)}</span>`).join("")}</div>`:""}
-   <div class="acts">${r.yt&&r.yt.startsWith("http")?`<a class="b g alink" href="${esc(r.yt)}" target="_blank" rel="noopener">▶ 課堂片</a>`:""}${noteTab==="mine"?`<a class="b g alink" href="${nurl(r.id)}" target="_blank" rel="noopener">🔗 Notion 原頁</a>`:""}<button class="b ${rd?"g":""}" data-nread="${r.id}">${rd?"✓ 已睇":"📖 標記已睇"}</button><button class="b g" data-netoggle="1">${NE.on?"✓ 完成":"✏️ 編輯"}</button><button class="b g" data-nereset="1" ${r._ed?"":"hidden"}>還原原稿</button><span class="edtag" ${r._ed?"":"hidden"}>已編輯</span><span class="nesave small" id="nesave"></span></div>
-   <section class="ns recall ${r.rec.length?"":"isempty"}"><h2>🧠 Recall ${r.lesson?`<button class="b" data-qlesson="${r.lesson}">⚡ 快速溫習（課堂）</button>`:""}</h2><ol class="recl">${r.rec.map((x,j)=>{const l=r.rl&&r.rl[j];return `<li ${l?`data-rl="${esc(l)}"`:""}><span class="rt">${inl(x)}</span> ${l?`<button class="rlink" contenteditable="false" data-qlesson="${l}">⚡ 溫習</button>`:(r.rl?'<span class="small" contenteditable="false">（課堂未有）</span>':"")}</li>`}).join("")}</ol></section>
-   <section class="ns"><h2>📝 Notes</h2><div class="mdb ned" data-f="notes" data-ph="喺度打字…">${md2html(r.notes)}</div></section>
+  const box=$("#v-notes"),r=ND().find(x=>x.id===nLesson);if(!r){show("learn");return}
+  const S=SUBJ(r.k),L=notesOf(r.k),i=L.indexOf(r),rd=!!V2.noted["n:"+r.id],ls=buildPath().filter(n=>n.x&&n.k===r.k&&n.g===r.g);
+  box.innerHTML=`<div class="nav2"><button class="b g" data-nback="1">← 目錄</button> <span class="small">${S.emoji} ${esc(S.name)} · ${i+1} / ${L.length}</span></div>
+  <article class="note notion" data-nid="${esc(r.id)}" style="--c:${S.color}">
+   <h1 data-f="t">${esc(r.t)}</h1><div class="small">★ = Must know${r.src.length?" · 來源："+r.src.map(esc).join("、"):""}</div>
+   <div class="acts"><button class="b g" data-netoggle="1">${NE.on?"✓ 完成":"✏️ 編輯"}</button><button class="b g" data-deck="${r.k}">🃏 練 card</button><button class="b g" data-nereset="1" ${r._ed?"":"hidden"}>還原原稿</button><span class="edtag" ${r._ed?"":"hidden"}>已編輯</span><span class="nesave small" id="nesave"></span></div>
+   <details class="ntoc"><summary>呢頁內容</summary><div></div></details>
+   <section class="ns recall ${r.rec.length?"":"isempty"}"><h2>🧠 Recall</h2><ol class="recl">${r.rec.map((x,j)=>{const l=r.rl&&r.rl[j];return `<li ${l?`data-rl="${esc(l)}"`:""}><span class="rt">${inl(x)}</span> ${l?`<button class="rlink" contenteditable="false" data-qlesson="${l}">⚡ 溫習</button>`:""}</li>`}).join("")}</ol></section>
+   <section class="ns"><div class="mdb ned" data-f="notes" data-ph="喺度打字…">${md2html(r.notes)}</div></section>
    <section class="ns sumry ${r.sum?"":"isempty"}"><h2>🔑 Summary</h2><div class="mdb ned" data-f="sum" data-ph="寫低重點…">${md2html(r.sum||"")}</div></section>
-   ${r.mcq.length?`<section class="ns"><h2>✅ MCQ 練習 (${r.mcq.length})</h2><div id="mcqbox"><button class="b" data-mcqstart="${r.id}">開始練習</button>${V2.mcq[r.id]?`<span class="small"> 上次：${V2.mcq[r.id].s}/${V2.mcq[r.id].n}</span>`:""}</div></section>`:(r.act&&r.act.length>20?`<section class="ns"><h2>📌 Actions</h2><div class="mdb">${md2html(r.act)}</div></section>`:"")}
-   ${fromPath?`<div class="acts" style="margin-top:18px"><button class="b" data-readback="${r.id}">✓ 睇完，返學習路徑</button></div>`:""}<div class="pn">${i>0?`<button class="b g" data-nles="${L[i-1].id}">← ${esc(L[i-1].t.slice(0,28))}</button>`:"<span></span>"}${i<L.length-1?`<button class="b" data-nles="${L[i+1].id}">${esc(L[i+1].t.slice(0,28))} →</button>`:""}</div></article>`;window.scrollTo({top:0})}
+   ${r.mcq.length?`<section class="ns"><h2>✅ MCQ 練習 (${r.mcq.length})</h2><div id="mcqbox"><button class="b" data-mcqstart="${r.id}">開始練習</button>${V2.mcq[r.id]?`<span class="small"> 上次：${V2.mcq[r.id].s}/${V2.mcq[r.id].n}</span>`:""}</div></section>`:""}
+   ${ls.length?`<section class="ns"><h2>🎯 課堂</h2>${ls.map(n=>`<button class="nbr" data-lesson="${esc(n.x.l.id)}"><i class="sti s${LV.st.done[n.x.l.id]?3:0}"></i><span class="tt">${esc(n.x.l.title)}</span></button>`).join("")}</section>`:""}
+   <div class="acts"><button class="b ${rd?"g":""}" data-nread="${esc(r.id)}">${rd?"✓ 已睇":"標記已睇"}</button></div>
+   <div class="pn">${i>0?`<button class="b g" data-nles="${esc(L[i-1].id)}">← ${esc(L[i-1].t)}</button>`:"<span></span>"}${i<L.length-1?`<button class="b" data-nles="${esc(L[i+1].id)}">${esc(L[i+1].t)} →</button>`:""}</div></article>`;
+  const hs=()=>[...box.querySelectorAll("[data-f=notes] .nh,[data-f=notes] h2,[data-f=notes] h3")],toc=box.querySelector(".ntoc");
+  toc.ontoggle=()=>{toc.lastElementChild.innerHTML=hs().map((h,j)=>`<button data-j="${j}" class="${h.tagName==="H2"?"":"sub"}">${esc(h.textContent)}</button>`).join("")};
+  toc.onclick=e=>{const b=e.target.closest("[data-j]");if(b)hs()[+b.dataset.j].scrollIntoView({block:"start"})};
+  window.scrollTo({top:0})}
 function mcqRun(id){const r=ND().find(x=>x.id===id);let qi=0,score=0;const box=$("#mcqbox");
   const show1=()=>{const q=r.mcq[qi];box.innerHTML=`<div class="small">${qi+1} / ${r.mcq.length}</div><div class="mq">${inl(q.q)}</div>`+Object.entries(q.o).map(([k,v],j)=>`<button class="opt" data-n="${j+1}" data-ok="${k===q.a?1:0}" data-k="${k}">${k}. ${inl(v)}</button>`).join("")+`<div id="mfb"></div>`;
     box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="1")x.classList.add("right")});const ok=b.dataset.ok==="1";if(ok)score++;else b.classList.add("wrong");
       $("#mfb").innerHTML=`<div class="${ok?"fbok":"fbno"}">${ok?"✅ Correct":"❌ Correct answer: "+q.a}${q.why?`<div class="small why1">${inl(q.why)}</div>`:""}${q.zh?`<div class="small why1">💡 ${inl(q.zh)}</div>`:""}</div><button class="b" id="mnext">${qi<r.mcq.length-1?"Next":"Finish"}</button>`;$("#mnext").onclick=()=>{qi++;qi<r.mcq.length?show1():fin()}})};
   const fin=()=>{V2.mcq[r.id]={s:score,n:r.mcq.length,t:Date.now()};v2save();box.innerHTML=`<div class="done-screen"><h2>${score} / ${r.mcq.length}</h2><div class="say">${score/r.mcq.length>=.8?"Great!":"Review the notes and try again."}</div><button class="b" data-mcqstart="${r.id}">再做一次</button></div>`};show1()}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-ntab]");if(t){noteTab=t.dataset.ntab;noteSel=null;renderNotes();return}
-  const s=e.target.closest("[data-nsubj]");if(s){nSubj=s.dataset.nsubj;renderNotes();return}
   const l=e.target.closest("[data-nles]");if(l){nLesson=l.dataset.nles;if(view!=="notes")show("notes");else renderNotes();return}
-  if(e.target.closest("[data-nback]")){nLesson=null;fromPath=false;renderNotes();return}
-  const rb=e.target.closest("[data-readback]");if(rb){V2.noted["n:"+rb.dataset.readback]=V2.noted["n:"+rb.dataset.readback]||Date.now();v2save();fromPath=false;nLesson=null;show("learn");return}
-  const gl=e.target.closest("[data-tolearn]");if(gl){show("learn");return}
-  const rd=e.target.closest("[data-nread]");if(rd){const k="n:"+rd.dataset.nread;if(V2.noted[k])delete V2.noted[k];else V2.noted[k]=Date.now();v2save();renderNotes();return}
-  const ql=e.target.closest("[data-qlesson]");if(ql){show("learn");setTimeout(()=>startLesson(ql.dataset.qlesson),80);return}
+  if(e.target.closest("[data-nback]")){nLesson=null;show("learn");return}
+  const rd=e.target.closest("[data-nread]");if(rd){const k="n:"+rd.dataset.nread;if(V2.noted[k])delete V2.noted[k];else V2.noted[k]=Date.now();v2save();rd.textContent=V2.noted[k]?"✓ 已睇":"標記已睇";rd.classList.toggle("g",!!V2.noted[k]);return}
+  const ql=e.target.closest("[data-qlesson]");if(ql){startLesson(ql.dataset.qlesson);return}
   const m=e.target.closest("[data-mcqstart]");if(m){mcqRun(m.dataset.mcqstart)}});
 
 applyEdits();

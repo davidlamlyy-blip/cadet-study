@@ -36,7 +36,7 @@ T("descentcalc","VFR Procedures","Descent Planning","降多少altitude ÷ ROD = 
 T("lowlevel","VFR Procedures","Low-Level Navigation","視野窄：多 checkpoint，由 chart 睇落地，高物易認。",["Mast、chimney、silo 有用","Log 要精簡","避 low jet routes","Missing feature = 假設已過"],["pilotage","uncertain"],"Ebook Nav ch5"),
 T("reducedvis","VFR Procedures","Reduced Visibility","早決定回頭或改航；減速、加 checkpoint。",["Map reading 唔適合 > BKN","Precautionary config 慢速","Uncertain ≠ lost","10–15 min 冇 fix 先算 uncertain"],["uncertain","imc"],"Ebook Nav ch5"),
 T("remote","VFR Procedures","Remote-Area Navigation","冇地標：靠 DR，周全 plan、fuel／time buffer、ELT／HF。",["Flight plan + SARTIME","留 20–30 min last light buffer","早上take-off涼爽、visibility好","唔好跟會斷嘅泥路"],["dr","elt","bodeod"],"Ebook Nav ch5"),
-T("elt","VFR Procedures","Emergency Locator Transmitter","ELT 縮窄搜索範圍；書寫 121.5／243.0 MHz。",["現今以 406 MHz 為主（我認為）","Battery 要滿","誤開要通知 ATS／RCC","迫降要主動開"],["remote","lost"],"Ebook Nav ch5",true),
+T("elt","VFR Procedures","Emergency Locator Transmitter","ELT 縮窄搜索範圍；406 MHz 俾衛星收，121.5 MHz 俾近距離 homing。",["衛星 2009-02-01 起唔再收 121.5／243","Battery 要滿","誤開要通知 ATS／RCC","迫降要主動開"],["remote","lost"],"Ebook Nav ch5; Cospas-Sarsat"),
 T("lanes","VFR Procedures","Lanes of Entry","VTC 上嘅 VFR 通道，避開鄰近 CTR／軍airspace。",["上限altitude唔可超過","Keep right","Track 要準、加強 lookout","天氣差：早決定回頭"],["airspace","chartroles"],"Ebook Nav ch5（Australia）"),
 T("lostcauses","Diversions & Lost","Common Causes of Being Lost","幾乎都係人為錯誤：計錯、DG 錯位、var 用反。",["DG 同 compass 未對正","Clipboard／camera 影響 compass","Var／drift 方向加錯","太遲決定 divert"],["lost","uncertain"],"Ebook Nav ch5")
 );
@@ -159,7 +159,7 @@ C("descentcalc","📉","Required ROD: 4,500 ft to lose in 8 min?","4,500 ft ÷ 8
 C("lowlevel","🏞️","How does low-level navigation differ from high-level?","Limited field of view, so more checkpoints, read chart to ground, use tall features, keep brief logs and avoid low jet routes.","視野窄，點要多。"),
 C("reducedvis","🌫️","What should you do when visibility reduces?","Decide early to turn back or divert, slow down to a precautionary configuration, add checkpoints near track. Map reading is not practical above BKN cloud.","早回頭，減速。"),
 C("remote","🏜️","Name key points in remote-area planning.","Full nav and fuel plan with flight plan and SARTIME, buffer at least 20–30 min before last light, ELT or HF, survival kit, current charts.","計劃、buffer、ELT／HF。"),
-C("elt","📻","What does an ELT do?","It transmits a distress signal so a search can be concentrated in a small area. The ebook cites 121.5 and 243.0 MHz; modern beacons use 406 MHz (I believe — verify).","縮窄搜索範圍。"),
+C("elt","📻","What does an ELT do?","It transmits a distress signal so a search can be concentrated in a small area. 406 MHz is detected by satellite; 121.5 MHz is used for homing. Satellites stopped processing 121.5 and 243 MHz on 1 February 2009.","縮窄搜索範圍。"),
 C("lanes","🛣️","What are the rules for a lane of entry?","Stay at or below the upper altitude limit, keep accurate track, keep to the right side, maintain a sharp lookout and decide early if weather is marginal.","限高、靠右、準 track。"),
 C("lostcauses","❓","Give common causes of becoming lost.","Calculation errors, DG not aligned with compass, magnetic items near compass, variation applied wrongly, drift in wrong sense, wrong fix, late diversion.","人為錯誤為主。"),
 C("lostcauses","❓","How often should DG and compass be checked?","Every 10–15 min in steady, unaccelerated flight.","每 10–15 min。")

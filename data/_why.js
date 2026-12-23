@@ -211,7 +211,7 @@ Cadet.why={
 "tags": [
 "system"
 ],
-"note": "CASA 考試用 0.72 kg/L；其他體系／實際fueldensity略有不同"
+"note": "CASA 考試用 0.72 kg/L；其他體系／實際 fuel density 略有不同"
 },
 "perf.mtowmlw": {
 "tags": [
@@ -540,7 +540,7 @@ Cadet.why={
 "tags": [
 "conflict"
 ],
-"note": "MTE5 話過cold frontpressure「突然升」，PHAK／Robson 話先跌後升，兩邊唔一致"
+"note": "MTE5 話過cold front 過後 pressure「突然升」，PHAK／Robson 話先跌後升，兩邊唔一致"
 },
 "met.tc-names": {
 "tags": [

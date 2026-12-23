@@ -61,3 +61,12 @@ a.alink{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:10p
 .fig{margin:14px 0;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.fig img{max-width:100%;height:auto;border-radius:6px}.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.5;text-transform:none}
 .rlink{font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid var(--orange);background:#fff;color:#b53a0c;cursor:pointer;margin-left:6px;font-weight:700}
 .recall h2 .b{margin-left:10px;font-size:13px;min-height:32px;padding:4px 12px}.why1{margin-top:4px;text-transform:none!important;font-family:var(--font)!important}
+
+/* 一份 note：目錄＋章節頁 */
+.nbj{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.nbs{margin:0 0 26px;scroll-margin-top:12px}.nbs h2{font-size:22px;margin:0 0 4px}.nbs h2 small{font-size:13px;font-weight:400;color:var(--mute)}
+.nbr{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 6px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font-size:16.5px;color:var(--ink);cursor:pointer}.nbr:hover{background:var(--stone2)}.nbr .tt{flex:1;min-width:0}.nbr .small{white-space:nowrap}
+.ntoc{margin:10px 0}.ntoc summary{cursor:pointer;padding:8px 0;font-weight:700}.ntoc button{display:block;width:100%;min-height:36px;padding:4px 6px;text-align:left;background:none;border:0;font-size:15px;color:var(--ink);cursor:pointer}.ntoc button:hover{background:var(--stone2)}.ntoc button.sub{padding-left:20px}
+.notion .ns{background:none;border:0;border-radius:0;padding:0;margin:22px 0}.notion .ns.recall{border-left:4px solid var(--orange);padding-left:16px}.notion .ns.sumry{background:#fff4ea;border-radius:12px;padding:14px 16px}
+.notion .mdb h2,.notion .mdb h3{scroll-margin-top:64px}.notion .mdb h3{margin-top:26px}
+.note[data-nid^="gn."] .isempty{display:none}

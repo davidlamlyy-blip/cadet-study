@@ -37,7 +37,7 @@ button.b.g{background:transparent!important;color:var(--ink)!important;border:1p
 .unit.lvl{background:var(--ink)!important;color:#fff}.unit.lvl h3{color:#fff}.unit.lvl .small{color:#d6d4cc}
 .unit.opt{background:var(--stone2)!important}
 .chip2{background:transparent;border:1px solid var(--ink);border-radius:999px}
-.lnode{border:2px solid var(--ink)}.lnode.cur{box-shadow:0 0 0 5px #ff5a3633}
+
 .mini i,.seg,.bar i,.tbar i{background:var(--ink)}.lbar2 i{background:var(--ink)}
 .kpi.y{background:var(--yellow)!important}.kpi.y .kl,.kpi.y .ks,.kpi.y .kv{color:var(--ink)}
 .alert{background:#ffe3dc;color:var(--ink);border:1px solid var(--orange);border-radius:var(--r)}

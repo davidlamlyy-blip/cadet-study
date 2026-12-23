@@ -10,11 +10,11 @@ const gname=t=>t.g||"Topics";
 const pct=o=>o&&o.n?Math.round(o.k/o.n*100):0;
 function wrapN(label,max,lines){const out=[];String(label).split(/\s+/).forEach(x=>{const L=out.length-1;if(L>=0&&(out[L]+" "+x).length<=max)out[L]+=" "+x;else out.push(x)});if(out.length>lines){out.length=lines;out[lines-1]=out[lines-1].slice(0,Math.max(1,max-1))+"…"}return out.map(s=>s.length>max+2?s.slice(0,max+1)+"…":s)}
 /* ---------- 切換視圖 ---------- */
-const TITLES={learn:["學習路徑","一課一個概念，由淺入深，做完先解鎖下一課"],dash:["學習進度","睇下今日同總體進度"],map:["地圖","撳圓圈睇重點，再撳一次入去"],anim:["動畫","用滑桿同掣郁，睇到先明"],cards:["Flash card","英文 Q／A，面試講法"],set:["設定",""]};
+const TITLES={learn:["溫習筆記","全部科目一份 note，撳入去直接睇、直接改"],dash:["學習進度","睇下今日同總體進度"],map:["地圖","撳圓圈睇重點，再撳一次入去"],anim:["動畫","用滑桿同掣郁，睇到先明"],cards:["Flash card","英文 Q／A，面試講法"],set:["設定",""]};
 function show(v){
   if(v==="find"){$("#q").focus();$("#q").select();return}
   view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
-  document.querySelectorAll("#rail button[data-v],.gear button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.querySelectorAll("#rail button[data-v],.gear button").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="notes"?"learn":v)));
   closeSide();
   if(v==="learn")renderLearn();if(v==="dash")renderDash();if(v==="anim")renderAnimList();if(v==="set")renderSet();
   if(v==="cards")cardsEnter();
@@ -48,12 +48,11 @@ function renderSide(){
   <button class="srow" data-act="unk"><span class="ic">😵</span><span class="nm">未識 card</span><span class="badge">${unk}</span></button>
   <button class="srow" data-act="check"><span class="ic">🟠</span><span class="nm">待驗證內容</span><span class="badge ${M.checks.length?"warn":""}">${M.checks.length}</span></button>
   <div class="sec">由基礎開始 · 逐層展開</div><div class="tree">`;
-  const notesRead=n=>{const ks=Cadet.order.flatMap(k=>Cadet.groupsOf(k).filter(g=>Cadet.levelOf(k,g)===n).map(g=>(Cadet.lnotes||[]).find(x=>x.k===k&&x.g===g)).filter(Boolean));return ks.length?ks.every(x=>V2.noted["n:"+x.id]):true};
   let shown=0;
   (Cadet.LEVELS||[]).forEach(L=>{
     const subs=Cadet.order.filter(k=>!SUBJ(k).optional).map(k=>({k,gs:Cadet.groupsOf(k).filter(g=>Cadet.levelOf(k,g)===L.n&&(SUBJ(k).topics||[]).some(t=>gname(t)===g&&unlocked(t.id)))})).filter(x=>x.gs.length);if(!subs.length)return;shown++;
-    const lo=openL.has(L.n),lr=subs.reduce((a,x)=>a+x.gs.reduce((b,g)=>b+rem(P.g.get(x.k+"|"+g)),0),0),prevDone=L.n===1||notesRead(L.n-1);
-    h+=`<button class="srow lvh ${lo?"open":""}" data-lv="${L.n}"><span class="car">▶</span><span class="nm"><b>${L.name}</b> · ${L.zh}</span>${prevDone?"":'<span class="small" title="建議先睇完上一個 Level 嘅筆記">🔒</span>'}<span class="badge">${lr}</span></button>`;
+    const lo=openL.has(L.n),lr=subs.reduce((a,x)=>a+x.gs.reduce((b,g)=>b+rem(P.g.get(x.k+"|"+g)),0),0);
+    h+=`<button class="srow lvh ${lo?"open":""}" data-lv="${L.n}"><span class="car">▶</span><span class="nm"><b>${L.name}</b> · ${L.zh}</span><span class="badge">${lr}</span></button>`;
     if(lo){h+=`<div class="lv1">`;
       subs.forEach(({k,gs})=>{const S=SUBJ(k),T=S.topics||[],key=k+"@"+L.n,o=openS.has(key),sr=gs.reduce((a,g)=>a+rem(P.g.get(k+"|"+g)),0);
         h+=`<button class="srow ${o?"open":""} ${curSubject===k&&!curGroup&&view==="map"?"on":""}" data-s="${k}" data-sk="${key}"><span class="car">▶</span><span class="dot" style="background:${S.color}"></span><span class="nm">${S.emoji} ${esc(S.name)}</span><span class="badge">${sr}</span></button>`;
@@ -63,7 +62,7 @@ function renderSide(){
             if(go){h+=`<div class="lv2">`+kids.map(t=>{const p=P.t.get(t.id);return `<button class="srow ${sel===t.id?"on":""}" data-t="${esc(t.id)}"><span class="impd i${impOf(t.id)}" title="${IMPN[impOf(t.id)][0]}"></span><span class="nm">${esc(t.t)}</span>${t.check?'<span class="badge warn">!</span>':""}<span class="badge">${p?p.n-p.k:0}</span></button>`}).join("")+`</div>`}});
           h+=`</div>`}});
       h+=`</div>`}});
-  if(!shown)h+=`<div class="small" style="padding:8px 10px">🔒 仲未解鎖任何內容。去「學習」睇第一章 Note，睇完呢度先會出現。</div>`;
+  if(!shown)h+=`<div class="small" style="padding:8px 10px">冇內容。喺設定關咗「跟學習進度解鎖」就會全部顯示。</div>`;
   const opt=Cadet.order.filter(k=>SUBJ(k).optional);
   if(opt.length){h+=`</div><div class="sec">✈️ 機種 Episodes（選修）</div><div class="tree">`;
     opt.forEach(k=>{const S=SUBJ(k),T=S.topics||[],key=k+"@0",o=openS.has(key),sr=rem(P.s.get(k));
@@ -117,7 +116,7 @@ function drawMap(){
   mapMode="list";crumb();$("#mapmode").innerHTML="";$("#map").style.display="none";$("#zoomctl").style.display="none";$("#legend").textContent="";nodeEls=new Map();edgeEls=[];
   const L=$("#lst"),P=progress();
   if(!curSubject){ // 科目
-    L.innerHTML=(Cadet.order.some(k=>!SUBJ(k).optional&&(SUBJ(k).topics||[]).some(t=>unlocked(t.id)))?"":`<div class="empty" style="margin:12px 0">🔒 仲未解鎖任何內容。去「📚 學習」睇第一章 Note，睇完呢度先會出現。</div>`)+`<div class="tiles">`+Cadet.order.filter(k=>SUBJ(k).optional||(SUBJ(k).topics||[]).some(t=>unlocked(t.id))).map(k=>{const S=SUBJ(k),T=(S.topics||[]).filter(t=>unlocked(t.id)),p=P.s.get(k),chs=new Set(T.map(gname)).size;
+    L.innerHTML=(Cadet.order.some(k=>!SUBJ(k).optional&&(SUBJ(k).topics||[]).some(t=>unlocked(t.id)))?"":`<div class="empty" style="margin:12px 0">冇內容。喺設定關咗「跟學習進度解鎖」就會全部顯示。</div>`)+`<div class="tiles">`+Cadet.order.filter(k=>SUBJ(k).optional||(SUBJ(k).topics||[]).some(t=>unlocked(t.id))).map(k=>{const S=SUBJ(k),T=(S.topics||[]).filter(t=>unlocked(t.id)),p=P.s.get(k),chs=new Set(T.map(gname)).size;
       return `<button class="tile9" style="--c:${S.color}" data-sub="${k}"><span class="tn">${S.emoji}</span><b>${esc(S.name)}</b><span class="small">${chs} chapters · ${T.length} topics · ${(S.cards||[]).filter(c=>!c.topic||unlocked(c.topic)).length} cards</span><span class="seg" style="--p:${pct(p)}%"></span></button>`}).join("")+`</div>`;return}
   const S=SUBJ(curSubject),T=(S.topics||[]).filter(t=>unlocked(t.id));
   if(!T.length){L.innerHTML=`<div class="empty">呢科暫時未有內容 🛠️</div>`;return}
@@ -248,7 +247,7 @@ function renderSet(){$("#v-set").innerHTML=`<div class="card-box"><b>地圖預�
   <div class="card-box"><b>Flash card 鍵盤</b><div class="small">空白鍵／Enter 翻面 · ← 未識 · → 識 · / 搜尋 · Esc 關閉</div></div>
   <div class="card-box"><b>已跳過嘅 card</b><div class="small">喺 flash card 撳「Skip（唔需要）」嘅 card 唔會再出現，亦唔計入進度。已跳過：${Object.keys(V2.skip||{}).length} 張。⚪ Not necessary 嘅 card 一律唔出。</div><div class="btnrow"><button class="b g" data-v2go="skipped">睇／逐張還原</button><button class="b g" id="skipRes">還原全部已跳過</button></div></div>
   <div class="card-box"><b>內容重要程度</b><div class="small">🔴 Must know＝面試／筆試核心；🟡 Good to know＝加深理解；⚪ Not necessary＝太細（AI 判斷，非官方 syllabus）。選擇顯示到邊一層：</div><div class="btnrow"><select id="impSel" style="padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)"><option value="1" ${IMPLV()===1?"selected":""}>只顯示 Must know</option><option value="2" ${IMPLV()===2?"selected":""}>Must + Good to know（預設）</option><option value="3" ${IMPLV()===3?"selected":""}>全部（包括 Not necessary）</option></select></div></div>
-  <div class="card-box"><b>跟學習進度解鎖</b><div class="small">開（預設）：地圖、側欄、搜尋、關連只顯示你喺學習路徑睇咗 Note／做咗課堂嘅內容。關：全部顯示（純溫習）。</div><div class="btnrow"><button class="b ${GATE()?"":"g"}" id="gateTg">${GATE()?"而家：跟進度解鎖（撳此關閉）":"而家：全部顯示（撳此開返）"}</button></div></div>
+  <div class="card-box"><b>跟學習進度解鎖</b><div class="small">關（預設）：全部顯示。開：地圖、側欄、搜尋、關連只顯示你已標記睇過或者做過課堂嘅內容。</div><div class="btnrow"><button class="b ${GATE()?"":"g"}" id="gateTg">${GATE()?"而家：跟進度解鎖（撳此關閉）":"而家：全部顯示（撳此開返）"}</button></div></div>
   <div class="card-box"><b>備份／還原進度</b><div class="small">進度只存喺呢部機呢個網址嘅瀏覽器（唔同網址、file:// 同 localhost 係各自獨立）。更新網站唔會清走；每日自動留一份備份。建議定期匯出。</div><div class="btnrow"><button class="b" id="bkExp">匯出進度檔</button><button class="b g" id="bkImp">匯入進度檔</button><button class="b g" id="bkRes">還原上一個自動備份</button></div><input type="file" id="bkFile" accept=".json" style="display:none"></div>
   <div class="card-box"><b>重置進度</b><div class="small">清走所有「識／未識」紀錄（只喺呢部機）。</div><div class="btnrow"><button class="b g" id="reset">重置進度</button></div></div>`;
   $("#reset").onclick=()=>{if(confirm("確定重置所有 card 進度？")){store={};srs={};daily={d:today(),n:0,ok:0};save();renderSide();renderSet()}};

@@ -53,7 +53,7 @@ function mkCardItem(c){const ans=String(c.a||"").trim();if(!ans)return null;cons
   if(toks.length)return{t:"sa",c,toks};return null}
 const saCheck=(user,toks)=>{const u=" "+nrm(user)+" ";if(u.trim().length<2)return false;const hit=toks.filter(t=>u.indexOf(t)>=0).length;return hit>=Math.max(1,Math.ceil(toks.length*.6))};
 function startTest(id,opt){const pl=plan(),test=pl.tests.find(t=>t.id===id);if(!test)return;const pool=buildPool(test,opt);
-  if(pool.length<8){modal(`<h3>未夠內容</h3><div class="small">呢個測驗要最少 8 題；你而家只解鎖咗 ${pool.length} 題。去「📚 學習」睇多啲 Note、做多啲課堂，內容解鎖咗先考到。</div><div class="acts"><button class="b" id="tgo">去學習</button><button class="b g" id="tcl">關閉</button></div>`);$("#tgo").onclick=()=>{closeModal();show("learn")};$("#tcl").onclick=closeModal;return}
+  if(pool.length<8){modal(`<h3>未夠內容</h3><div class="small">呢個測驗要最少 8 題；你而家只有 ${pool.length} 題。去「📝 筆記」睇多幾章，撳「標記已睇」，嗰章先會入測驗。</div><div class="acts"><button class="b" id="tgo">去學習</button><button class="b g" id="tcl">關閉</button></div>`);$("#tgo").onclick=()=>{closeModal();show("learn")};$("#tcl").onclick=closeModal;return}
   const ans=pool.map(()=>null),topics=new Set();pool.forEach(it=>itemTopics(it).forEach(t=>topics.add(t)));
   let i=0;const ov=document.createElement("div");ov.id="tst";document.body.appendChild(ov);document.body.style.overflow="hidden";
   const end=()=>{ov.remove();document.body.style.overflow="";show(view)};
@@ -90,7 +90,7 @@ function startTest(id,opt){const pl=plan(),test=pl.tests.find(t=>t.id===id);if(!
       <div class="acts" style="margin:14px 0"><button class="b" id="tdone">返 Dashboard</button><button class="b ${r.pass?"g":""}" id="tretry">${r.pass?"再考一次（新題）":"溫習完重考（同 topics、新題）"}</button></div>${note}<div class="panel"><h3>逐題核對</h3>${revs}</div></div>`;
     $("#tdone").onclick=()=>{end();show("dash")};
     $("#tretry").onclick=()=>{ov.remove();document.body.style.overflow="";startTest(id,{topics,exclude:new Set((V2.tests[id]||{}).seen||[])})};
-    ov.querySelectorAll("[data-gonote]").forEach(b=>b.onclick=()=>{end();nLesson=b.dataset.gonote;fromPath=false;show("notes")});
+    ov.querySelectorAll("[data-gonote]").forEach(b=>b.onclick=()=>{end();nLesson=b.dataset.gonote;show("notes")});
     ov.querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{const k=+b.dataset.ov;res[k]=true;grade(pool[k].c,1);report(res,true)})}
   step()}
 const stateOf=(t,today)=>{const r=V2.tests[t.id];if(r&&r.pass)return{k:"pass",l:`✅ ${r.pct}%`};if(t.date<today)return{k:"over",l:r?`❌ ${r.pct}% · 逾期`:"逾期未考"};if(t.date===today)return{k:"today",l:r?`❌ ${r.pct}% · 再考`:"今日要考"};return{k:"soon",l:`${diff(today,t.date)} 日後`}};
@@ -117,11 +117,11 @@ window.renderDash=function(){
     ${N.filter(x=>!x.done).slice(0,6).map(x=>`<div class="nlr" ${x.n.note?`data-note="${x.n.note.id}"`:`data-lesson="${x.n.x.l.id}"`}><div><b>${x.n.note?"📖 Note · "+esc(x.n.note.t):esc(x.n.x.l.title)}</b><div class="small">${esc(SUBJ(x.n.k).name)}</div></div><span>${esc(x.n.g)}</span><span>Level ${x.lv}</span></div>`).join("")||'<div class="small" style="padding:10px 0">全部完成 🎉</div>'}</div>
    <div class="darkc"><div class="small">下一個測驗</div>${nxt[0]?`<span class="ytag">${nxt[0].type==="weekly"?"每週測驗":nxt[0].type==="level"?"Level 考試":"模擬考"}</span><h3>${esc(nxt[0].title)}</h3><div class="small">${nxt[0].date} · ${stateOf(nxt[0],today).l} · ${nxt[0].n} 題</div><button class="b" data-tstart="${nxt[0].id}">開始測驗</button>`:`<h3>冇測驗</h3>`}<div class="small" style="margin-top:14px">距離申請 <b style="color:#fff">${left>0?left+" 日":"已到期"}</b> · Must know ${mustM}/${mustAll}</div></div></div>
   <div class="kpis">${tile("距離申請",left>0?left+" 日":"已到期","時間用咗 "+elapsed+"%","y")}${tile("今日目標",dt.lv?dt.n+" 關":"全部完成",dt.lv?`Level ${dt.lv} 尚餘 ${dt.left} 關`:"")}${tile("今日要溫習",due+" 張","到期 card")}${tile("連續學習",LV.st.streak.n+" 日","⭐ "+LV.st.xp+" XP")}${tile("測驗合格",passed+" / "+tests.length,"≥70% 合格")}${tile("Must know 掌握",mustM+" / "+mustAll,"全部 🔴 topics")}</div>
-  <div class="panel"><div class="ph"><h3>學習 pipeline</h3><span class="small">只計已解鎖內容</span></div><div class="pipe">
+  <div class="panel"><div class="ph"><h3>學習 pipeline</h3><span class="small">只計已睇內容</span></div><div class="pipe">
     ${[["📖 Note 已睇",notesRead,notesAll,"chapters"],["🎯 課堂完成",lessonsDone,lessonsAll,"課"],["🔁 練習中",practising,U.length,"topics"],["🏁 已掌握",mastered,U.length,"topics"]].map(([l,a,b,u])=>`<div class="pst"><div class="pl">${l}</div><div class="hatch"><i style="height:${b?Math.max(6,a/b*100):6}%"></i></div><div class="pn2">${a}<small> / ${b} ${u}</small></div></div>`).join("")}</div><div class="lvs">${lvRow}</div></div>
   <div class="cols3">
    <div class="panel"><div class="ph"><h3>今日</h3></div>
-     ${dt.lv?`<button class="cta" data-v2go="learn"><span>繼續學習</span><small>Level ${dt.lv} · 下一關：${esc(((N.find(x=>!x.done)||{}).n&&(N.find(x=>!x.done).n.note?"Note · "+N.find(x=>!x.done).n.note.t:N.find(x=>!x.done).n.x.l.title))||"")}</small></button>`:`<div class="small">學習路徑已全部完成 🎉</div>`}
+     ${dt.lv?`<button class="cta" data-v2go="learn"><span>繼續學習</span><small>Level ${dt.lv} · 下一項：${esc(((N.find(x=>!x.done)||{}).n&&(N.find(x=>!x.done).n.note?"Note · "+N.find(x=>!x.done).n.note.t:N.find(x=>!x.done).n.x.l.title))||"")}</small></button>`:`<div class="small">筆記同課堂已全部完成 🎉</div>`}
      <div class="li2"><div><b>📚 今日目標</b><small>${dt.lv?`完成 ${dt.n} 關（${dt.due.slice(5)} 前共 ${dt.left} 關）`:"—"}</small></div></div>
      <div class="li2"><div><b>🃏 溫習 card</b><small>${due} 張到期</small></div>${due?'<button class="b g sm" data-v2go="cards">練習</button>':""}</div>
      ${todayT.map(t=>`<div class="li2"><div><b>📝 ${esc(t.title)}</b><small>今日要考 · ${t.n} 題</small></div><button class="b sm" data-tstart="${t.id}">開始</button></div>`).join("")}</div>
@@ -147,7 +147,7 @@ function renderCal(){const box=$("#v-cal"),pl=plan(),today=todayS();if(!cm){cm=t
   box.innerHTML=`<div class="calh"><button class="b g" data-cm="-1">←</button><h2>${y} 年 ${m} 月</h2><button class="b g" data-cm="1">→</button><button class="b g" data-cm="0">今日</button><button class="b" id="ics">📅 匯出 .ics（手機提醒）</button></div>
   <div class="wk"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="cgrid">${cells}</div>
   <div class="panel" style="margin-top:14px"><div class="ph"><h3>${cd}</h3><span class="small">${cd===today?"今日":diff(today,cd)>0?diff(today,cd)+" 日後":-diff(today,cd)+" 日前"}</span></div>
-   ${ss&&cd>=today&&dt.lv?`<div class="row"><b>📚 學習</b><span>每日目標：完成路徑 ${dt.n} 關</span></div>`:""}
+   ${ss&&cd>=today&&dt.lv?`<div class="row"><b>📝 筆記</b><span>每日目標：${dt.n} 項</span></div>`:""}
    ${sel.map(e=>e.k==="target"?'<div class="row"><b>🎯 遞交 Cadet 申請</b></div>':e.k==="start"?'<div class="row"><b>🚩 學習計劃開始</b></div>':(()=>{const s=stateOf(e.t,today);return `<div class="row"><b>${esc(e.t.title)}</b><span class="small">${e.t.n} 題 · ≥70% 合格</span><span class="chip ${s.k}">${s.l}</span>${s.k==="pass"?"":`<button class="lk" data-tstart="${e.t.id}">考</button>`}</div>`})()).join("")||(ss?"":'<div class="small">喺學習計劃範圍外</div>')}
   </div><div class="small" style="margin-top:10px">計劃規則：Level 1／2／3 截止日喺計劃期 40%／70%／88%；每個星期六週測；申請前 14／7／2 日模擬考。合格線 70%。日期可喺 Dashboard 改。</div>`;
   $("#ics").onclick=()=>{const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//cadet-study//EN"],f=d=>d.replace(/-/g,"");

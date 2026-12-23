@@ -65,10 +65,10 @@ Cadet.add({
   {id:"rt.certuncr",g:"Non-towered",t:"CERT／REG／MIL vs UNCR",d:"CERT/REG/MIL 一定要有電台；UNCR 有電台就要廣播。",pts:["CERT/REG/MIL：必須 radio + broadcast","冇 radio：遠離 10 nm 或高過 1000 ft","UNCR：有 radio 就廣播","Taxi、line-up、join circuit 都要"],rel:["rt.ctaf"],src:"BAK p.160",check:false},
   {id:"rt.nontowered",g:"Non-towered",t:"Calls at Non-towered Aerodromes",d:"到埗：overfly 窗口、join crosswind、base turn call。",pts:["Overfly：elevation + circuit + 500 ft","Joining crosswind for runway ___","Base turn：touch and go for ___ departure","最安全：dead side crosswind join","有 traffic 要報 intentions"],rel:["rt.ctaf","rt.circuit"],src:"ENZO Mass briefing 16 slide 30",check:false},
   // ===== Emergency =====
-  {id:"rt.distress_urgency",g:"Emergency & Lost Comms",t:"Distress vs Urgency",d:"Distress = 即時危險；Urgency = 有危險但唔需要即時援助。",pts:["Distress → MAYDAY","Urgency → PAN-PAN","Safety → SECURITY","唔確定：寧可早 declare","每個情況都要獨立判斷"],rel:["rt.mayday","rt.panpan"],src:"Airspeaks 2.1 p.61; BAK p.50",check:false},
+  {id:"rt.distress_urgency",g:"Emergency & Lost Comms",t:"Distress vs Urgency",d:"Distress = 即時危險；Urgency = 有危險但唔需要即時援助。",pts:["Distress → MAYDAY","Urgency → PAN-PAN","Safety → SÉCURITÉ","唔確定：寧可早 declare","每個情況都要獨立判斷"],rel:["rt.mayday","rt.panpan"],src:"Airspeaks 2.1 p.61; BAK p.50",check:false},
   {id:"rt.mayday",g:"Emergency & Lost Comms",t:"MAYDAY Call",d:"Mayday ×3，callsign，問題，意圖，位置，其他。",pts:["MAYDAY MAYDAY MAYDAY","Callsign (ENZO: ×3)","Nature of emergency","Intentions","Position / level / heading · POB"],rel:["rt.emerg_codes","rt.priority"],src:"Airspeaks p.62; BAK p.51; ENZO Mass briefing 10 slides 33-34",check:false},
   {id:"rt.panpan",g:"Emergency & Lost Comms",t:"PAN-PAN Call",d:"結構同 Mayday 一樣，只係用 PAN-PAN ×3。",pts:["PAN-PAN ×3","同 Mayday 同一結構","例：病人、迷路、fuel疑慮","PSL：早啲 PAN，專心落地","可以升級做 Mayday"],rel:["rt.mayday"],src:"Airspeaks p.63; BAK p.51; ENZO Mass briefing 12 slides 10, 14",check:false},
-  {id:"rt.security",g:"Emergency & Lost Comms",t:"Security (Safety) Call",d:"第三級：SECURITY ×3，用於安全資訊。",pts:["Mayday > Pan-Pan > Security","同樣重複三次","例子教材冇詳列"],rel:["rt.distress_urgency"],src:"BAK p.50",check:true},
+  {id:"rt.security",g:"Emergency & Lost Comms",t:"Sécurité (Safety) Call",d:"第三級：SÉCURITÉ ×3，用於安全資訊。",pts:["Mayday > Pan-Pan > Sécurité","同樣重複三次","例子教材冇詳列"],rel:["rt.distress_urgency"],src:"BAK p.50",check:true},
   {id:"rt.emerg_levels",g:"Emergency & Lost Comms",t:"When to Declare",d:"有疑問就早講；有 loss of control／受傷風險就 Mayday。",pts:["有時間性：至少 Pan-Pan","LOC 或受傷風險：Mayday","Hard-and-fast 規則冇","早講好過遲講","PIC 負最終責任"],rel:["rt.distress_urgency","rt.priority"],src:"BAK p.50",check:false},
   {id:"rt.emerg_freq",g:"Emergency & Lost Comms",t:"Where to Call (121.5)",d:"先用現有 frequency；冇回應再試 FIS，最後 121.5 MHz。",pts:["現行 freq 先","冇回覆：FIS frequency","再冇：121.5 MHz","Squawk 7700","Mayday 之後 ATC 會令全站靜音"],rel:["rt.mayday","rt.emerg_codes"],src:"BAK p.51; Airspeaks 3.4.2",check:false},
   {id:"rt.cancel",g:"Emergency & Lost Comms",t:"Cancel Distress",d:"問題解決：Cancel distress；ATC 發 distress traffic ended。",pts:["Pilot：Cancel distress","ATC：Mayday all stations…","Distress traffic ended","其他飛機恢復使用"],rel:["rt.mayday"],src:"Airspeaks 3.4.2 dialogue 2",check:false},
@@ -76,7 +76,7 @@ Cadet.add({
   {id:"rt.lostcomms",g:"Emergency & Lost Comms",t:"Lost Communications",d:"Squawk 7600 → transmit blind → 跟 ERSA／AIP 程序。",pts:["Squawk 7600","Transmit blind","Aviate 先，之後檢查 radio","查 ERSA EMERG（AU）","FAA VFR：維持 VFR 盡快落"],rel:["rt.blind","rt.lights"],src:"ENZO Mass briefing 08 slide 5; BAK p.52; ATP p.7-3",check:true},
   {id:"rt.blind",g:"Emergency & Lost Comms",t:"Transmitting Blind",d:"收唔到但可能發射得到，就盲發位置同意圖。",pts:["Transmitting blind due to receiver failure","位置、level、heading","意圖：點樣落","其他飛機可能聽到"],rel:["rt.lostcomms"],src:"Airspeaks 3.4.2 dialogue 3",check:false},
   {id:"rt.lights",g:"Emergency & Lost Comms",t:"Tower Light Signals",d:"冇 radio：睇 Tower 燈號——綠、紅、閃綠、閃紅。",pts:["空中：穩綠 = cleared to land","穩紅 = give way, circle","閃綠 = return for landing","閃紅 = unsafe, do not land","閃白：教材話冇意義"],rel:["rt.lostcomms"],src:"BAK Table 2-9 p.52",check:true},
-  {id:"rt.elt",g:"Emergency & Lost Comms",t:"ELT & 121.5",d:"ELT 發射 emergency frequency；開機前後可以監聽 121.5。",pts:["121.5／243 MHz（教材）","電池到期要檢查","太易誤觸發","開飛前同收機後聽 121.5","PSL 前考慮開 ELT"],rel:["rt.emerg_freq"],src:"BAK p.52; ENZO Mass briefing 12 slide 10",check:true},
+  {id:"rt.elt",g:"Emergency & Lost Comms",t:"ELT & 121.5",d:"ELT 發射 emergency frequency；開機前後可以監聽 121.5。",pts:["406 MHz 衛星；121.5 homing","電池到期要檢查","太易誤觸發","開飛前同收機後聽 121.5","PSL 前考慮開 ELT"],rel:["rt.emerg_freq"],src:"BAK p.52; ENZO Mass briefing 12 slide 10; Cospas-Sarsat",check:false},
   {id:"rt.minfuel",g:"Emergency & Lost Comms",t:"Minimum Fuel Advisory (FAA)",d:"FAA：Min fuel 唔係 emergency，只係通知唔可以等。",pts:["Minimum fuel advisory","唔等於 priority","延誤會變 emergency","只係 FAA 教材"],rel:["rt.distress_urgency"],src:"ATP Test Prep ch7 'minimum fuel advisory'",check:true},
   // ===== Equipment =====
   {id:"rt.xpdr",g:"Transponder & Radar",t:"Transponder Modes & Usage",d:"改碼先 SBY，再 ALT；唔同airspace用唔同碼。",pts:["OFF/SBY/ON/ALT/TST","Circuit：1200 + SBY","Training area：1200 + ALT","CTA：clearance 碼 + ALT","Squawk ident = 閃 symbol"],rel:["rt.emerg_codes","rt.ctaclr"],src:"BAK Table 2-8 p.49",check:false},
@@ -188,9 +188,9 @@ Cadet.add({
     C("rt.freq","What is the international emergency frequency?","121.5 MHz.","緊急頻。"),
     C("rt.time","What time reference is used in aviation?","UTC, called Zulu.","Zulu。"),
     C("rt.time","How do you say 0830Z?","ZE-RO AIT TREE ZE-RO, Zulu.","逐位。"),
-    C("rt.time","What is the UTC offset for EST in the BAK text?","UTC = EST minus 10 hours.","EST −10。"),
+    C("rt.time","How do you convert Australian Eastern Standard Time to UTC?","UTC = AEST minus 10 hours.","EST −10。"),
     C("rt.units","What cloud unit is used in radio?","Oktas (eighths of the sky).","八分一。"),
-    C("rt.units","What items does a pilot usually read back from ATIS?","Wind, QNH and runway.","三件事。"),
+    C("rt.units","What do you tell ATC about the ATIS?","The information letter received; read back the QNH and runway when ATC gives them.","報 ATIS 字母；QNH、runway 要 read back。"),
     C("rt.units","In what order does ATIS usually give weather?","Runway, wind, visibility, temperature, dew point, QNH.","順序。"),
     // Structure
     C("rt.struct","What are the four parts of a standard call?","Who you call, who you are, where or state, what you want.","四部分。"),
@@ -286,7 +286,7 @@ Cadet.add({
     C("rt.lights","What does a steady green light mean to an aircraft in flight?","Cleared to land.","綠＝落。"),
     C("rt.lights","What does a steady red light mean in flight?","Give way to other aircraft and continue circling.","紅＝等。"),
     C("rt.lights","What does a flashing red light mean in flight?","Aerodrome unsafe; do not land.","唔好落。"),
-    C("rt.elt","What frequencies does an ELT use per BAK?","121.5 and 243 MHz.","教材如此。","🎧","check"),
+    C("rt.elt","What frequencies does an ELT use?","406 MHz for satellite detection and 121.5 MHz for homing. Older units used 121.5 and 243 MHz only.","406 衛星；121.5 homing。"),
     C("rt.minfuel","What is a minimum fuel advisory (FAA)?","A notice that you cannot accept undue delay; not an emergency.","唔係 emergency。","🎧","check"),
     // Transponder
     C("rt.xpdr","What do you select first when changing a code?","SBY.","先 SBY。"),

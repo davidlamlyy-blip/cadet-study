@@ -4,7 +4,7 @@ function snapshot(){try{const o={t:Date.now()};BK.forEach(k=>o[k]=localStorage.g
   const hasData=BK.some(k=>o[k]&&o[k]!=="{}"&&o[k]!=="null");if(hasData&&(!prev||Date.now()-prev.t>864e5))localStorage.setItem("cadetBackup",JSON.stringify(o))}catch(e){}}
 snapshot();
 Cadet.order.forEach(k=>assignKeys(k,Cadet.subjects[k].cards));migrateKeys();applyEdits();
-TITLES.notes=["筆記","每章整理好嘅重點，睇完先做課堂，再練 card"];
+TITLES.notes=["溫習筆記","直接改，會自動儲存"];
 /* ---------- 掌握度（AI 式估算：熟悉度 box × 逾期折減 × 失誤折減） ---------- */
 function cardScore(c){const o=srs[c._k];if(!o)return 0;let s=(o.b<0?0:o.b)/6;const od=Math.max(0,(Date.now()-o.due)/864e5);s*=Math.max(.4,1-od*.05);s*=1-Math.min(.3,(o.l||0)*.05);return Math.max(0,s)}
 function topicCards(id){return (model().byTopic.get(id)||[]).filter(c=>c.st!=="todo")}
@@ -57,21 +57,6 @@ drawMap=function(){
     $("#lst").innerHTML=`<div class="small chap-hint">每章流程：📝 Note → 🎯 課堂 → 🗺️ 地圖 → 🃏 Card。左邊圓圈＝進度（<i class="sti s0"></i> 未開始　<i class="sti s1"></i> 已睇　<i class="sti s2"></i> 練習中　<i class="sti s3"></i> 已掌握）；右邊標籤＝重要程度（Must／Good）</div><div class="chaps">`+gs.map(g=>{const kids=T.filter(t=>gname(t)===g),done=kids.filter(t=>topicStatus(t.id)>=1).length;
       return `<section class="chap ${curGroup===g?"on":""}" style="--c:${S.color}"><header><b>${esc(g)}</b><span class="small">${done}/${kids.length}</span></header><span class="seg" style="--p:${Math.round(done/kids.length*100)}%"></span><button class="b g notebtn" data-note-open="${esc(S.key+"|"+g)}">📝 Chapter note</button><ol>`+kids.map((t,i)=>`<li><button class="trow" data-topic-go="${esc(t.id)}"><i class="sti s${topicStatus(t.id)}" title="${ST[topicStatus(t.id)][1]}"></i><span class="tt">${esc(t.t)}</span>${t.check?'<span class="warn">!</span>':""}<span class="tier i${impOf(t.id)}">${impOf(t.id)===1?"Must":impOf(t.id)===2?"Good":"Skip"}</span></button></li>`).join("")+`</ol></section>`}).join("")+`</div>`;return}}
   _drawMap()};
-/* ---------- Notes 頁 ---------- */
-let noteSel=null;
-function renderNotes(){
-  const box=$("#v-notes");
-  if(!noteSel){box.innerHTML=`<div class="small chap-hint">揀一個 chapter 睇整理好嘅筆記（跨來源）。睇完撳「標記已睇」會解鎖對應 flash card。</div>`+Cadet.order.map(k=>{const S=SUBJ(k),T=(S.topics||[]).filter(t=>unlocked(t.id));if(!T.length)return "";const gs=[...new Set(T.map(gname))];
-    return `<section class="nsub" style="--c:${S.color}"><h3>${S.emoji} ${esc(S.name)}</h3><div class="nchips">${gs.map(g=>{const kids=T.filter(t=>gname(t)===g),d=kids.filter(t=>topicStatus(t.id)>=1).length;return `<button class="nch" data-note-open="${esc(k+"|"+g)}"><b>${esc(g)}</b><span class="small">${d}/${kids.length}</span></button>`}).join("")}</div></section>`}).join("");return}
-  const [k,g]=noteSel.split("|"),S=SUBJ(k),kids=(S.topics||[]).filter(t=>gname(t)===g);
-  const srcMap=new Map();kids.forEach(t=>(t.src||"").split(/[;；]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{(srcMap.get(x)||srcMap.set(x,[]).get(x)).push(t.t)}));
-  const L=kids.map(t=>t.id).find(id=>lessonFor(id));
-  box.innerHTML=`<div class="nav2"><button class="b g" id="nback">← 全部筆記</button> <span class="small">${S.emoji} ${esc(S.name)}</span></div>
-  <article class="note" style="--c:${S.color}"><h1>${esc(g)}</h1><div class="small">${kids.length} 個概念 · ${srcMap.size} 個來源</div>
-    <div class="acts"><button class="b" id="readall">📖 全部標記為已睇</button>${L?`<button class="b" data-act2="lesson" data-id="${esc(lessonFor(L))}">🎯 做課堂</button>`:""}<button class="b g" data-sub-open="${k}|${esc(g)}">🗺️ 睇地圖</button><button class="b g" data-deck="${k}">🃏 練 card</button></div>
-    <details class="srcsum"><summary>📂 來源一覽（${srcMap.size}）</summary>${[...srcMap].map(([s,a])=>`<div class="srow2"><span class="sc">${esc(s)}</span><span class="small">${a.length} 個概念</span></div>`).join("")}</details>
-    ${kids.map((t,i)=>`<section class="nt-sec" id="n-${esc(t.id)}"><h2><span class="no">${String(i+1).padStart(2,"0")}</span>${esc(t.t)} ${stBadge(t.id)}</h2>${t.check?whyHTML(t.id,true):""}<p class="lead">${esc(t.d||"")}</p>${(t.pts||[]).length?`<ul class="kp">${t.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="srcs">${srcChips(t)}</div><div class="acts"><button class="b g" data-topic-go="${esc(t.id)}">🗺️ 關連</button><button class="b g" data-act2="edit" data-id="${esc(t.id)}">✏️ 編輯</button></div></section>`).join("")}
-  </article>`;window.scrollTo({top:0})}
 const _show=show;
 show=function(v){_show(v);if(v==="notes")renderNotes()};
 /* ---------- 編輯 UI ---------- */
@@ -105,10 +90,8 @@ document.addEventListener("click",e=>{
     if(a.dataset.act2==="note"){if(V2.noted[id])delete V2.noted[id];else V2.noted[id]=Date.now();v2save();refresh2()}
     else if(a.dataset.act2==="edit")editTopic(id);
     else if(a.dataset.act2==="lesson"){show("learn");setTimeout(()=>startLesson(id),50)}return}
-  const n=e.target.closest("[data-note-open]");if(n){noteSel=n.dataset.noteOpen;show("notes");return}
+  const n=e.target.closest("[data-note-open]");if(n){const [k,g]=n.dataset.noteOpen.split("|");nLesson=(notesOf(k).find(x=>x.g===g)||{}).id||null;show("notes");return}
   const so=e.target.closest("[data-sub-open]");if(so){const [k,g]=so.dataset.subOpen.split("|");curSubject=k;curGroup=g;sel=null;show("map");return}
-  if(e.target.id==="nback"){noteSel=null;renderNotes();return}
-  if(e.target.id==="readall"){const [k,g]=noteSel.split("|");(SUBJ(k).topics||[]).filter(t=>gname(t)===g).forEach(t=>{V2.noted[t.id]=V2.noted[t.id]||Date.now()});v2save();refresh2();return}
   if(e.target.id==="addCard"){cardForm(null);return}if(e.target.id==="editCard"&&cur){cardForm(cur);return}
   const md=e.target.closest("[data-mode]");if(md){cmode=md.dataset.mode;try{localStorage.setItem("cadetMode",cmode)}catch(x){}next(true);return}});
 /* ---------- 卡牌模式：Pick／Suggested／General，共用同一份 SRS ---------- */
@@ -131,4 +114,3 @@ renderSet=function(){_renderSet2();const nd=Object.values(V2.edits.del).filter(x
   const d=document.createElement("div");d.className="card-box";d.innerHTML=`<b>✏️ 編輯紀錄</b><div class="small" style="margin:6px 0">已改 ${ne} 項 · 已刪 card ${nd} 張（會跟 GitHub 同步）</div><button class="b g" id="restoreDel" ${nd?"":"disabled"}>還原所有已刪 card</button>`;
   $("#v-set").appendChild(d);$("#restoreDel").onclick=()=>{Object.keys(V2.edits.del).forEach(k=>V2.edits.del[k]={v:0,tm:Date.now()});V2.edits.add.forEach(a=>{if(a.x){a.x=0;a.tm=Date.now()}});v2save();applyEdits();refresh2();renderSet()}};
 
-window.__rnSrc=renderNotes;

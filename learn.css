@@ -1,17 +1,7 @@
 /* Learn（Duolingo 式路徑）— 用 ui.css 嘅 CSS 變數；獨立檔 */
 #v-learn{max-width:720px;margin:0 auto}
-.lstat{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
-.lstat .chip2{background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-weight:700}
 .unit{margin:18px 0 6px;padding:14px 16px;border-radius:18px;color:#0f172a}
 .unit h3{margin:0;font-size:18px}.unit .small{color:#0f172acc}
-.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0}
-.lnode{width:78px;height:78px;border-radius:50%;border:0;font-size:30px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);position:relative;transition:transform .15s;background:#fff}
-.lnode:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.lnode.done{color:#0f172a}.lnode.lock{background:#cfd3da;filter:grayscale(1);cursor:not-allowed;box-shadow:0 6px 0 rgba(0,0,0,.1)}
-.lnode.cur{animation:pulse 1.6s infinite}
-@keyframes pulse{50%{transform:scale(1.07)}}
-.lnode .st{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap}
-.lname{font-size:12px;margin-top:8px;text-align:center;max-width:150px;color:#334155}
 #lesson{position:fixed;inset:0;z-index:2000;background:#f4f5f8;display:none;flex-direction:column}
 #lesson.on{display:flex}
 .lhead{display:flex;align-items:center;gap:12px;padding:14px 16px}

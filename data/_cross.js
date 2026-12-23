@@ -105,7 +105,7 @@ Cadet.cross.push(
 ["met.sigmet","fp.alt-minima","SIGMET → 規劃避開"],
 ["met.windshear","perf.todwind","Wind 對 take-off／landing"],
 ["met.jet","nav.windtri","風影響 track／groundspeed"],
-["met.coriolis","nav.windtri","wind directionwind speed由 pressure gradient"],
+["met.coriolis","nav.windtri","wind direction／speed 由 pressure gradient"],
 ["met.vis","law.vmc","Visibility → VMC criteria"],
 ["met.vis","fp.vmc","Visibility → VMC minima"],
 ["met.fog-rad","fp.alt-minima","Fog → alternate"],

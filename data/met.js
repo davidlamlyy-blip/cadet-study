@@ -47,7 +47,7 @@ T("hk-fronts","4 Fronts & Air Masses","HK: Fronts","HK 見到cold front (約 12�
 // ---- Thunderstorm
 T("ts-conditions","5 Thunderstorm","TS Conditions","三要素：unstable、moisture、lifting trigger。",["Deep instability (~20k ft)","Abundant moisture","Trigger：front、terrain、heating"],["stability","ts-life"],"MTE5 p2; Robson ch3"),
 T("ts-life","5 Thunderstorm","TS Life Cycle","Cumulus → Mature → Dissipating。",["Cu：updraught 10–20 min","Mature：雨開始、20–40 min","Dissipating：全是 downdraught","Anvil 指向高空風"],["ts-conditions","ts-hazards"],"Robson ch3; MTE5"),
-T("ts-types","5 Thunderstorm","TS Types","Single cell、multicell、supercell。",["Multicell：不同階段","Supercell：updraught 傾斜、持久","Line squall：非frontthunderstorm線","Gust front 觸發新 cell"],["ts-life","coldfront"],"MTE5 p2; Robson ch3"),
+T("ts-types","5 Thunderstorm","TS Types","Single cell、multicell、supercell。",["Multicell：不同階段","Supercell：updraught 傾斜、持久","Line squall：唔喺 front 上嘅 thunderstorm 線","Gust front 觸發新 cell"],["ts-life","coldfront"],"MTE5 p2; Robson ch3"),
 T("ts-hazards","5 Thunderstorm","TS Hazards","Windshear、turbulence、icing、hail、lightning、低 vis。",["Hail 可被拋出 several nm","Lightning 影響 compass/ADF","St Elmo's fire / precip static","Severe clear icing"],["microburst","turb","icing-cond"],"Robson ch3; ATP"),
 T("microburst","5 Thunderstorm","Microburst","局部強下衝流，≤4 km；headwind 變 tailwind。",["Downdraught up to ~6000 fpm","Outflow ~45 kt","Virga/dust ring 徵兆","通常 <15 min"],["windshear","ts-hazards"],"Robson ch3; ATP"),
 T("ts-avoid","5 Thunderstorm","TS Avoidance","避開 ≥10 nm，嚴重 20 nm；絕不飛底。",["Weather radar 紅/黃 = 最強","風下方向更遠","唔好起降近thunderstorm","Turbulence penetration speed VB"],["ts-hazards","sigmet"],"Robson ch3; MTE5 p7"),
@@ -79,7 +79,7 @@ T("tc-struct","8 HK & Tropical Cyclone","TC Structure","Eye 最低壓、無雲�
 T("tc-hazard","8 HK & Tropical Cyclone","TC Hazards","Cb/TS、洪水、severe turb/icing、wind shear、hail。",["Lightning、storm surge","最差：右前象限 (NH)","SH 則左前象限"],["tc-struct","hk-windshear"],"MET05 p; Robson ch8"),
 T("tc-move","8 HK & Tropical Cyclone","TC Movement","SE Asia 多向 NW，再轉向 NE。",["Subtropical high 引導","Kuroshio 暖流","難預測"],["tc-form","jet"],"MET05 p"),
 T("tc-class","8 HK & Tropical Cyclone","HK TC Classification","TD→TS→STS→Typhoon→Severe→Super。",["Typhoon >64 kt","Severe ~80–100 kt","Super >100 kt"],["tc-form"],"MET05 p; HKO",true),
-T("hk-signals","8 HK & Tropical Cyclone","HK TC Signals","HKO：1, 3, 8, 9, 10 號信號。",["No.1 Standby","No.3 Strong Wind","No.8 Gale/Storm","No.9 Increasing, No.10 Hurricane"],["tc-class","tc-hazard"],"HKO (非教材)",true),
+T("hk-signals","8 HK & Tropical Cyclone","HK TC Signals","HKO：1, 3, 8, 9, 10 號信號。",["No.1 Standby","No.3 Strong Wind","No.8 Gale/Storm","No.9 Increasing, No.10 Hurricane"],["tc-class","tc-hazard"],"HKO"),
 T("hk-monsoon","8 HK & Tropical Cyclone","HK: Monsoons","冬 NE monsoon 乾冷；夏 SW/S monsoon 濕熱。",["冬：cold surge","夏：thunderstorm、豪雨","Trade winds 對比"],["itcz","hk-fronts"],"Robson ch8; HK",true),
 T("hk-rain","8 HK & Tropical Cyclone","HK: Rainstorm Warnings","黃／紅／黑色暴雨警告。",["Amber/Red/Black","與 Cb、TC、monsoon 有關"],["ts-hazards","hk-monsoon"],"HKO (非教材)",true),
 // ---- Altimetry
@@ -93,7 +93,7 @@ T("metar","10 Met Coding","METAR","每半小時／小時報告，UTC (Z)。",["I
 T("metar-wind","10 Met Coding","METAR Wind","dddss(Ggg)KT；VRB、00000、dddVddd。",["28010KT = 280°/10kt","G = gust","VRB wind direction不定","True north (ATIS 則磁)"],["metar"],"MET06 p"),
 T("metar-vis","10 Met Coding","METAR Visibility & Wx","4 位數 m；9999 ≥10 km。",["+ heavy, - light","TS SH FZ BL MI BC VC","RA DZ SN GR FG BR HZ","R07R/P2000U = RVR"],["metar","vis"],"MET06 p"),
 T("metar-cloud","10 Met Coding","METAR Cloud & Temp/QNH","FEW008 SCT025；CB 加後面；25/24 Q0990。",["VV = vertical visibility","T/Td，M = minus","Q = hPa, A = inHg","NSC/NSW/SKC"],["metar","cloud-amount"],"MET06 p; RJAA ATIS"),
-T("cavok","10 Met Coding","CAVOK","Vis ≥10km、無雲<5000ft、無 CB/TCU、無 sigwx。",["Ceiling and Visibility OK","無降水"],["metar"],"MET06 p; Robson ch9"),
+T("cavok","10 Met Coding","CAVOK","Vis ≥10 km；5000 ft 或最高 MSA（取高）以下冇雲；冇 CB/TCU、冇 sigwx。",["Ceiling and Visibility OK","5000 ft／highest MSA：取較高嗰個"],["metar"],"MET06 p; Robson ch9"),
 T("taf","10 Met Coding","TAF","Aerodrome 預報，ICAO 有效期 6–30 小時；TX/TN temperature。",["0112/0218 = 01日12Z→02日18Z","TX27/0206Z","BECMG FM TEMPO PROB"],["trend","metar"],"MET06 p"),
 T("trend","10 Met Coding","TAF Trend Groups","TEMPO、BECMG、FM、PROB、INTER、NOSIG。",["TEMPO <60 min","INTER <30 min (澳洲用語)","BECMG 漸變，FM 即轉","PROB30/40"],["taf"],"MET06 p; Robson ch9",true),
 T("sigmet","10 Met Coding","SIGMET / AIRMET","危險天氣通告：TS、TC、severe turb/icing、volcanic ash。",["SIGMET：所有 aircraft","AIRMET (CASA) ：FL120 以下較輕","HK FIR 由 HKO 發 (check)"],["ts-hazards","tc-hazard","sigwx"],"Robson ch9; HK",true),
@@ -209,7 +209,7 @@ C("tc-struct","🔄","Direction of rotation in NH?","Counterclockwise.","逆時�
 C("tc-hazard","⚠️","Which quadrant is worst?","The right forward quadrant in the Northern Hemisphere.","右前象限。");
 C("tc-move","🧭","How do typhoons near SE Asia move?","Generally northwest, then recurving to northeast.","NW 然後 NE。");
 C("tc-class","📊","HK tropical cyclone classes?","Tropical depression, tropical storm, severe tropical storm, typhoon, severe typhoon, super typhoon.","六級。",true);
-C("hk-signals","🚩","HK TC signals?","No.1 Standby, No.3 Strong Wind, No.8 Gale or Storm, No.9 Increasing Gale or Storm, No.10 Hurricane.","1/3/8/9/10。",true);
+C("hk-signals","🚩","HK TC signals?","No.1 Standby, No.3 Strong Wind, No.8 Gale or Storm, No.9 Increasing Gale or Storm, No.10 Hurricane.","1/3/8/9/10。");
 C("hk-monsoon","🌧️","HK summer vs winter monsoon?","Winter NE monsoon is cool and dry; summer southwesterly/southerly flow is hot, humid and convective.","冬乾冷夏濕熱。",true);
 C("hk-rain","☔","HK rainstorm warnings?","Amber, Red and Black in increasing severity.","黃紅黑。",true);
 C("altimeter","⏱️","How does an altimeter work?","Aneroid wafers sense static pressure compared with the set reference pressure.","wafer 感壓。");
@@ -229,7 +229,7 @@ C("metar-vis","👁️","What does 9999 mean in METAR?","Visibility 10 km or mor
 C("metar-vis","🌧️","Decode +SHRA TSRA.","Heavy rain showers and thunderstorm with rain.","大陣雨及thunderstorm。");
 C("metar-cloud","☁️","Decode FEW008 SCT025 BKN040.","1–2 oktas at 800 ft, 3–4 oktas at 2,500 ft, 5–7 oktas at 4,000 ft.","FEW/SCT/BKN。");
 C("metar-cloud","🌡️","Decode 25/24 Q0990.","Temp 25°C, dewpoint 24°C, QNH 990 hPa.","Q0990 = 990 hPa。");
-C("cavok","✅","Define CAVOK.","Vis ≥10 km, no cloud below 5000 ft or MSA, no CB/TCU, no significant weather.","CAVOK 條件。");
+C("cavok","✅","Define CAVOK.","Visibility 10 km or more, no cloud below 5000 ft or the highest MSA (whichever is higher), no CB or TCU, and no significant weather.","CAVOK 條件。");
 C("taf","📅","Decode TAF validity 0112/0218.","From 12Z on the 1st to 18Z on the 2nd (30 hours).","30 小時。");
 C("taf","🌡️","Decode TX27/0206Z.","Maximum temperature 27°C forecast at 06Z on the 2nd.","最高溫。");
 C("trend","🔄","BECMG vs TEMPO?","BECMG is a gradual lasting change; TEMPO is temporary, each less than 60 min.","漸變 vs 暫時。");

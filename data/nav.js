@@ -7,9 +7,9 @@ Cadet.add({
   src:"Airspace GNAV01/02 · RNAV01/02 · Compass & VFR Nav · AAEP NAV · ENZO Nav · Ebook Navigation (Aviation Theory Centre) · ATP Test Prep ch2",
   topics:[
   // ===== Earth & Position
-  T("earth","Earth & Position","Earth Shape","Earth 係 ellipsoid（兩極扁），navigation當 perfect sphere。",["Equatorial dia 12751 km","Polar dia 12713 km","Maps / GPS 要用 ellipsoid","日常原理當球體"],["greatcircle","wgs84"],"GNAV01 ch1"),
+  T("earth","Earth & Position","Earth Shape","Earth 係 ellipsoid（兩極扁），navigation當 perfect sphere。",["Equatorial dia 約 12,756 km","Polar dia 約 12,714 km","Maps / GPS 要用 ellipsoid","日常原理當球體"],["greatcircle","wgs84"],"GNAV01 ch1"),
   T("greatcircle","Earth & Position","Great Circle","切開地球成兩半嘅圓，兩點間最短路線。",["Equator + 所有 meridian 都係","最短距離、慳油慳時間","方向要不斷改","Parallel（除 Equator）係 small circle"],["rhumb","latlong"],"GNAV01 ch1"),
-  T("rhumb","Earth & Position","Rhumb Line","切每條 meridian 角度相同嘅線，方向恆定。",["Constant track 易飛","比 great circle 長","除正南北東西，會spin向極點","Parallel 係 rhumb line"],["greatcircle","lambert"],"GNAV01 ch1"),
+  T("rhumb","Earth & Position","Rhumb Line","切每條 meridian 角度相同嘅線，方向恆定。",["Constant track 易飛","比 great circle 長","除正南北東西，會以 spiral 趨向極點","Parallel 係 rhumb line"],["greatcircle","lambert"],"GNAV01 ch1"),
   T("latlong","Earth & Position","Latitude & Longitude","用角度定位：Lat 由 Equator 起，Long 由 Prime Meridian 起。",["Lat 0–90 N/S","Long 0–180 E/W","Prime Meridian = Greenwich","Meridian 指 true N-S"],["nm","timearc"],"GNAV01 ch1"),
   T("nm","Earth & Position","Nautical Mile","地心 1 分角對應嘅弧長；1° = 60 nm。",["1 nm = 1852 m = 1.852 km","1 nm = 1.15 statute mile","沿 meridian 量 lat 即 nm","高緯度 1° long 距離變短"],["latlong","units","1in60"],"GNAV01 ch2"),
   T("timearc","Earth & Position","Time & Arc","地球 24h 轉 360°，即 15° = 1 hr，1° = 4 min。",["East 時間較早（加）","West 時間較遲（減）","UTC 係全球基準","Date line 喺太平洋"],["utc","daylight"],"Ebook Nav ch2"),
@@ -54,7 +54,7 @@ Cadet.add({
   T("trackkeep","Wind & DR","Track-keeping","Actual wind ≠ forecast，一定有 off-track，要喺 checkpoint 改 heading。",["Fix every 5–10 min","時間改 ETA","計 TE + CA","唔好等偏太遠"],["1in60","dr","tolerance"],"GNAV02 ch6; ENZO Nav day 1"),
   T("computer","Wind & DR","Flight Computer","Circular slide rule 計 TAS、wind、time、fuel。",["Wind 面 → HDG + GS","Calc 面 → D/S/T","Wind 要轉 Magnetic","Equipment checklist 必備"],["windtri","dst"],"ENZO Nav day 1; Ebook Nav ch4"),
   T("fuel","Wind & DR","Fuel Plan","Taxi + cruise + alternate + reserve + holding + contingency。",["Final reserve 30 min（ENZO）","Holding 30 min / 每個機場","Taxi 5 min","Margin = FOB − total"],["dst","sg","navlog"],"ENZO Nav day 1 slides 18-19"),
-  T("tod","Wind & DR","Top of Descent","由巡航altitudedescent至 arrival alt，算 TOD 距離。",["Arrival alt = elev + circuit + 500","Descent 500 ft/min","Time = Δalt / 500","Dist = time × (GS/60)"],["dst","arrival"],"ENZO Nav day 1 slide 9"),
+  T("tod","Wind & DR","Top of Descent","由 cruise altitude descent 至 arrival alt，算 TOD 距離。",["Arrival alt = elev + circuit + 500","Descent 500 ft/min","Time = Δalt / 500","Dist = time × (GS/60)"],["dst","arrival"],"ENZO Nav day 1 slide 9"),
   T("navlog","Wind & DR","Navigation Log","逐段記 TRK、wind、HDG、GS、dist、ETI、ETA、fuel。",["Planned vs actual","Revised ETA","SARTIME / Last light","Fuel actual vs min"],["fuel","workcycle","computer"],"ENZO Nav log v2.0"),
   // ===== 1 in 60
   T("1in60","1 in 60 Rule","1 in 60 Rule","60 nm 外 1 nm = 1°；任何單位都得。",["Angle(°) ≈ off / dist × 60","Max angle ≈ 15°","距離或speed單位都可","Wingtip：1000 ft ≈ 1 nm（ENZO）"],["te","ca","corrections"],"Compass & VFR Nav ch6; AAEP Nav Info 2"),
@@ -112,11 +112,11 @@ Cadet.add({
   T("glideslope","ILS","Glide Slope","約 3° 下滑道；pointer 低 = 飛機高於 path。",["UHF 頻率","Needle below = too high","Fly toward the needle","Full scale ±0.7°（approx）"],["ils","rod"],"RNAV01 ILS; ATP ch2", true),
   T("rod","ILS","Rate of Descent Check","ROD = angle × GS / 60 × 100；3° → 約 5 × GS。",["GS 120 → ROD ~600","對照 GS 變","用作 cross-check","GS 越快 ROD 越大"],["glideslope","gs"],"RNAV01 slide 124619; ATP ch2"),
   T("markers","ILS","Marker Beacons","Outer 藍、Middle 琥珀、Inner 白；75 MHz。",["Outer：continuous dashes","Middle：dot-dash","Inner：continuous dots","Compass locator 可代"],["ils"],"ATP Test Prep ch2 (FAA)"),
-  T("ilscat","ILS","ILS Categories","Cat I DH 200 ft, RVR 1800 ft；Cat II DH 100 ft, RVR 1200 ft（FAA）。",["Cat II 需額外 ground equip","Approach light 等","Cat III 更低","不同體系數值略異"],["ils"],"ATP Test Prep ch2 (FAA)", true),
+  T("ilscat","ILS","ILS Categories","Cat I：DH ≥200 ft、RVR ≥550 m；Cat II：DH ≥100 ft、RVR ≥300 m（ICAO）。",["FAA Cat I RVR：2400 ft；有 TDZ＋CL 燈 1800 ft","Cat II 要額外 ground／aircraft equipment","Cat III 更低","不同體系數值略異"],["ils"],"ATP Test Prep ch2 (FAA)", true),
   // ===== GNSS
   T("gnss","GNSS","GNSS vs GPS","GNSS 係統稱；GPS 係美國嗰套。",["GPS (US)","GLONASS (RU)","Galileo (EU)","BeiDou (CN)"],["gpsseg","wgs84"],"RNAV02 GNSS"),
   T("gpsseg","GNSS","GPS Segments","Space、Control、User；24 sats @ ~20,200 km。",["55° inclination","~12 hr orbit","Control：monitor + master","至少 5 sats in view 目標"],["gnss","trilat"],"RNAV02; Ebook ch9"),
-  T("trilat","GNSS","Trilateration","由到衛星距離（時間 × c）定位；3D 要 4 sats。",["3 sats → 2D（已知 alt）","4th sat → clock bias","Range = Δt × c","兩球相交 → 兩點"],["clock","pdop","raim"],"RNAV02; Ebook ch9"),
+  T("trilat","GNSS","Trilateration","由到衛星距離（時間 × c）定位；3D 要 4 sats。",["3 sats → 2D（已知 alt）","4th sat → clock bias","Range = Δt × c","三球相交 → 兩點，一點唔合理"],["clock","pdop","raim"],"RNAV02; Ebook ch9"),
   T("clock","GNSS","Clock Error","Receiver clock 不準；第 4 粒衛星令 receiver 消除偏差。",["Sat 用 atomic clock","Receiver 便宜 clock","Timing 即 range","Trimming 令 fix 收斂"],["trilat"],"Ebook ch9; RNAV02"),
   T("pdop","GNSS","PDOP","Satellite 太集中 → PDOP 高 → 準確度差。",["En route < 6","NPA < 3","分散 = 好","Mask angle ~7.5°"],["trilat","raim","gpserr"],"RNAV02 ch6; Ebook ch9"),
   T("raim","GNSS","RAIM","Receiver 自檢 integrity：5 sats 偵測，6 sats 排除。",["FD = 5 sats","FDE = 6 sats","Baro aiding 可補","失去 RAIM 要通知 ATC"],["pdop","baro","gpshf"],"RNAV02 ch6; Ebook ch9"),
@@ -190,7 +190,7 @@ Cadet.add({
     ["nav.speeds","nav.gs","TAS + wind = GS"]
   ],
   cards:[
-    C("earth","🌍","What shape is the Earth for navigation purposes?","An oblate ellipsoid, flattened at the poles, but treated as a perfect sphere for basic navigation.","Equatorial 12751 km，polar 12713 km。"),
+    C("earth","🌍","What shape is the Earth for navigation purposes?","An oblate ellipsoid, flattened at the poles, but treated as a perfect sphere for basic navigation.","Equatorial 約 12,756 km，polar 約 12,714 km。"),
     C("earth","🗺️","Why does the Earth's real shape matter?","Map production and satellite systems such as GPS depend on an accurate ellipsoid model.","GPS 用 WGS84 ellipsoid。"),
     C("greatcircle","⭕","What is a great circle?","A circle whose plane passes through the centre of the Earth, dividing it into two equal halves.","兩點最短路線。"),
     C("greatcircle","⭕","Name two properties of a great circle.","It is the shortest path between two points on a sphere and has the same circumference as every other great circle.","圓周全部相同。"),
@@ -239,8 +239,8 @@ Cadet.add({
     C("gs","➕","How is ground speed derived from TAS?","Ground speed = TAS ± wind component along track; headwind subtracts, tailwind adds.","Head −，tail +。"),
     C("mach","⚡","Define Mach number.","The ratio of true airspeed to the local speed of sound; LSS depends only on temperature.","M = TAS/LSS。"),
     C("mach","🧮","Formula for local speed of sound?","LSS = 38.945 × √T (kelvin), in knots.","教材公式。"),
-    C("units","⚖️","Convert 1900 lb to kg.","1900 ÷ 2.2 = about 863 kg.","Slides exercise。"),
-    C("units","🧮","MTOW 6.8 t, ZFW 4500 kg, fuel 1900 lb. Within limit?","Fuel 863 kg, TOW 5363 kg < 6800 kg, so yes.","Calculation。"),
+    C("units","⚖️","Convert 1900 lb to kg.","1900 ÷ 2.205 = about 862 kg.","Slides exercise。"),
+    C("units","🧮","MTOW 6.8 t, ZFW 4500 kg, fuel 1900 lb. Within limit?","Fuel 862 kg, TOW 5362 kg < 6800 kg, so yes.","Calculation。"),
     C("units","🧮","Convert 80 imp gal to litres.","80 × 4.546 = 363.7 L.","1 imp gal = 4.546 L。"),
     C("units","🧮","Convert 175 km in 25 min to NM per hour.","175 ÷ 25 × 60 = 420 km/h; ÷ 1.852 = 227 kt.","Calculation。"),
     C("sg","⛽","How do you convert litres to kg for fuel?","Mass in kg = litres × specific gravity.","SG 0.7–0.82。"),
@@ -343,7 +343,7 @@ Cadet.add({
     C("glideslope","🛬","Needle below centre means?","Aircraft is above the glide slope.","Fly down。"),
     C("rod","🧮","ROD for 3° at 120 kt GS?","About 600 fpm (5 × GS).","Rule。"),
     C("markers","🔊","Marker colours?","Outer blue, middle amber, inner white.","OMI。"),
-    C("ilscat","🛬","Cat I minima (FAA)?","DH 200 ft, RVR 1800 ft.","FAA。"),
+    C("ilscat","🛬","What are the ILS Cat I minima?","Decision height not lower than 200 ft and RVR not less than 550 m (FAA: RVR 2400 ft, or 1800 ft with touchdown zone and centreline lights).","ICAO 550 m；FAA 用 ft。"),
     C("gnss","🛰️","GNSS vs GPS?","GNSS is the umbrella term; GPS is the US system.","GNSS 包 GPS。"),
     C("gpsseg","🛰️","GPS segments?","Space, control, user.","三部分。"),
     C("gpsseg","🛰️","GPS orbit?","About 20,200 km, 55° inclination, ~12 hr period.","24 sats。"),

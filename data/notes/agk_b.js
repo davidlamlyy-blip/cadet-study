@@ -53,7 +53,7 @@ notes:`## 1. 基本電學
 - **Series**：I 相同；**Parallel**：V 相同。
 
 ## 2. C172SP system
-- **28 V DC**，belt-driven **50 A alternator**、**24 V battery**。
+- **28 V DC**，belt-driven **60 A alternator**、**24 V battery**。
 - Split primary bus + essential bus。
 - **Avionics bus** 經 avionics master：隔離起動等 transient，保護 electronics。
 - Master switch 有 **BAT** 同 **ALT** 兩半。
@@ -74,12 +74,12 @@ notes:`## 1. 基本電學
 - 再跳 = 真故障。
 - 所有 procedure 以機型 POH／AFM 為準。`,
 sum:`- **V = IR、P = VI**；長、細、熱 → R 大。
-- C172SP：**28 V DC、50 A alternator、24 V battery**。
+- C172SP：**28 V DC、60 A alternator、24 V battery**。
 - Alternator 壞：shed load、落地。
 - CB：等 **90 秒**、reset **一次**、有煙唔 reset。`,
 mcq:[
 {q:"A 28 V system draws 5 A. The power used is:",o:{A:"5.6 W",B:"33 W",C:"140 W",D:"280 W"},a:"C",why:"P = V × I = 28 × 5 = 140 W.",zh:"P = 28 × 5 = 140 W。"},
-{q:"The C172SP alternator is rated at:",o:{A:"12 A",B:"28 A",C:"50 A",D:"100 A"},a:"C",why:"It has a belt-driven 50 A alternator.",zh:"C172SP alternator 係 50 A。"},
+{q:"The C172SP alternator is rated at:",o:{A:"12 A",B:"28 A",C:"60 A",D:"100 A"},a:"C",why:"It has a belt-driven 60 A alternator.",zh:"C172SP alternator 係 60 A。"},
 {q:"A circuit breaker trips and there is a burning smell. You should:",o:{A:"Reset it at once",B:"Wait 90 seconds and reset it",C:"Not reset it",D:"Reset it twice"},a:"C",why:"Smoke or a burning smell means do not reset.",zh:"有燒焦味唔好 reset。"}
 ]},
 {id:"ln.agk.gear",k:"agk",n:9,t:"Landing Gear & Brakes",g:"Landing Gear & Brakes",lesson:"agk-2-3",src:["AGK07–08","C172SP POH","Lecture"],

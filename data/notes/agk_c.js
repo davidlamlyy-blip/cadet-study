@@ -54,7 +54,7 @@ notes:`## C172SP 快速數字
 | Propeller | Fixed pitch，two-blade，76 in |
 | Fuel | **56 US gal total、53 usable**、3 unusable；每邊 28 gal |
 | Oil sump | 8 qt |
-| Electrical | 28 V DC、24 V battery、50 A alternator |
+| Electrical | 28 V DC、24 V battery、60 A alternator |
 | Vacuum | 4.5–5.5 inHg |
 
 - Fuel injected → **冇 carburettor，亦都冇 carb heat**。

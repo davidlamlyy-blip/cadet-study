@@ -101,7 +101,7 @@ Cadet.course({key:"agk",name:"Aircraft General Knowledge",emoji:"⚙️",color:"
   {t:"teach",title:"基本公式",say:"<b>V = IR</b>，<b>P = VI</b>。導線長、細、熱，resistance 就大。"},
   {t:"mcq",q:"A 24 V circuit has 6 Ω resistance. The current is:",opts:["4 A","144 A","30 A"],a:0,why:"I = V ÷ R = 24 ÷ 6 = 4 A."},
   {t:"mcq",q:"A 28 V bus supplies 10 A. The power is:",opts:["280 W","38 W","2.8 W"],a:0,why:"P = V × I = 28 × 10."},
-  {t:"teach",title:"C172SP",say:"<b>28 V DC</b>、belt-driven <b>50 A alternator</b>、<b>24 V battery</b>。Avionics master 隔離 transient。",viz:{k:"agk",t:"C172SP DC System"}},
+  {t:"teach",title:"C172SP",say:"<b>28 V DC</b>、belt-driven <b>60 A alternator</b>、<b>24 V battery</b>。Avionics master 隔離 transient。",viz:{k:"agk",t:"C172SP DC System"}},
   {t:"tf",q:"The avionics master protects electronics from transients, such as during start.",a:true,why:"It isolates the avionics bus."},
   {t:"teach",title:"Alternator 壞咗",say:"靠 battery → <b>shed load、盡快落地</b>。CB：等 <b>90 秒</b>，只 reset <b>一次</b>，有煙唔 reset。"},
   {t:"mcq",q:"What is the circuit breaker rule?",opts:["Wait about 90 s and reset once if no smoke","Reset repeatedly until it holds","Never touch it in flight under any condition"],a:0,why:"A second trip means a real fault."},

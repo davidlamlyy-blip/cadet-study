@@ -36,7 +36,7 @@ const TP=[
 ["agk.fuelinj","fi","Fuel Injection","Pump、control unit、distributor、nozzle。",["優：少 icing、反應快","優：分trim均、易冷啟動","缺：熱機難起動","缺：vapour lock"],["agk.carb","agk.mixture","agk.c172sp"],S1+" / "+FC],
 ["agk.mixture","fi","Mixture & Leaning","混合比；巡航 lean、落降前 rich。",["Rich：冷卻較好","Lean：慳油、EGT 升","DA40 lean assist：peak 後 enrich −100","落降前 rich；高 density altitude 跟 POH"],["agk.egtcht","agk.carb","agk.fuelinj"],FC+" / "+C172],
 ["agk.altair","fi","Alternate Air","Air filter 塞咗，開 door 吸機艙空氣。",["C172SP：spring-loaded door","全throttle約失 10% power","DA40：手動 lever","MAP 突降時用"],["agk.carbheat","agk.fuelinj"],C172+" / "+DA],
-["agk.egtcht","fi","EGT vs CHT","EGT＝排temperature；CHT＝缸頭溫。",["EGT 準確反映混合比","CHT 反映 power stroke 熱量","DA40 CHT max 500°F"],["agk.mixture","agk.cooling"],S2+" / "+DA],
+["agk.egtcht","fi","EGT vs CHT","EGT＝exhaust gas temperature；CHT＝cylinder head temperature。",["EGT 準確反映混合比","CHT 反映 power stroke 熱量","DA40 CHT max 500°F"],["agk.mixture","agk.cooling"],S2+" / "+DA],
 ["agk.boost","fi","Supercharger vs Turbocharger","加壓進氣令高空保持 manifold pressure。",["Super：齒輪由 engine 驅動","Turbo：排氣驅動 turbine","Wastegate 控 boost","落 MAP 計睇"],["agk.critalt","agk.mapcsp"],S4],
 ["agk.critalt","fi","Rated vs Critical Altitude","Turbo 擎維持 MAP 嘅最高altitude。",["Rated power：最大連續 power","Rated altitude＝full throttle height","Critical alt：以上 MAP 維持唔到","空氣density隨altitude跌"],["agk.boost"],S4],
 
@@ -76,7 +76,7 @@ const TP=[
 
 ["agk.elecbasic","el","Volts, Amps, Ohms","Current A、Voltage V、Resistance Ω。",["V = IR","P = V × I","Resistance ↑：長、細、熱","Series：I 同；Parallel：V 同"],["agk.acdc","agk.battery"],S7],
 ["agk.acdc","el","AC vs DC","DC 單向；AC 周期反向。",["Hz＝每秒 cycle","3-phase","AC → DC：rectifier／TR","DC → AC：inverter"],["agk.elecbasic","agk.acairliner"],S7],
-["agk.c172elec","el","C172SP Electrical System","28 V DC、50 A alternator、24 V battery。",["Split primary bus＋essential bus","Avionics bus 經 avionics master","Master switch：BAT／ALT","Airspace slide 係舊款 14 V/12 V"],["agk.alternator","agk.bus","agk.c172sp"],C172+" / "+S7],
+["agk.c172elec","el","C172SP Electrical System","28 V DC、60 A alternator、24 V battery。",["Split primary bus＋essential bus","Avionics bus 經 avionics master","Master switch：BAT／ALT","Airspace slide 係舊款 14 V/12 V"],["agk.alternator","agk.bus","agk.c172sp"],C172+" / "+S7],
 ["agk.battery","el","Batteries","Lead-acid vs NiCad。",["功能：起動、備用電","Lead-acid：安全、電壓逐漸跌","NiCad：電壓穩、會 thermal runaway","容量 Ah ＝ 電流 × 時間"],["agk.elecbasic","agk.elecfail"],S7],
 ["agk.alternator","el","Alternator/Generator","Engine 驅動；輸出 AC 經 rectifier 變 DC。",["ACU 調壓","Low voltage warning","Overvoltage → 保護跳掣","Alternator 最低輸出喺 idle"],["agk.ammeter","agk.c172elec"],S7+" / "+C172],
 ["agk.ammeter","el","Ammeter vs Loadmeter","Ammeter：+／− battery 電流；Loadmeter：alternator 輸出。",["Ammeter 零位喺中間","− ＝ battery 放電","Loadmeter 只顯示 alternator 負載"],["agk.alternator","agk.elecfail"],S7],
@@ -123,7 +123,7 @@ const TP=[
 ["agk.failpass","ap","Fail-Passive vs Fail-Operational","Autoland 冗餘概念。",["Fail-passive：2 AP，失效無 autoland","Fail-operational：3 AP","Airbus：CAT 3 SINGLE vs DUAL"],["agk.ap"],S10],
 ["agk.envprot","ap","Flight Envelope Protection","喺安全邊界內保護，唔等於不會stall。",["Bank、pitch、load factor、AoA 限制","AP 用到 limit","嚴重 upset 保護可能失效"],["agk.afcs"],S10,true],
 
-["agk.warnclass","wn","Warning Classes","Warning／Caution／Advisory。",["Warning：red、即時行動","Caution：amber","EASA CS 25.1322 顏色","Aural＋visual"],["agk.configwarn","agk.fire"],S11],
+["agk.warnclass","wn","Warning Classes","Warning／Caution／Advisory。",["Warning：red、即時行動","Caution：amber／yellow","Advisory：唔用 red／green","Aural＋visual"],["agk.configwarn","agk.fire"],S11],
 ["agk.configwarn","wn","Configuration & Gear Warnings","take-off config 同 gear 位置警告。",["take-off horn：trim／brake／flap／slat","Gear warning：未鎖下","Gear position vs lever 不符"],["agk.warnclass"],S11],
 ["agk.fire","wn","Fire & Yaw Damper Warnings","Engine fire：紅燈＋bell。",["Fire bell inhibit：take-off至 400 ft AGL","Yaw damper inop：amber","Evacuation signal"],["agk.warnclass"],S11],
 ["agk.gpws","wn","GPWS","地形接近警告，用 radio altimeter 等輸入。",["Inputs：airspeed、baro、radio alt、G/S、flap","Visual＋aural","EGPWS 加 look-ahead terrain"],["agk.gpwsmodes","agk.gpwsrec"],S11],
@@ -139,7 +139,7 @@ const topics=TP.map(r=>({id:r[0],g:G[r[1]],t:r[2],d:r[3],pts:r[4],rel:r[5],src:r
 
 const links=[
 ["agk.fourstroke","agk.valves","Valve overlap 令排氣帶走新混合氣"],
-["agk.compratio","agk.detonation","CR 高 → pressuretemperature高 → 易爆燃"],
+["agk.compratio","agk.detonation","CR 高 → pressure、temperature 高 → 易爆燃"],
 ["agk.detonation","agk.preign","兩種異常燃燒，一個係太早點燃"],
 ["agk.magneto","agk.dualign","兩個 mag 令燃燒更完全＋有 redundancy"],
 ["agk.ignswitch","agk.magneto","Switch 接地 primary circuit"],
@@ -334,7 +334,7 @@ K("agk.elecbasic","Which factors increase resistance?","Longer conductor, smalle
 K("agk.elecbasic","Series versus parallel circuits?","Series: same current, voltages add. Parallel: same voltage, currents add.","串 vs 並。");
 K("agk.acdc","Difference between AC and DC?","DC flows one way; AC periodically reverses direction.","直流／交流。");
 K("agk.acdc","What converts AC to DC and DC to AC?","Rectifier (or transformer-rectifier) for AC to DC; inverter for DC to AC.","Rectifier／inverter。");
-K("agk.c172elec","Describe the C172SP electrical system.","28 V DC powered by a belt-driven 50 A alternator and a 24 V battery, with split primary bus and essential bus.","C172SP 電系統。");
+K("agk.c172elec","Describe the C172SP electrical system.","28 V DC powered by a belt-driven 60 A alternator and a 24 V battery, with split primary bus and essential bus.","C172SP 電系統。");
 K("agk.c172elec","Why is the avionics master separate?","To isolate sensitive electronics from harmful transients, for example at starting.","隔離瞬變電壓。");
 K("agk.c172elec","Why does the Airspace slide differ from the C172SP POH?","The slide shows an older 14 V DC system with a 12 V battery; the 172S POH states 28 V and 24 V.","舊款 vs C172SP。","check");
 K("agk.battery","Compare lead-acid and NiCad batteries.","Lead-acid is less prone to overheating but loses voltage as it discharges; NiCad holds voltage but can thermal runaway.","Lead-acid vs NiCad。");
@@ -418,7 +418,7 @@ K("agk.envprot","What does flight envelope protection do?","Keeps the aircraft w
 
 // ---- Warnings
 K("agk.warnclass","What are the three alert levels?","Warnings (immediate action), cautions (action soon) and advisories (when convenient).","三級。");
-K("agk.warnclass","Colours under CS 25.1322?","Red for warning, amber for caution, green for safe operation.","紅、琥珀、綠。");
+K("agk.warnclass","Colours under CS 25.1322?","Red for warning, amber or yellow for caution, and any colour except red or green for advisory.","紅、琥珀／黃；advisory 唔可以用紅或綠。");
 K("agk.warnclass","What are inhibits?","Alerts suppressed in critical phases, for example fire bell from nose wheel off to 400 ft AGL.","take-off抑制。");
 K("agk.configwarn","What triggers a take-off configuration warning?","Thrust advanced with stabiliser trim, park brake, flaps, slats or speed brake out of take-off setting.","take-off config。");
 K("agk.configwarn","What gear warning is required?","Aural warning if landing attempted gear not locked down, or position inconsistent with lever.","Gear 警告。");
@@ -624,19 +624,19 @@ const A=[
  const l3=H.el("line",{x1:330,y1:150,x2:480,y2:150,stroke:"#38bdf8","stroke-width":6,"stroke-dasharray":"10 8"},svg);
  const am=X(H,svg,330,260,"","#fde047",14), lm=X(H,svg,330,282,"","#34d399",13), en=X(H,svg,560,260,"","#fde047",14);
  let load=25,cap=35,master=true,altOn=true,fail=false,off=0,batI=0,altI=0;
- H.slider(box,"Load A",5,60,25,v=>{load=v;calc()});
+ H.slider(box,"Load A",5,70,25,v=>{load=v;calc()});
  H.slider(box,"Battery Ah",10,60,35,v=>{cap=v;calc()});
  const b1=H.button(box,"Master BAT：ON",()=>{master=!master;b1.textContent="Master BAT："+(master?"ON":"OFF");calc()});
  const b2=H.button(box,"ALT switch：ON",()=>{altOn=!altOn;b2.textContent="ALT switch："+(altOn?"ON":"OFF");calc()});
  const b3=H.button(box,"Alternator 故障",()=>{fail=!fail;b3.textContent=fail?"Alternator 已故障（再撳修復）":"Alternator 故障";calc()});
  function calc(){
   const altOK=master&&altOn&&!fail;
-  altI=altOK?Math.min(load,50):0;
-  batI=master?(altOK?(load>50?-(load-50):Math.min(8,50-load)):-load):0;
+  altI=altOK?Math.min(load,60):0;
+  batI=master?(altOK?(load>60?-(load-60):Math.min(8,60-load)):-load):0;
   l1.setAttribute("opacity",altI>0?1:.15);l2.setAttribute("opacity",batI!==0?1:.15);
   l2.setAttribute("stroke",batI>0?"#34d399":"#fbbf24");
   am.textContent="Ammeter："+(batI>0?"+":"")+batI.toFixed(0)+" A（"+(batI>0?"battery 充電":(batI<0?"battery 放電":"零"))+"）";
-  lm.textContent="Loadmeter：alternator 輸出 "+altI.toFixed(0)+" A / 50 A";
+  lm.textContent="Loadmeter：alternator 輸出 "+altI.toFixed(0)+" A / 60 A";
   const dis=batI<0?-batI:0;
   en.textContent=dis>0?"Battery 可撐約 "+(cap/dis*60).toFixed(0)+" min（"+cap+"Ah ÷ "+dis.toFixed(0)+"A，理想）":"";
   say(!master?"Master OFF：全機冇電（mag 照行）":(altOK?"Alternator 供電，剩餘電流充 battery":"Alternator 失效：battery 供電 → 卸載（load shed）、盡快落地"));
@@ -687,7 +687,7 @@ const A=[
  function calc(){
   const q0=0.5*1.225*Math.pow(v0*0.5144,2);
   let ias=v0,alt=5000+dh,v=vs,msg="正常：三個儀錶都準";
-  if(sc==1){const q=q0+3300*dh/1000;ias=Math.sqrt(2*Math.max(0,q)/1.225)/0.5144;msg=dh>0?"Pitot pressure被鎖住，static 隨climbdescent → ASI over-read（像 altimeter）":(dh<0?"descent → ASI under-read":"altitude冇變 → 暫時準")}
+  if(sc==1){const q=q0+3300*dh/1000;ias=Math.sqrt(2*Math.max(0,q)/1.225)/0.5144;msg=dh>0?"Pitot pressure被鎖住，static 隨 climb／descent → ASI over-read（像 altimeter）":(dh<0?"descent → ASI under-read":"altitude冇變 → 暫時準")}
   if(sc==2){ias=0;msg="Ram 塞但 drain 通：pitot pressure洩走 → ASI 歸零"}
   if(sc==3){const q=q0-3300*dh/1000;ias=Math.sqrt(2*Math.max(0,q)/1.225)/0.5144;alt=5000;v=0;msg=dh>0?"Static 被鎖住：ALT 凍結、VSI 0；climb ASI under-read":"Static 被鎖住：ALT 凍結、VSI 0；descent ASI over-read（危險）"}
   const f=cl(ias/200,0,1)*Math.PI;

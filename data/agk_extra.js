@@ -74,7 +74,7 @@ T("decomp",GO,"Decompression","Explosive <0.5 秒；rapid 較慢。",["主要危
 
 // ===== Electrical monitoring / misc =====
 T("voltdiag","Electrical","Voltmeter Diagnostics","電壓睇 alternator 狀態。",["28 V 系統正常約 27.5 V","14 V 系統約 13.75 V","Alternator 失效 28 V → 約 25 V","跌到 24 V＝battery 近乾","over-voltage：關 ALT、減載、盡快落地"],["alternator","battery","elecfail"],RB,false);
-T("cbreset","Electrical","Circuit Breaker Reset Rule","等 90 秒；只 reset 一次。",["Bimetal 要時間冷卻","有燒焦味／煙：唔好 reset","可能就關咗設備先 reset","再跳＝真故障","Overload switch 可手動開"],["cb","bus","elecfail"],RB,false);
+T("cbreset","Electrical","Circuit Breaker Reset Rule","等 90 秒；只 reset 一次。",["Bimetal 要時間冷卻","有燒焦味／煙：唔好 reset","只 reset 飛行必需嘅系統","再跳＝真故障","Overload switch 可手動開"],["cb","bus","elecfail"],RB,false);
 T("cabinheat","Pneumatic & Pressurisation","Cabin Heating Types","Exhaust muff、fuel暖氣、bleed air。",["Muff：最簡單，有 CO 風險","Fuel-fired heater：要 vent 好","Combustion heater：pressure令漏氣向外","Bleed air：turbine 機，有 check valve／sensor","懷疑 CO → 關暖氣、開風、落地"],["comon","exhaust","aircon"],PH+" / "+RB,false);
 T("altsetting","Instruments","Altimeter Settings & Errors","設定錯就讀數錯；temperature影響 true altitude。",["QNH／STD 29.92 inHg／1013 hPa","設定偏高 → 讀數偏高","約 1,000 ft 對 1 inHg（ATP）","冷於 standard → true 低過 indicated","地面誤差 >75 ft（FAA）需存疑"],["altvsi","pitotstatic","asi"],AT+" ch2",true);
 T("machmeter","Instruments","Machmeter & Air Data","Mach＝speed／聲速，用 pitot＋static。",["IAS 只喺海平面標準一致","TAS 高空通常高過 IAS","Machmeter 經 altimeter 機件修正","Jet 常有三套 pitot-static","Aux 系統供非飛行instrument"],["asi","pitotstatic","g1000adc"],AT+" ch2",false);
@@ -193,7 +193,7 @@ K("cabinalt","What is typical cabin altitude at max cruise?","About 8,000 ft.","
 K("decomp","How is explosive decompression defined?","Cabin pressure change faster than the lungs can decompress, under about 0.5 seconds.","Explosive。");
 K("decomp","What is the immediate action in decompression?","Don oxygen masks and start emergency descent.","戴氧氣罩。");
 K("voltdiag","What should a 28 V voltmeter read normally?","About 27.5 V; about 25 V after alternator failure.","27.5 V。");
-K("cbreset","What is the circuit breaker reset rule?","Wait about 90 seconds and reset once if no smoke or burning smell.","重置一次。");
+K("cbreset","What is the circuit breaker reset rule?","Reset only if the system is essential and there is no smoke or burning smell: let it cool (about 90 seconds), reset once, and leave it out if it trips again.","重置一次。");
 K("cabinheat","Why is exhaust muff heat a risk?","A crack lets carbon monoxide into the cabin.","CO 風險。");
 K("altsetting","What if the altimeter setting is too high?","It reads higher than actual altitude.","偏高。");
 K("altsetting","Rule of thumb for altimeter setting error?","About 1,000 ft per 1 inHg.","1000 ft。");

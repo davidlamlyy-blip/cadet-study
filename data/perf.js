@@ -90,7 +90,7 @@ topics:[
 {id:"perf.glideweight",g:"Glide & Descent",t:"Weight in a Glide",d:"weight唔改變 glide angle，只提高最佳speed。",pts:["DA40: 76 kt @1200 kg","73 @1150, 68 @1000, 60 @850","實際：保持 best glide speed"],rel:["perf.bestglide"],src:"ENZO 04 slide 30-31; DA40 AFM 3.4"},
 {id:"perf.glideflap",g:"Glide & Descent",t:"Flap in a Glide",d:"Flap 增加 drag，glide 變陡、距離縮短。",pts:["確定到 field 先放 flap"],rel:["perf.glideratio"],src:"ENZO 04; BAK p228"},
 {id:"perf.glidewind",g:"Glide & Descent",t:"Wind in a Glide",d:"風只改 descent angle over ground 同 range。",pts:["Headwind: 角度大、range 短","Tailwind: 角度細、range 長"],rel:["perf.bestglide"],src:"ENZO 04 slide 33"},
-{id:"perf.glidestretch",g:"Glide & Descent",t:"Don't Stretch the Glide",d:"拉高nose想滑遠只會更差：太慢 mush，太快 drag 大。",pts:["低於 undershoot 要加 power","每 1000 ft 暖engine"],rel:["perf.bestglide"],src:"BAK p228"},
+{id:"perf.glidestretch",g:"Glide & Descent",t:"Don't Stretch the Glide",d:"拉高nose想滑遠只會更差：太慢 mush，太快 drag 大。",pts:["低於 undershoot 要加 power","每 1000 ft 加 power 暖一暖 engine"],rel:["perf.bestglide"],src:"BAK p228"},
 {id:"perf.descentfactors",g:"Glide & Descent",t:"Descent Factors Summary",d:"weight、flap、wind、power 對 angle / rate / range 的影響。",pts:["Flap down: 角度↑ range↓","H/W: 角度↑ range↓","Power↑: rate↓ range↑","Weight: rate↑, 角度不變"],rel:["perf.glidewind","perf.glideflap","perf.glideweight"],src:"ENZO 04 slide 35"},
 // ---------- Range & Endurance
 {id:"perf.rangeprop",g:"Range & Endurance",t:"Max Range (Propeller)",d:"最大航程喺 L/D max（最佳 glide speed）。",pts:["Speed = Vmd","Range = 每單位 fuel 距離"],rel:["perf.dragcurve","perf.bestglide","perf.range"],src:"ATP ch4 cruise; BAK"},
@@ -507,7 +507,7 @@ anims:[
  H.slider(box,"Runway m",400,1500,1200,v=>{tora=v;upd()},50);
  H.button(box,"Toggle x1.15 factor",()=>{sf=sf?0:1;upd()});
 }},
-{title:"Crosswind Component",hint:"改wind directionwind speed，睇 crosswind／headwind",build(box,H){
+{title:"Crosswind Component",hint:"改 wind direction／speed，睇 crosswind／headwind",build(box,H){
  const svg=H.svg(box,700,320),say=H.note(box);
  const cx=180,cy=160;
  H.el("rect",{x:cx-14,y:20,width:28,height:280,fill:"#475569"},svg);

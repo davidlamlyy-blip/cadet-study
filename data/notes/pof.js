@@ -77,9 +77,9 @@ notes:`## 1. 核心概念
 | 因素 | 對 stall speed | 點解 |
 | weight (Weight) ↑ | ↑ | 要更多lift，同speed下 AoA 要更大 |
 | 放 flaps | ↓ | 增加camber同面積，低速都有lift |
-| 開throttle (power-on) | ↓ | propellerairflow吹過wing＋thrust分量 |
+| 開throttle (power-on) | ↓ | propeller airflow 吹過wing＋thrust分量 |
 | Load factor n ↑（turn／拉nose） | ↑ √n 倍 | lift要等於 n × weight |
-| 冰／霜／污垢 | ↑ | 表面變粗糙，critical AoA 同liftdescent |
+| 冰／霜／污垢 | ↑ | 表面變粗糙，critical AoA 同 lift 下降 |
 | altitude | IAS 約相同 | Stall 嘅 IAS 變化好細；TAS 較高 |
 
 - 速記：**Vs（turn） = Vs（level flight） × √n**。60° bank angle n = 2 → Vs × 1.41。
