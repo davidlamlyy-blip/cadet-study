@@ -115,7 +115,7 @@ cards:[
 {e:"🛫",q:"Why is lifting off below the recommended speed dangerous?",a:"The aeroplane may fly in ground effect but settle back once it leaves ground effect because induced drag rises.",zh:"高 DA、重時更危險。",topic:"perf.groundeffect",st:"ok"},
 {e:"🛫",q:"What happens in ground effect during landing?",a:"Drag falls, lift rises and the aeroplane floats if speed is excessive; power reduction may be needed to stay on the glidepath.",zh:"Float。",topic:"perf.groundeffect",st:"ok"},
 {e:"🛫",q:"Why not retract gear or flaps right at lift-off?",a:"Wait until a positive rate of climb is established and a safe altitude is reached.",zh:"PHAK。",topic:"perf.groundeffect",st:"ok"},
-{e:"🛫",q:"Define V1.",a:"The takeoff decision speed: a critical engine failure below it means abort; above it you continue the take-off.",zh:"ATP。",topic:"perf.v1",st:"ok"},
+{e:"🛫",q:"Define V1.",a:"The maximum speed by which the first action to stop must be taken. If an engine fails before V1, reject; at or after V1, continue the take-off.",zh:"ATP。",topic:"perf.v1",st:"ok"},
 {e:"🛫",q:"Define VR, V2 and VMU.",a:"VR is the rotation speed; V2 is the take-off safety speed with a critical engine out; VMU is the minimum unstick speed without a tail strike.",zh:"全部 IAS。",topic:"perf.v1",st:"ok"},
 {e:"🛫",q:"What increases the computed V1?",a:"Higher gross weight, pressure altitude and temperature raise V1; lowering any of them lowers V1.",zh:"ATP。",topic:"perf.v1",st:"ok"},
 {e:"🛫",q:"How does an upslope affect V1 (ATP)?",a:"A significant upslope requires an increase in V1; a downslope requires a decrease.",zh:"風一般唔直接改 V1。",topic:"perf.v1",st:"ok"},

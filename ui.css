@@ -2,7 +2,7 @@
 --c1:#23262e;--ok:#16a34a;--bad:#e11d48;--hot:#d97706;--r:18px;--sh:0 8px 24px rgba(40,48,66,.12),0 1px 0 rgba(255,255,255,.9) inset}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:70px}
-body{margin:0;background:linear-gradient(160deg,#e4e6ea,#c9ccd3);background-attachment:fixed;color:var(--ink);font:15px/1.5 -apple-system,"PingFang HK",system-ui,sans-serif}
+body{text-autospace:normal;margin:0;background:linear-gradient(160deg,#e4e6ea,#c9ccd3);background-attachment:fixed;color:var(--ink);font:15px/1.5 -apple-system,"PingFang HK",system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
 .view{display:none}.view.on{display:block}
 .card-box{background:var(--panel2);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
@@ -195,7 +195,9 @@ svg.sim{width:100%;height:auto;background:#0b1224;border-radius:12px;display:blo
  #info.open{bottom:0;z-index:75}
 }
 .rail .pillbar .mobset{display:none}
-@media(max-width:860px){.rail .pillbar .mobset{display:flex}}
+/* 手機：頁頂已有搜尋框，底欄唔重複；留位俾 iPhone home indicator */
+@media(max-width:860px){.rail .pillbar .mobset{display:flex}.rail .pillbar [data-v="find"]{display:none}
+ .rail .pillbar{gap:0;min-width:0}.rail .pillbar button{flex:1 1 0;min-width:0;padding:1px 0}.rail{bottom:max(8px,env(safe-area-inset-bottom))}}
 
 .whybox{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:8px 10px;margin:8px 0;text-align:left}
 .wtag{display:inline-block;border-radius:10px;padding:2px 9px;margin:2px 6px 2px 0;font-size:12px;font-weight:700;background:#fff;border:1px solid #e5e7eb;color:#334155}

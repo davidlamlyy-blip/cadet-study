@@ -34,7 +34,7 @@ const TP=[
 ["agk.carbice","fi","Carburettor Icing","三種：induction、fuel evaporation、throttle ice。",["Venturi 冷卻 → icing","可喺 OAT 高時發生","RPM 跌、rough"],["agk.carb","agk.carbheat"],S2+" / "+RB],
 ["agk.carbheat","fi","Carburettor Heat","用熱空氣融冰，但會令 power 少啲。",["Hot air 繞過 air filter","RPM 先跌後升＝有冰","C172SP 係 fuel injected → 冇 carb heat"],["agk.carbice","agk.altair"],S2+" / "+C172],
 ["agk.fuelinj","fi","Fuel Injection","Pump、control unit、distributor、nozzle。",["優：少 icing、反應快","優：分trim均、易冷啟動","缺：熱機難起動","缺：vapour lock"],["agk.carb","agk.mixture","agk.c172sp"],S1+" / "+FC],
-["agk.mixture","fi","Mixture & Leaning","混合比；巡航 lean、落降前 rich。",["Rich：冷卻較好","Lean：慳油、EGT 升","DA40 lean assist：peak 後 enrich −100","落降前一定 full rich"],["agk.egtcht","agk.carb","agk.fuelinj"],FC+" / "+C172],
+["agk.mixture","fi","Mixture & Leaning","混合比；巡航 lean、落降前 rich。",["Rich：冷卻較好","Lean：慳油、EGT 升","DA40 lean assist：peak 後 enrich −100","落降前 rich；高 density altitude 跟 POH"],["agk.egtcht","agk.carb","agk.fuelinj"],FC+" / "+C172],
 ["agk.altair","fi","Alternate Air","Air filter 塞咗，開 door 吸機艙空氣。",["C172SP：spring-loaded door","全throttle約失 10% power","DA40：手動 lever","MAP 突降時用"],["agk.carbheat","agk.fuelinj"],C172+" / "+DA],
 ["agk.egtcht","fi","EGT vs CHT","EGT＝排temperature；CHT＝缸頭溫。",["EGT 準確反映混合比","CHT 反映 power stroke 熱量","DA40 CHT max 500°F"],["agk.mixture","agk.cooling"],S2+" / "+DA],
 ["agk.boost","fi","Supercharger vs Turbocharger","加壓進氣令高空保持 manifold pressure。",["Super：齒輪由 engine 驅動","Turbo：排氣驅動 turbine","Wastegate 控 boost","落 MAP 計睇"],["agk.critalt","agk.mapcsp"],S4],
@@ -68,7 +68,7 @@ const TP=[
 ["agk.turbtypes","gt","Turbine Engine Types","Turbojet／turbofan／turboprop／turboshaft。",["Fan 加thrust（bypass）","Turboprop：推 prop","Turboshaft：驅動 rotor","Cold section／hot section"],["agk.brayton","agk.spools"],S6],
 ["agk.intake","gt","Intake","Divergent duct：升static pressure、airflow平順亞speed of sound。",["最少能量損失","Smooth、subsonic","GE90 static test 用特別 intake"],["agk.compressor"],S6],
 ["agk.compressor","gt","Compressor","Centrifugal／Axial／Compound。",["Centrifugal：夠 robust、少 surge","Axial：高效、高 ratio、易 FOD","每 stage ratio ~1.1–1.2:1","Compound＝兩者結合"],["agk.intake","agk.combustor","agk.spools"],S6,true],
-["agk.combustor","gt","Combustor","Can／annular；diffuser 降速增壓。",["Diffuser：全 engine 最高壓","Fuel nozzle：約 15:1 stoichiometric（lecture）","Igniter 只喺起動用","Primary／dilution／cooling air"],["agk.compressor","agk.turbine"],S6],
+["agk.combustor","gt","Combustor","Can／annular；diffuser 降速增壓。",["Diffuser：全 engine 最高壓","Fuel nozzle：約 15:1 stoichiometric（lecture）","Igniter：起動；惡劣天氣可 continuous ignition","Primary／dilution／cooling air"],["agk.compressor","agk.turbine"],S6],
 ["agk.turbine","gt","Turbine","抽取熱氣能量驅動 compressor。",["Impulse：像水車","Reaction：氣動lift","NGV 導向","同 compressor 同軸"],["agk.combustor","agk.turbcool","agk.brayton"],S6],
 ["agk.turbcool","gt","Turbine Cooling","第一級temperature最高（約 1500°C，lecture）。",["Internal cooling","Film cooling","Thermal coating","高熔點材料"],["agk.turbine"],S6,true],
 ["agk.nozzle","gt","Exhaust & Nozzle","將氣體轉成 propulsive thrust。",["Convergent propelling nozzle","Suppressor nozzle 降噪","Exhaust cone、struts"],["agk.turbine","agk.brayton"],S6],
@@ -109,7 +109,7 @@ const TP=[
 ["agk.pitotstatic","in","Pitot-Static System","Pitot＝total pressure；Static＝環境壓。",["ASI：pitot＋static","ALT、VSI：static","Pitot heat 防冰（C172SP 5 A）","Alternate static：艙內氣"],["agk.asi","agk.blockage"],C172+" / "+RB],
 ["agk.asi","in","Airspeed Indicator","差壓＝dynamic pressure → IAS。",["C172SP green 48–129 kt、red 163","可讀 TAS window","Instrument／position error"],["agk.pitotstatic","agk.blockage"],C172],
 ["agk.altvsi","in","Altimeter & VSI","static pressure隨altitude降。",["ALT：aneroid、QNH 調整","VSI：pressure變化率（有 lag）","Static blocked → ALT 凍結、VSI 0"],["agk.pitotstatic","agk.blockage"],C172+" / "+RB],
-["agk.blockage","in","Pitot/Static Blockage","幾種堵塞對 ASI／ALT／VSI 影響唔同。",["Pitot ram＋drain 塞：climb ASI over-read","Pitot 全塞（drain 通）：ASI 歸零","Static 塞：climb ASI under-read","Static 塞：ALT 凍、VSI 0"],["agk.pitotstatic","agk.altvsi"],RB+" / "+C172],
+["agk.blockage","in","Pitot/Static Blockage","幾種堵塞對 ASI／ALT／VSI 影響唔同。",["Pitot ram＋drain 塞：climb ASI over-read","Pitot ram 塞、drain 通：ASI 跌到 0","Static 塞：climb ASI under-read","Static 塞：ALT 凍、VSI 0"],["agk.pitotstatic","agk.altvsi"],RB+" / "+C172],
 ["agk.gyro","in","Gyroscopic Properties","Rigidity 同 Precession。",["Rigidity：質量大＋快轉＝穩","Precession：力作用後 90° 發生","HI 會漂移要對返 compass","Artificial horizon 用 rigidity"],["agk.vacuum","agk.attind"],RB],
 ["agk.attind","in","Attitude & Heading Instruments","AI、HI（真空）；turn coordinator（電）。",["C172SP：vacuum AI＋DI","Turn coordinator：electric","Vacuum fail → partial panel"],["agk.gyro","agk.vacuum"],C172+" / "+RB],
 ["agk.vacuum","in","Vacuum System","兩個 engine-driven pump；吸氣驅動 gyro。",["正常 4.5–5.5 inHg","< 3.0 inHg → L VAC／VAC R","Check valve 防倒流","Relief valve 防過高"],["agk.gyro","agk.attind"],C172+" / "+RB],
@@ -217,7 +217,7 @@ K("agk.fatigue","Why must airframes be inspected for fatigue?","Even low loads c
 // ---- Piston basics
 K("agk.fourstroke","Name the four strokes of a piston engine.","Intake, compression, power, exhaust.","吸、壓、爆、排。");
 K("agk.fourstroke","How many crankshaft revolutions per cycle?","Two revolutions (720 degrees) for one complete four-stroke cycle.","720° crank。");
-K("agk.fourstroke","When should ignition occur and why?","Slightly before TDC so combustion completes and gives maximum pressure around 30 degrees after TDC.","點火要早過 TDC。");
+K("agk.fourstroke","When should ignition occur and why?","Slightly before TDC, because the mixture takes time to burn, so that peak pressure occurs shortly after TDC.","點火要早過 TDC。");
 K("agk.parts","Which components are inside the cylinder?","Piston, connecting rod, intake and exhaust valves and spark plugs.","汽缸內零件。");
 K("agk.compratio","Define compression ratio.","Total cylinder volume divided by clearance volume.","總體積 ÷ 餘隙體積。");
 K("agk.compratio","What is the downside of a high compression ratio?","It needs higher-quality fuel to avoid detonation under high pressure and temperature.","高 CR 要好 fuel。");
@@ -252,7 +252,7 @@ K("agk.carbheat","How do you recognise and clear carburettor ice?","RPM drops an
 K("agk.carbheat","Why does carb heat reduce power?","Hot air is less dense and bypasses the filter, so mixture richens and power falls.","熱空氣density低。");
 K("agk.fuelinj","List advantages of fuel injection.","Less icing, better fuel distribution, faster throttle response, precise mixture and easier cold starts.","少icing、分配好。");
 K("agk.fuelinj","What are disadvantages of fuel injection?","Hot start difficulty, vapour lock on hot days and restart problems after fuel starvation.","熱機難起動。");
-K("agk.mixture","When must the mixture be full rich?","Before descent, landing, go-around and high power settings, as extra fuel cools the engine.","落降前 rich。");
+K("agk.mixture","When must the mixture be full rich?","Normally for high power, landing and go-around, because extra fuel helps cooling and prevents detonation. At high density altitude, lean as the POH says. In descent, enrich progressively.","落降前 rich。");
 K("agk.mixture","Describe Enzo's DA40 lean-assist procedure.","Lean slowly until peak temperature difference is zero, then enrich until it shows about minus 100.","到 peak 再 enrich。");
 K("agk.altair","What happens if the C172SP induction air filter blocks?","A spring-loaded alternate air door opens, drawing unfiltered air from the lower cowl with about 10% power loss at full throttle.","C172SP alternate air。");
 K("agk.altair","How is alternate air selected in the DA40?","By a manual lever under the panel, pulled rearward, if MAP drops from icing or blocking.","DA40 手動 lever。");
@@ -312,7 +312,7 @@ K("agk.vmca","Which condition must be true for VR and Vmca?","VR must not be low
 K("agk.counterrot","Counter-rotating versus contra-rotating?","Counter-rotating: two engines turn opposite ways; contra-rotating: two props on one engine turn opposite ways.","兩個唔同概念。");
 
 // ---- Gas turbine
-K("agk.brayton","What is the Brayton cycle?","Continuous cycle of intake, compression, combustion and expansion at roughly constant pressure.","連續循環。");
+K("agk.brayton","What is the Brayton cycle?","A continuous cycle of intake, compression, combustion and expansion. Combustion takes place at roughly constant pressure.","連續循環。");
 K("agk.brayton","Give the thrust equation.","Thrust equals mass flow times the difference between jet velocity and intake velocity: T = m(Vj − Vi).","T = m(Vj−Vi)。");
 K("agk.brayton","Why is a gas turbine smoother than a piston engine?","Combustion and power output are continuous rather than a single power stroke.","連續輸出。");
 K("agk.turbtypes","Name four types of gas turbine engine.","Turbojet, turbofan, turboprop and turboshaft.","四類。");
@@ -320,7 +320,7 @@ K("agk.intake","What shape is the intake and why?","Divergent duct to deliver sm
 K("agk.compressor","Compare axial and centrifugal compressors.","Axial is efficient with high overall ratio but prone to stall, surge and FOD; centrifugal is robust but has lower overall ratio.","Axial vs centrifugal。");
 K("agk.compressor","Why do axial compressors need many stages?","Each rotor-stator stage raises pressure only a little (about 1.1–1.2:1).","每 stage 升少。");
 K("agk.combustor","What is the purpose of the diffuser in the combustor?","It slows the air and raises pressure to prepare for combustion; it is the highest-pressure point.","降速增壓。");
-K("agk.combustor","When is the igniter used?","Only for start; combustion is continuous once the engine runs.","起動先用。");
+K("agk.combustor","When is the igniter used?","For start and relight. Combustion then sustains itself, but continuous ignition may be selected in conditions such as heavy rain, icing or turbulence to protect against flameout.","起動、relight；惡劣天氣防 flameout。");
 K("agk.turbine","What does the turbine do?","Extracts energy from hot gas to turn the compressor and accessories.","驅動 compressor。");
 K("agk.turbine","Impulse vs reaction turbine?","Impulse turns by gas impact like a water wheel; reaction turns from aerodynamic lift of the blades.","衝動式 vs 反作用式。");
 K("agk.turbcool","How are turbine blades cooled?","Internal cooling air, film cooling over the surface, thermal barrier coatings and high-melting-point alloys.","內部／薄膜冷卻。");
@@ -396,7 +396,7 @@ K("agk.asi","How does an ASI work?","It measures the difference between pitot (t
 K("agk.altvsi","Why does the altimeter read less when static ports block in climb?","It keeps the trapped static pressure from where the blockage occurred, so it freezes.","凍結。");
 K("agk.blockage","Pitot ram and drain blocked: effect in climb?","Pitot pressure stays constant while static falls, so the ASI over-reads in a climb and under-reads in a descent.","climb over-read。");
 K("agk.blockage","Static blocked: effect on ASI in climb?","Trapped static is higher than actual, so differential is smaller and ASI under-reads; in descent it over-reads.","climb under-read。");
-K("agk.blockage","Pitot fully blocked at take-off roll?","The ASI reads zero as only trapped static pressure reaches it.","歸零。");
+K("agk.blockage","Pitot fully blocked at take-off roll?","The ASI stays at or near zero because no ram pressure reaches it. Reject the take-off if airspeed is not alive.","歸零。");
 K("agk.gyro","What are the two gyroscopic properties?","Rigidity in space and precession.","Rigidity、precession。");
 K("agk.gyro","Define precession.","A force applied to a spinning gyro acts as if applied 90 degrees later in the direction of rotation.","90° 後發生。");
 K("agk.gyro","Why does the DI need resetting?","It precesses slightly over time due to friction and earth rotation, so set it to the compass regularly.","漂移。");
@@ -433,7 +433,7 @@ K("agk.gpwsrec","Pilot flying actions for a GPWS pull-up?","AP and A/THR off, ma
 K("agk.gpwsrec","Should gear or flaps be changed?","Not until terrain separation is assured.","唔好改 config。");
 K("agk.tcas","What are TA and RA?","TA is a traffic alert, no manoeuvre commanded; RA gives a vertical resolution manoeuvre.","TA vs RA。");
 K("agk.tcas","What are TCAS traffic symbols?","White open diamond other, solid diamond proximate, amber circle TA, red square RA.","符號。");
-K("agk.tcas","What do you do for a TCAS RA?","Disengage AP and A/THR if manoeuvring, follow the RA smoothly, and tell ATC.","跟 RA。");
+K("agk.tcas","What do you do for a TCAS RA?","Follow the RA promptly, even if it conflicts with ATC, using the aircraft type's procedure. Report 'TCAS RA'. When clear of conflict, return to the clearance and tell ATC.","RA 優先過 ATC 指示；AP 要唔要 disconnect 睇機型。");
 K("agk.windshear","What is a windshear escape manoeuvre?","AP off, TO/GA, max thrust, wings level, pitch to about 15 degrees, retract speedbrakes, keep gear and flaps.","Windshear escape。");
 K("agk.windshear","Indications of windshear?","Windshear warning siren and call, or unacceptable flight path deviations such as 15 kt, 500 fpm, 5 degrees pitch.","警告同偏差。");
 
@@ -471,7 +471,7 @@ const A=[
  const mk=H.el("path",{d:"M0,0L-6,-12L6,-12Z",fill:"#fbbf24"},svg);
  X(H,svg,380,175,"TDC","#cbd5e1",10);X(H,svg,640,175,"720°","#cbd5e1",10);
  X(H,svg,500,200,"例子 timing：intake 開 15° BTDC，閂 50° ABDC","#94a3b8",11);
- X(H,svg,500,218,"點火喺 TDC 前（約 20°），最大pressure約 30° ATDC","#94a3b8",11);
+ X(H,svg,500,218,"點火喺 TDC 前（約 20°），peak pressure 喺 TDC 後不久","#94a3b8",11);
  const info=["Piston 落 → 吸入 air-fuel","Piston 上 → 壓縮，兩 valve 閂","火花 → 爆 → 推 piston 落（做功）","Piston 上 → 排廢氣"];
  let th=0, playing=true, sl;
  function draw(){

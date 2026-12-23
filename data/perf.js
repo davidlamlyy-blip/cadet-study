@@ -6,7 +6,7 @@ key:"perf", name:"Performance & Mass/Balance", emoji:"📊", color:"#f59e0b",
 src:"Airspace PERF02 · MB01 · AAEP PERF exercises · CASA workbook · BAK ch10-11 · ATP Test Prep · C172S POH · DA40 AFM",
 topics:[
 // ---------- Mass Basics
-{id:"perf.massweight",g:"Mass Basics",t:"Mass vs Weight",d:"Mass 係物質量；Weight 係weight拉力。輕飛機日常混用。",pts:["Mass: kg / lb","Weight = mass x g (N)","Light a/c 習慣講 weight"],rel:["perf.units"],src:"MB01; BAK ch10"},
+{id:"perf.massweight",g:"Mass Basics",t:"Mass vs Weight",d:"Mass 係物質嘅量；Weight 係 gravity 拉住 mass 嘅力。輕飛機日常混用。",pts:["Mass: kg / lb","Weight = mass x g (N)","Light a/c 習慣講 weight"],rel:["perf.units"],src:"MB01; BAK ch10"},
 {id:"perf.units",g:"Mass Basics",t:"Units & Conversions",d:"kg、lb、litre、US gal 要識轉；fuel 要換成weight。",pts:["1 kg = 2.205 lb","1 US gal = 3.785 L","Avgas 0.72 kg/L (CASA)","1 lb = 0.454 kg"],rel:["perf.fuelsg"],src:"MB01; CASA workbook p3"},
 {id:"perf.fuelsg",g:"Mass Basics",t:"Fuel Density",d:"Avgas 比水輕。CASA 考試統一用 0.72 kg/L。",pts:["Avgas ~0.71-0.72 kg/L","6 lb/US gal (C172 POH)","Jet A-1 較重 (~0.8)"],rel:["perf.units","perf.fuelburn"],src:"CASA workbook p3; BAK p362; C172S POH",check:true},
 {id:"perf.overweight",g:"Mass Basics",t:"Effects of Overweight",d:"超重令性能同操控全面變差，仲可能損壞結構。",pts:["Vs 同 takeoff speed 升","Takeoff run 變長","Climb 差、ceiling 低","Range 同 endurance 減","Landing roll 長"],rel:["perf.limittypes","perf.todweight","perf.climbfactors"],src:"MB01; BAK p360"},
@@ -234,11 +234,11 @@ cards:[
 {e:"🧮",q:"Calculation: elevation 210 ft, QNH 1030. Pressure altitude?",a:"210 + (1013-1030) x 30 = -300 ft.",zh:"QNH 高 → PA 低。",topic:"perf.pa",st:"ok"},
 {e:"🧮",q:"Calculation: elevation 4605 ft, QNH 1025. PA?",a:"4605 + (1013-1025) x 30 = 4245 ft.",zh:"AAEP B5。",topic:"perf.pa",st:"ok"},
 {e:"🌡️",q:"Define density altitude.",a:"The altitude in the ISA that corresponds to the actual air density; PA corrected for non-standard temperature.",zh:"DA 高 = 空氣稀。",topic:"perf.da",st:"ok"},
-{e:"🌡️",q:"Calculation: PA 147 ft, OAT 20°C. DA?",a:"ENZO simplification: 147 + 120 x (20-15) = 747 ft.",zh:"嚴格 ISA 約 14.7°C。",topic:"perf.da",st:"check"},
+{e:"🌡️",q:"Calculation: PA 147 ft, OAT 20°C. DA?",a:"ISA temperature at 147 ft is about 14.7°C, so ISA+5.3. DA = 147 + 120 x 5.3 = about 780 ft.",zh:"用 PA 嗰度嘅 ISA temp，唔係一律 15°C。",topic:"perf.da",st:"ok"},
 {e:"🌡️",q:"Does humidity appear on performance charts?",a:"No, but high humidity further degrades performance, so allow extra margin.",zh:"BAK p385。",topic:"perf.hothigh",st:"ok"},
 {e:"🌡️",q:"Name conditions of low air density.",a:"High elevation, high temperature, low QNH and high humidity.",zh:"Hot, high, humid。",topic:"perf.hothigh",st:"ok"},
 // T/O & landing
-{e:"🛫",q:"Define take-off distance required (TODR).",a:"Distance from brake release to reaching 50 ft at take-off safety speed.",zh:"≤ TODA。",topic:"perf.todr",st:"ok"},
+{e:"🛫",q:"Define take-off distance required (TODR).",a:"For a light aeroplane, the distance from brake release to 50 ft at take-off safety speed. Transport jets on a dry runway use a 35 ft screen height.",zh:"≤ TODA。",topic:"perf.todr",st:"ok"},
 {e:"🛫",q:"What must TODR not exceed?",a:"The take-off distance available on the runway to be used.",zh:"TODR ≤ TODA。",topic:"perf.todr",st:"ok"},
 {e:"🚀",q:"What is the take-off safety speed?",a:"The speed to achieve by 50 ft, at least 1.2 times stall speed.",zh:"多發叫 V2。",topic:"perf.toss",st:"ok"},
 {e:"🚀",q:"DA40 climb-out speed after take-off at 1200 kg?",a:"67 KIAS (66 KIAS at 1150 kg).",zh:"AFM。",topic:"perf.toss",st:"ok"},

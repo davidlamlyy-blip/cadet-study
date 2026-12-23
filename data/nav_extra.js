@@ -259,7 +259,7 @@ C("dmefixes","📍","How do you get GS from DME?","Track directly to or from the
 C("vorarc","🛬","Describe the YPAD VOR RWY 12 approach in a few words.","From the 10 DME arc, join R-304 inbound, track 124° to the runway; a DME/altitude table gives the 3° path; missed approach track R-140.","Arc → radial → final。"),
 C("vorarc","🛬","What does the chart table DME 5 nm 1,550 ft mean?","On the 3° path the aircraft should be near 1,550 ft at 5 DME; use it to cross-check descent.","DME 對altitude。"),
 C("ilschart","🛬","Why does an ILS chart show a DME/altitude table?","To cross-check the glide path against DME distance (e.g. YSSY 5.3 nm ≈ 1,700 ft).","Cross-check path。"),
-C("ils","🛬","Localiser beam width and full-scale?","The localiser is aligned with the runway centreline; the course width is narrow, and full deflection happens at about ±2.5° in the slide.","Slide：±2.5°。"),
+C("ils","🛬","Localiser beam width and full-scale?","The localiser gives guidance to the runway centreline. Full-scale deflection is typically about 2.5° either side.","Full scale 約 ±2.5°。"),
 C("rod","📉","3° glide path at GS 140 kt: ROD?","ROD = 5 × 140 = 700 fpm (exact: 140 ÷ 60 × 318 ≈ 740).","3° → 5 × GS。"),
 // --- GNSS
 C("gnsstab","🛰️","Compare GPS, GLONASS and Galileo orbital data.","GPS: 24 sats, 20,200 km, 55°, 6 planes, 11 h 58 min. GLONASS: 24, 19,100 km, 65°, 3 planes, 11 h 15 min. Galileo: 30, 23,222 km, 56°, 3 planes, 14 h.","altitude／傾角／平面數。"),
@@ -291,7 +291,7 @@ C("navdocs","📁","List documents to carry on a nav flight.","Weather and NOTAM
 C("sartimerules","🆘","What is SARTIME?","The time after which search action starts if the flight is not closed; you must cancel on arrival.","到埗要 cancel。"),
 C("navtem","⚠️","Give two nav-flight threats and mitigations.","Traffic and birds: lookout, ACAS, radio. Weather into non-VMC: check forecast and have a plan to divert.","Threat → mitigation。"),
 C("holdfaa","🔁","FAA holding entries?","Parallel, teardrop (30° or less to hold course) and direct, by sector relative to the inbound course; 1 min legs up to 14,000 ft, 1.5 min above.","三種；FAA。"),
-C("holding","🔁","Why 1 min inbound leg and rate-one turns?","Standard pattern: right turns, rate one (3°/s) and 1 minute still-air leg; ICAO 1.5 min above 14,000 ft.","標準 pattern。")
+C("holding","🔁","How long does one standard hold take in still air?","About 4 minutes: two rate-one 180° turns of 1 minute each, plus two 1 minute legs.","標準 pattern。")
 );
 
 // ===================== LINKS =====================

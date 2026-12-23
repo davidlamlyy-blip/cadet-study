@@ -43,7 +43,7 @@ T("const-chart","7 Turb, Shear & Jet","Constant Pressure Charts","850–200 mb �
 T("fb-decode","10 Met Coding","Winds Aloft (FB) Decode","3 位方向＋2 位speed＋temperature；方向加 50 代表 ≥100 kt。",["731960：230°/119 kt/−60°C","9900 = light & variable","≥200 kt 寫 7899","30,000 ft 以上唔寫負號","3000 ft 冇temperature"],["sigwx","const-chart","jet"],"ATP ch8 p47 (US FB)"),
 // ---- 10 coding & 11 services
 T("taf-decode","10 Met Coding","TAF Time Groups","DDHH/DDHH 係期間；FM 後係 DDHHMM；PROB 只用 <50%。",["FM100100 = 10 日 0100Z","TEMPO <1 hr、<½ 期間","PROB30/40：低於 50% 先用","BECMG：喺期間內漸變","COR/AMD/CNL/NIL"],["taf","trend"],"ATP ch8 p43; Robson ch9"),
-T("taf-cat","10 Met Coding","TAF Coverage & Cloud Datum","TAF 只列雲底（AAL）；ARFOR 用 AMSL；TAF 只報 TCu/Cb。",["TAF 半徑 5 nm","Cat1 國際：6-hourly、18–24 h","雲底 AAL；ARFOR AMSL","VVnnn：被遮蔽","澳洲體系 (CASA)"],["taf","metar-cloud","briefing"],"Robson ch9 p137-142"),
+T("taf-cat","10 Met Coding","TAF Coverage & Cloud Datum","TAF 只列雲底（AAL）；ARFOR 用 AMSL；TAF 只報 TCu/Cb。",["半徑：AU 5 nm（各地唔同）","Cat1 國際：6-hourly、18–24 h","雲底 AAL；ARFOR AMSL","VVnnn：被遮蔽","澳洲體系 (CASA)"],["taf","metar-cloud","briefing"],"Robson ch9 p137-142"),
 T("wx-codes","10 Met Coding","Present Weather Codes","描述詞＋現象 code，前面 −/+ 表強度。",["Descriptor：BC BL DR FZ MI SH TS","BR DZ FG FU GR GS HZ IC PL RA SN SQ VA","TSGR = thunderstorm + hail","ISOL/OCNL/FREQ = Cb 量","VCTS = 5–10 mi 範圍"],["metar-vis","taf"],"Robson ch9 p143; ATP ch8"),
 T("speci-atis","10 Met Coding","SPECI & ATIS Remarks","SPECI 喺天氣越過標準時發；ATIS 可帶 WS／MBST 通告。",["SPECI：例如cold front通過","RJAA 例：WS ADVS、MBST ADVS","RMK：機長報 WS (B789 final)","wind direction ATIS 係磁北","格式部分為日本式 (check)"],["metar","windshear","microburst"],"MET05 p (ATIS 照); Robson ch9",true),
 T("pirep","11 Weather Services & Decisions","PIREP","機組報告：icing、turbulent flow、雲頂只有空中先見到。",["UA /OV /TM /FL /TP /SK","OV：地點／方位距離","icing最準資料來源","CAT 不能憑雲睇"],["sigmet-types","turb-int","icing-cond"],"ATP ch8 p56"),
@@ -229,7 +229,7 @@ C("taf-decode","⏲️","TEMPO meaning?","Temporary fluctuations lasting less th
 C("taf-decode","🎲","When is PROB used?","Only for probability below 50% (30 or 40).","<50%。");
 C("taf-decode","🔧","TAF AMD / COR / CNL / NIL?","Amended, corrected metadata, cancelled, or not issued.","變更類型。");
 C("taf-cat","☁️","Cloud height datum in TAF vs ARFOR?","TAF and METAR use above aerodrome level; ARFOR uses above mean sea level.","AAL vs AMSL。");
-C("taf-cat","🔭","TAF radius?","About 5 nm around the aerodrome.","5 nm。");
+C("taf-cat","🔭","What area does a TAF cover in Australia?","About 5 nm around the aerodrome. Other states define this area differently.","5 nm。");
 C("taf-cat","☁️","Cloud types given in aeronautical code?","Only TCu and CB are added.","TCu、CB。");
 C("wx-codes","🔤","Decode TSGR and VCTS.","TSGR is thunderstorm with hail; VCTS is thunderstorm in the vicinity (about 5–10 mi) but not at the airport.","vicinity。");
 C("wx-codes","🔢","ISOL, OCNL, FREQ?","Isolated, occasional (well-separated) and frequent Cb with little separation.","Cb 量。");
@@ -271,7 +271,7 @@ C("tropopause","🌐","Why does tropopause location matter?","It is commonly ass
 C("layers","📐","Troposphere height range?","About 4–12 miles (6–20 km), up to ~48,000 ft at equator.","極地低赤道高。");
 C("mountain-wave","📏","Mountain wave condition (MET05)?","Wind of 25 kt or more roughly perpendicular to the range, with a stable layer.","≥25 kt。");
 C("cat","🔎","CAT characteristics (MET05)?","High altitude, no visual warning, not tied to cloud or precipitation, linked to mountain waves and jet streams.","無預警。");
-C("windshear","🧪","MET05 added tip for windshear?","Try to increase airspeed by at least 20 kt (slide wording; method unspecified).","加 20 kt。",true);
+C("windshear","🧪","What do you do if you meet wind shear on approach?","Go around and fly the wind shear escape manoeuvre in the aircraft manual. Report it to ATC when able. Avoid the area in the first place.","跟機型 escape manoeuvre；原本「加 20 kt」冇講方法，已刪。",true);
 C("microburst","🌫️","Visual clues of microburst?","Intense rain shaft with virga aloft and a ring of blowing dust at the surface.","dust ring。");
 C("extratropical","🌐","Why does the polar jet matter for cyclones?","It steers extratropical cyclones from west to east.","西→東。");
 C("warm-sector","🧪","Which air mass is typical in a warm sector?","Tropical maritime (Tm): warm and moist.","Tm。");
@@ -279,13 +279,11 @@ C("tc-glow","🌄","Why is foreglow/afterglow only a weak indicator?","It is an 
 C("tc-fuji","🧭","Why does the Fujiwhara effect matter for forecasting?","Interacting storms can deflect each other's tracks, increasing forecast uncertainty (my knowledge).","影響路徑。",true);
 C("jet-front","🔁","How does a jet react as a frontal wave deepens?","It moves toward the centre of the deepening low; with an occlusion it often crosses the front near the occlusion point.","jet 跟低壓。");
 C("case-rotor","👀","Early warning in the rotor case?","Groundspeed was much higher than forecast wind implied, signalling stronger winds than planned.","GS 睇出風勁。");
-C("ts-conditions","⛈️","MTE5 three conditions for thunderstorms?","Unstable atmosphere, high moisture, and a lifting trigger.","三條件。");
-C("ts-conditions","🧱","Thunderstorm classification (MTE5)?","Single cell, multicell, supercell.","三類。");
-C("ts-hazards","⚠️","MTE5 aviation hazards of thunderstorms?","Hail, heavy rain reducing visibility, moderate to severe icing, severe turbulence, lightning and low-level windshear.","六項。");
+C("ts-conditions","🧱","What are the main types of thunderstorm?","Single cell, multicell, supercell.","三類。");
 C("hk-signals","🔤","Which HK signals exist for tropical cyclones?","1, 3, 8, 9 and 10; there is no 2, 4–7.","1/3/8/9/10。",true);
 C("tc-class","📈","HK classification speeds on MET05 slide?","Typhoon over 64 kt, severe typhoon 80–100 kt, super typhoon over 100 kt.","64/80–100/100。");
 C("hk-windshear","🏔️","Why is HKIA prone to windshear?","Nearby Lantau terrain disrupts flow; thunderstorms add more. Reports and LIDAR support alerts (HK specifics to verify).","地形。",true);
-C("turb","🌀","Turbulence vs windshear (MET05)?","Turbulence disrupts attitude without significantly changing flight path; windshear disrupts the flight path.","turbulent flow vs wind shear。");
+C("turb","🌀","How does turbulence differ from wind shear?","Turbulence disrupts attitude without significantly changing flight path; windshear disrupts the flight path.","turbulent flow vs wind shear。");
 C("frost","❄️","Why is frost dangerous on wings?","It disrupts airflow, cuts lift and raises drag; aircraft must be clean before flight.","必須清除。");
 C("fog-adv","🌊","Why does advection fog need wind?","Wind brings warm moist air over the cold surface; above about 15 kt it lifts into low stratus.","風 <15 kt。");
 C("freezing-rain","🧊","Where does freezing rain form?","Rain falls from warm air aloft into sub-freezing air below (inversion), often ahead of a warm front.","warm front前。");

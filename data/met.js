@@ -16,7 +16,7 @@ T("diurnal","1 Atmosphere","Diurnal Variation","地面最高溫約下午 3 點�
 T("inv-rad","1 Atmosphere","Radiation Inversion","晴朗無風夜，地面輻射冷卻，上暖下冷。",["要晴天、微風、陸地","只有幾百 ft 厚","攔住污染 → 低 vis","日出附近最明顯"],["fog-rad","inversion-effects"],"MET01 p; Robson ch1"),
 T("inv-sub","1 Atmosphere","Subsidence Inversion","高壓下沉空pressure縮升溫，形成高空 inversion。",["常見 4–6k ft (中緯度)","High pressure 特徵","限制 cloud 垂直發展","Haze 被蓋住"],["highlow","inversion-effects"],"MET01; Robson ch1"),
 T("inv-front","1 Atmosphere","Frontal Inversion","暖空氣爬上冷空氣 (warm front) 形成。",["Warm front 最常見","Sea-breeze front 亦有","界面有 wind shear"],["warmfront","windshear"],"MET01; Robson ch1"),
-T("inversion-effects","1 Atmosphere","Inversion Effects","穿過 inversion：風突變、乱流、performance 變。",["Wind speed climb時增加","climb入 inversion 失 lift/thrust","下面 vis 差","Stable 限制雲發展"],["inv-rad","inv-sub","windshear"],"Robson ch1"),
+T("inversion-effects","1 Atmosphere","Inversion Effects","穿過 inversion：風突變、turbulence、performance 變。",["Wind speed climb時增加","climb入 inversion 失 lift/thrust","下面 vis 差","Stable 限制雲發展"],["inv-rad","inv-sub","windshear"],"Robson ch1"),
 T("humidity","1 Atmosphere","Humidity & Dewpoint","暖空氣載水多；冷到 dewpoint 就飽和。",["RH 100% = saturated","T−Td spread 細 = 近飽和","Condensation nuclei 必要","Dewpoint 隨升高降 0.5°C/1000ft"],["cloudbase","fog-rad"],"MET01; Robson ch2"),
 // ---- Pressure & wind
 T("pressure-sys","2 Pressure & Wind","Isobars & Gradient","等壓線愈密 = gradient 愈大 = 風愈強。",["Isobar 間距 2 或 4 hPa","Gradient force 由高到低","Surface chart = MSL pressure"],["coriolis","geostrophic"],"MET01; Robson ch7"),
@@ -34,7 +34,7 @@ T("stability","3 Stability & Cloud","Stability","Parcel 比環境暖就繼續升
 T("cloudbase","3 Stability & Cloud","Cloud Base Formula","T 同 Td 每升 1000 ft 收窄 2.5°C。",["Base(ft)=(T−Td)/2.5×1000","例：17/12 → 2000 ft AGL","Base 係 AGL (METAR 亦 AAL)"],["humidity","lapse"],"Robson ch2; ATP"),
 T("cloud-form","3 Stability & Cloud","How Clouds Form","潮濕空氣被抬升冷到 dewpoint 就成雲。",["Convection / Orographic","Turbulence mixing","Frontal widespread ascent (<30 ft/min)","Convergence (trough)"],["heat","orographic","stability"],"Robson ch2"),
 T("orographic","3 Stability & Cloud","Orographic Lifting","airflow過山抬升成雲；lee 側下沉蒸發。",["Windward 有雲","Lenticular = 山波","Lee 側空氣暖乾 (föhn)"],["mountain-wave","katabatic"],"Robson ch2"),
-T("cloud-types","3 Stability & Cloud","Cloud Types","Cumuliform = unstable 堆狀；Stratiform = stable 層狀。",["High >20k ft：Ci Cs Cc","Mid 7.5–20k：As Ac Ns","Low <7.5k：St Sc Cu Cb","Cb/Cu 底低、頂高"],["stability","precip"],"Robson ch2"),
+T("cloud-types","3 Stability & Cloud","Cloud Types","Cumuliform = unstable 堆狀；Stratiform = stable 層狀。",["Low：0–6,500 ft（St Sc Cu Cb）","Mid：6,500–23,000 ft（As Ac Ns）","High：16,500–45,000 ft（Ci Cs Cc）","WMO temperate；隨 latitude 變、會重疊","Cb/Cu 底低、頂高"],["stability","precip"],"Robson ch2"),
 T("cloud-amount","3 Stability & Cloud","Cloud Amount (Oktas)","天空分 8 份：FEW SCT BKN OVC。",["FEW 1–2, SCT 3–4","BKN 5–7, OVC 8","SKC 0 oktas","Ceiling = BKN/OVC 最低層"],["metar-cloud"],"MET06; Robson ch2"),
 // ---- Fronts
 T("airmass","4 Fronts & Air Masses","Air Masses","源地決定性質：c/m × T/P/A。",["cT 暖乾、cP 冷乾、cA 極冷乾","mT 暖濕、mP 冷濕、mA 極冷濕","移向冷面：穩定、RH 升","移向暖面：不穩定"],["stability","coldfront"],"MTE5 p9-10"),
@@ -48,12 +48,12 @@ T("hk-fronts","4 Fronts & Air Masses","HK: Fronts","HK 見到cold front (約 12�
 T("ts-conditions","5 Thunderstorm","TS Conditions","三要素：unstable、moisture、lifting trigger。",["Deep instability (~20k ft)","Abundant moisture","Trigger：front、terrain、heating"],["stability","ts-life"],"MTE5 p2; Robson ch3"),
 T("ts-life","5 Thunderstorm","TS Life Cycle","Cumulus → Mature → Dissipating。",["Cu：updraught 10–20 min","Mature：雨開始、20–40 min","Dissipating：全是 downdraught","Anvil 指向高空風"],["ts-conditions","ts-hazards"],"Robson ch3; MTE5"),
 T("ts-types","5 Thunderstorm","TS Types","Single cell、multicell、supercell。",["Multicell：不同階段","Supercell：updraught 傾斜、持久","Line squall：非frontthunderstorm線","Gust front 觸發新 cell"],["ts-life","coldfront"],"MTE5 p2; Robson ch3"),
-T("ts-hazards","5 Thunderstorm","TS Hazards","Windshear、乱流、icing、hail、lightning、低 vis。",["Hail 可被拋出 several nm","Lightning 影響 compass/ADF","St Elmo's fire / precip static","Severe clear icing"],["microburst","turb","icing-cond"],"Robson ch3; ATP"),
+T("ts-hazards","5 Thunderstorm","TS Hazards","Windshear、turbulence、icing、hail、lightning、低 vis。",["Hail 可被拋出 several nm","Lightning 影響 compass/ADF","St Elmo's fire / precip static","Severe clear icing"],["microburst","turb","icing-cond"],"Robson ch3; ATP"),
 T("microburst","5 Thunderstorm","Microburst","局部強下衝流，≤4 km；headwind 變 tailwind。",["Downdraught up to ~6000 fpm","Outflow ~45 kt","Virga/dust ring 徵兆","通常 <15 min"],["windshear","ts-hazards"],"Robson ch3; ATP"),
 T("ts-avoid","5 Thunderstorm","TS Avoidance","避開 ≥10 nm，嚴重 20 nm；絕不飛底。",["Weather radar 紅/黃 = 最強","風下方向更遠","唔好起降近thunderstorm","Turbulence penetration speed VB"],["ts-hazards","sigmet"],"Robson ch3; MTE5 p7"),
 // ---- Visibility, precip, icing
 T("vis","6 Vis, Precip & Icing","Visibility","可見最遠距離；slant vis 同 horizontal 唔同。",["Fog <1000 m, Mist 1–5 km","Haze <5 km (固體粒子)","RVR 用 transmissometer","Down-sun vis 好啲"],["fog-rad","mist-haze"],"MET03; Robson ch5"),
-T("fog-rad","6 Vis, Precip & Icing","Radiation Fog","晴夜、微風 2–8 kt、T−Td 細、陸地。",["晚秋至早春","風 >10 kt 吹散或變 stratus","日出加熱消散","Overcast 或下雨唔會散"],["inv-rad","humidity"],"MET03 p; Robson ch5"),
+T("fog-rad","6 Vis, Precip & Icing","Radiation Fog","晴夜、微風 2–8 kt、T−Td 細、陸地。",["晚秋至早春","風 >10 kt 吹散或變 stratus","日出加熱消散","上面有 overcast → 散得慢"],["inv-rad","humidity"],"MET03 p; Robson ch5"),
 T("fog-adv","6 Vis, Precip & Icing","Advection Fog","暖濕空氣吹過冷表面，風可至 15 kt。",["暖海→冷陸 (冬春)","暖陸→冷海 (夏秋)","可持久、日夜都有"],["fog-rad"],"MET03 p"),
 T("fog-other","6 Vis, Precip & Icing","Other Fog Types","Orographic、steam、frontal、freezing、ice fog。",["Upslope：vis <200 m","Steam：冷空氣過暖水","Frontal：warm front 前","Freezing fog：過冷水滴"],["warmfront","icing-cond"],"MET03"),
 T("mist-haze","6 Vis, Precip & Icing","Mist & Haze","Mist 1–5 km (水)；Haze <5 km (塵、污染)。",["Stable、輕風","T−Td 約 3°C","Inversion 下常見"],["vis","inv-rad"],"MET03"),
@@ -66,11 +66,11 @@ T("frost","6 Vis, Precip & Icing","Frost / Hoar Frost","水汽直接 deposition 
 T("icing-haz","6 Vis, Precip & Icing","Icing Hazards","加重、失lift、增阻、stall speed 升。",["CG 移位、control 卡住","Pitot/static 堵塞","天線、風擋受影響","耗油增加"],["icing-prot","frost"],"MET03 p"),
 T("icing-prot","6 Vis, Precip & Icing","Ice Protection","Anti-ice (預防) 同 de-ice (除冰)。",["Boots、bleed air、電熱","化學液","Pitot heat 早開"],["icing-haz"],"MET03"),
 // ---- Turbulence, shear, jet
-T("turb","7 Turb, Shear & Jet","Turbulence","擾亂 attitude 但未改變航跡；分 light/mod/severe。",["Mechanical、convective、frontal","Inversion 附近","Light/Moderate/Severe","VB 乱流speed"],["windshear","cat"],"MET05 p; Robson ch6"),
+T("turb","7 Turb, Shear & Jet","Turbulence","擾亂 attitude 但未改變航跡；分 light/mod/severe。",["Mechanical、convective、frontal","Inversion 附近","Light/Moderate/Severe","VB turbulence speed"],["windshear","cat"],"MET05 p; Robson ch6"),
 T("windshear","7 Turb, Shear & Jet","Wind Shear","wind direction／wind speed突變，IAS 變 >15 kt 或 VSI ±500 fpm。",["TS、inversion、jet 都生","Virga/Cb 徵兆","HK：地形wind shear (check)"],["microburst","inversion-effects","hk-windshear"],"MET05 p; FAA ATP"),
 T("hk-windshear","7 Turb, Shear & Jet","HK: Terrain Windshear","HKIA 旁邊有 Lantau 山，地形致wind shear。",["報告用 WS 通告","LIDAR / Doppler 偵測","Cb 亦造成"],["windshear","tc-hazard"],"MTE5 p7; HK",true),
 T("mountain-wave","7 Turb, Shear & Jet","Mountain Waves","強風 ≥25 kt 垂直過山＋穩定層。",["Lenticular、rotor cloud","Lee 側下沉 altimeter overread","波長 3–25 nm"],["orographic","altimeter-terrain"],"MET05; Robson ch6"),
-T("cat","7 Turb, Shear & Jet","Clear Air Turbulence","高空乱流，無雲預警；與 jet 同山波有關。",["Shear >6 kt/1000ft 可 mod–sev","Jet 極側 shear 強","乘客繫安全帶"],["jet","turb"],"MET05 p; Robson ch6"),
+T("cat","7 Turb, Shear & Jet","Clear Air Turbulence","高空turbulence，無雲預警；與 jet 同山波有關。",["Shear >6 kt/1000ft 可 mod–sev","Jet 極側 shear 強","乘客繫安全帶"],["jet","turb"],"MET05 p; Robson ch6"),
 T("jet","7 Turb, Shear & Jet","Jet Stream","tropopause 附近窄而快的西風帶。",["教材：>60 kt (FAA 50)","大temperature梯度處","冬季最強","位置隨季節"],["tropopause","jet-types","cat"],"MET05 p; FAA ATP",true),
 T("jet-types","7 Turb, Shear & Jet","Jet Types","Polar jet、Subtropical jet、Equatorial jet。",["STJ 西風 ~120 kt, ~40k ft","Polar jet 波動，帶動 cyclone","Equatorial 東風 ~60 kt, 夏 (ITCZ 上)"],["jet","hk-monsoon"],"MET05 p",true),
 // ---- HK / TC
@@ -94,7 +94,7 @@ T("metar-wind","10 Met Coding","METAR Wind","dddss(Ggg)KT；VRB、00000、dddVdd
 T("metar-vis","10 Met Coding","METAR Visibility & Wx","4 位數 m；9999 ≥10 km。",["+ heavy, - light","TS SH FZ BL MI BC VC","RA DZ SN GR FG BR HZ","R07R/P2000U = RVR"],["metar","vis"],"MET06 p"),
 T("metar-cloud","10 Met Coding","METAR Cloud & Temp/QNH","FEW008 SCT025；CB 加後面；25/24 Q0990。",["VV = vertical visibility","T/Td，M = minus","Q = hPa, A = inHg","NSC/NSW/SKC"],["metar","cloud-amount"],"MET06 p; RJAA ATIS"),
 T("cavok","10 Met Coding","CAVOK","Vis ≥10km、無雲<5000ft、無 CB/TCU、無 sigwx。",["Ceiling and Visibility OK","無降水"],["metar"],"MET06 p; Robson ch9"),
-T("taf","10 Met Coding","TAF","9–30 小時預報，5nm 半徑；TX/TN temperature。",["0112/0218 = 01日12Z→02日18Z","TX27/0206Z","BECMG FM TEMPO PROB"],["trend","metar"],"MET06 p"),
+T("taf","10 Met Coding","TAF","Aerodrome 預報，ICAO 有效期 6–30 小時；TX/TN temperature。",["0112/0218 = 01日12Z→02日18Z","TX27/0206Z","BECMG FM TEMPO PROB"],["trend","metar"],"MET06 p"),
 T("trend","10 Met Coding","TAF Trend Groups","TEMPO、BECMG、FM、PROB、INTER、NOSIG。",["TEMPO <60 min","INTER <30 min (澳洲用語)","BECMG 漸變，FM 即轉","PROB30/40"],["taf"],"MET06 p; Robson ch9",true),
 T("sigmet","10 Met Coding","SIGMET / AIRMET","危險天氣通告：TS、TC、severe turb/icing、volcanic ash。",["SIGMET：所有 aircraft","AIRMET (CASA) ：FL120 以下較輕","HK FIR 由 HKO 發 (check)"],["ts-hazards","tc-hazard","sigwx"],"Robson ch9; HK",true),
 T("sigwx","10 Met Coding","SIGWX & Wind Charts","WAFC FL100–450：TS、TC、front、jet、tropopause、volcano。",["Wind/temp chart FL300 = 300 hPa","FL240 = 400 hPa","Wind chart 單位 knots, °C"],["sigmet","jet"],"MET06 p")
@@ -128,7 +128,7 @@ C("diurnal","🕒","When are daily maximum and minimum temperatures?","Maximum a
 C("inv-rad","🌙","Conditions for a radiation inversion?","Clear sky, calm or light wind, and land surface at night.","晴夜、微風、陸地。");
 C("inv-sub","⬇️","What causes a subsidence inversion?","Sinking air in a high-pressure system warms by compression, forming warm air above cooler air.","高壓下沉升溫。");
 C("inv-front","🌫️","Where do frontal inversions occur?","Typically where warm air rides over cold air, most commonly at a warm front.","warm front。");
-C("inversion-effects","⚠️","What are effects of flying through an inversion?","Wind shear, turbulence, density change affecting performance, and poor visibility below.","wind shear、乱流、performance 變。");
+C("inversion-effects","⚠️","What are effects of flying through an inversion?","Wind shear, turbulence, density change affecting performance, and poor visibility below.","wind shear、turbulence、performance 變。");
 C("humidity","💦","Define dewpoint.","The temperature to which air must be cooled at constant pressure to become saturated.","冷到飽和嘅temperature。");
 C("humidity","📈","What happens to RH as air cools?","Relative humidity increases, reaching 100% at the dewpoint.","降溫 RH 升。");
 C("pressure-sys","🗺️","What do close isobars indicate?","A steep pressure gradient and therefore stronger wind.","風強。");
@@ -154,7 +154,7 @@ C("cloudbase","🧮","Surface T 17, Td 12. Estimate cloud base.","Spread 5°C ÷
 C("cloudbase","🧮","T 28, Td 18: cloud base?","10 ÷ 2.5 × 1000 = 4,000 ft AGL.","10/2.5。");
 C("cloud-form","☁️","Name four cloud-forming lifting mechanisms.","Convection, orographic lifting, frontal/widespread ascent and convergence.","四種 lifting。");
 C("orographic","🏔️","What is a lenticular cloud?","A lens-shaped, almost stationary cloud at mountain wave crests; indicates strong turbulence.","山波標記。");
-C("cloud-types","☁️","Cloud height groups?","High above 20,000 ft, middle 7,500–20,000 ft, low below 7,500 ft.","高中低。");
+C("cloud-types","☁️","Cloud height groups?","WMO temperate values: low, surface to 6,500 ft; middle, 6,500 to 23,000 ft; high, 16,500 to 45,000 ft. The bands overlap and vary with latitude.","高中低。");
 C("cloud-types","🌩️","Difference between cumuliform and stratiform?","Cumuliform are heaped from unstable air; stratiform are layered from stable air.","堆狀 vs 層狀。");
 C("cloud-amount","🧮","Convert oktas to METAR terms.","FEW 1–2, SCT 3–4, BKN 5–7, OVC 8 oktas.","oktas 對應。");
 C("airmass","🌎","What does mT mean?","Maritime tropical: warm and moist air mass.","暖濕。");
@@ -173,13 +173,13 @@ C("ts-life","⏱️","Describe the three stages of a thunderstorm.","Cumulus: up
 C("ts-life","🌧️","What indicates mature stage?","Rain starting to fall from the cloud base and first lightning.","開始落雨。");
 C("ts-types","🌪️","Types of thunderstorm?","Single cell, multicell and supercell.","三類。");
 C("ts-types","📏","What is a line squall?","A non-frontal band of active thunderstorms, often ahead of a cold front.","thunderstorm線。");
-C("ts-hazards","⚠️","List thunderstorm hazards.","Wind shear, severe turbulence, severe icing, hail, lightning, low visibility and precipitation static.","thunderstorm危險。");
+C("ts-hazards","⚠️","List thunderstorm hazards.","Wind shear, severe turbulence, severe icing, hail, lightning, low visibility and precipitation static.","Thunderstorm hazards。");
 C("ts-avoid","📡","How far to avoid a thunderstorm?","At least 10 nm, and 20 nm or more for severe storms.","10–20 nm。");
-C("microburst","⬇️","What is a microburst?","A localized strong downdraft not exceeding 4 km that spreads outward at ground, causing sudden headwind-to-tailwind shear.","局部下衝airflow。");
+C("microburst","⬇️","What is a microburst?","A localized strong downdraft not exceeding 4 km that spreads outward at ground, causing sudden headwind-to-tailwind shear.","局部強 downdraft。");
 C("microburst","✈️","What happens to an aircraft penetrating a microburst?","IAS rises first from headwind, then drops with downdraught and tailwind, risking descent and stall.","先升後急降。");
 C("vis","👁️","Define fog, mist and haze.","Fog: vis <1000 m water droplets; mist: 1000–5000 m; haze: solid particles reducing vis below 5000 m.","霧、薄霧、霾。");
 C("fog-rad","🌫️","Conditions for radiation fog?","Clear night, light wind 2–8 kt, small T−Td spread, over land.","晴夜微風。");
-C("fog-rad","🌅","How does radiation fog clear?","By surface heating after sunrise or wind above about 10 kt; not under overcast or rain.","日出消散。");
+C("fog-rad","🌅","How does radiation fog clear?","By surface heating after sunrise, or by stronger wind (above about 10 kt), which may lift it into low stratus. Overcast above slows the clearing.","日出消散。");
 C("fog-adv","🌊","How does advection fog form?","Warm moist air moving over a colder surface, with wind up to about 15 kt.","暖濕空氣過冷面。");
 C("fog-other","🏔️","What is orographic fog?","Moist air forced up a slope cools to its dewpoint; visibility often below 200 m.","上坡霧。");
 C("fog-other","❄️","What is freezing fog?","Fog of supercooled droplets that freeze on contact; ice fog consists of ice crystals.","過冷水滴霧。");
@@ -194,11 +194,11 @@ C("freezing-rain","🌧️","What do ice pellets indicate?","Rain falling throug
 C("frost","🧊","Why remove frost before takeoff?","Frost disrupts airflow, causing early separation and loss of lift.","霜令lift降。");
 C("icing-haz","⚠️","Effects of icing?","More weight, less lift, more drag, higher stall speed, blocked pitot/static and CG shift.","icing 影響。");
 C("icing-prot","🛡️","Anti-ice vs de-ice?","Anti-ice prevents formation; de-ice removes ice already formed.","預防 vs 除冰。");
-C("turb","🌪️","Define turbulence.","Variations in wind that disturb attitude but do not significantly change flight path.","乱流定義。");
+C("turb","🌪️","Define turbulence.","Variations in wind that disturb attitude but do not significantly change flight path.","turbulence定義。");
 C("windshear","📉","Define severe wind shear.","Sudden wind change causing IAS change >15 kt or vertical speed change >500 fpm.","15 kt/500 fpm。");
 C("hk-windshear","🇭🇰","Why is windshear a concern at VHHH?","Terrain around Lantau and convective storms cause shear; reports include WS advisories (check).","地形wind shear。",true);
 C("mountain-wave","⛰️","Conditions for mountain waves?","Wind ≥25 kt across a range with stable layer above; lenticular and rotor clouds appear.","強風＋穩定層。");
-C("cat","🌌","What is CAT?","High-altitude turbulence without cloud, associated with jet streams; shear >6 kt per 1000 ft.","晴空乱流。");
+C("cat","🌌","What is CAT?","High-altitude turbulence without cloud, associated with jet streams; shear >6 kt per 1000 ft.","Clear air turbulence。");
 C("jet","🌀","Define a jet stream.","A narrow band of strong wind near the tropopause, over 60 kt (FAA says 50 kt).","tropopause 強風。",true);
 C("jet","🧭","Where are jet streams located?","At the tropopause where there is a large horizontal temperature gradient; strongest in winter.","溫差大處。");
 C("jet-types","⚡","Name the jet streams.","Polar jet, subtropical jet and equatorial jet; the equatorial jet is easterly.","三個 jet。");

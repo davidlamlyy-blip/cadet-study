@@ -10,5 +10,7 @@
     "node",
     "server.js",
     "8766"
-  ]
+  ],
+  "path_extra": "/opt/homebrew/bin:/usr/local/bin",
+  "public_desc": "Flash card、Learn、地圖、動畫、測驗"
 }

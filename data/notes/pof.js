@@ -8,7 +8,7 @@ notes:`## 1. 四個力 (The four forces)
 - **Lift**：垂直於 relative wind；**Weight**：指向地心；**Thrust**：向前；**Drag**：平行於 relative wind，向後。
 - level flight、speed唔變 (steady level flight)：**Lift = Weight**，同時 **Thrust = Drag**。兩對力各自平衡。
 - Lift **唔一定垂直向上**：climb或turn時 lift 會傾斜，所以之後先有 load factor 呢個概念。
-![圖 5-1 概念：Angle of attack 喺唔同speed下嘅變化（FAA PHAK Fig 5-3）](img/phak/aoa-speeds.png)
+![圖 5-1 概念：Angle of attack 喺唔同 speed 下嘅變化（FAA PHAK Fig 5-3）](img/phak/aoa-speeds.png)
 
 ## 2. lift點產生：兩個角度，講同一件事
 - **pressure角度 (Bernoulli)**：wing上面airflow較快 → static pressure (static pressure) 較低；下面pressure相對高。**pressure差 × 面積 = lift**，大約三分之二lift係上翼面「抽」出嚟。
@@ -124,7 +124,7 @@ mcq:[
 {q:"A wing stalls when:",o:{A:"The airspeed falls below the green arc",B:"The critical angle of attack is exceeded",C:"The engine power is reduced",D:"The aircraft is above a certain altitude"},a:"B",why:"Stall is defined by AoA. Speed is only an indirect indicator.",zh:"Stall 由 AoA 決定，speed只係間接指標。"},
 {q:"Which statement about the critical angle of attack is correct?",o:{A:"It increases with aircraft weight",B:"It is lower at high altitude",C:"It is basically fixed for a given wing and configuration",D:"It depends on engine power"},a:"C",why:"Weight and altitude change the stall speed, not the critical AoA.",zh:"weight同altitude改變嘅係 stall speed。"},
 {q:"What is the FIRST action in a stall recovery?",o:{A:"Apply full power",B:"Reduce the angle of attack",C:"Level the wings with aileron",D:"Raise the flaps"},a:"B",why:"The cause is excess AoA, so reduce it first, then add power.",zh:"成因係 AoA 太大，所以先減 AoA。"},
-{q:"Which change DECREASES the stall speed?",o:{A:"Increasing weight",B:"Ice on the wing",C:"Extending flaps",D:"Entering a steep turn"},a:"C",why:"Flaps increase lift at low speed. The others raise the stall speed.",zh:"放 flaps 令 stall speeddescent。"},
+{q:"Which change DECREASES the stall speed?",o:{A:"Increasing weight",B:"Ice on the wing",C:"Extending flaps",D:"Entering a steep turn"},a:"C",why:"Flaps increase lift at low speed. The others raise the stall speed.",zh:"放 flaps 令 stall speed 下降。"},
 {q:"In a level 60° bank turn (load factor 2), the stall speed is about:",o:{A:"The same as level flight",B:"1.4 × level stall speed",C:"2 × level stall speed",D:"0.7 × level stall speed"},a:"B",why:"Vs × √n = Vs × √2 ≈ 1.41.",zh:"√2 ≈ 1.41。"},
 {q:"Which is NOT a normal stall warning sign?",o:{A:"Stall warning horn",B:"Buffet",C:"Increasing control effectiveness",D:"Nose drop"},a:"C",why:"Control effectiveness decreases as the wing approaches the stall.",zh:"接近 stall 時操縱反而變軟。"},
 {q:"On base-to-final you tighten a turn and pull back; the horn sounds and a wing starts to drop. Best action?",o:{A:"Pull back more to stop the descent",B:"Aileron against the dropping wing, keep the back pressure",C:"Lower the nose, add power, use rudder to stay balanced",D:"Reduce power to idle"},a:"C",why:"Reduce AoA first. Aileron on a stalled wing can aggravate the drop.",zh:"先減 AoA，用 rudder 而唔係 aileron。"},

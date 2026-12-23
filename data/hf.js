@@ -114,7 +114,7 @@ topics:[
 T("hf",G1,"Human Factors","研究人同系統點配合；補足 technical skills 嘅個人／社交技能。",["約 70–80% accidents 同 human performance 有關 (CASA)","AC 61-08 寫約 75%","Aim：optimise 人、活動、設備關係","唔止負面：人亦識 adapt、解難"],["shell","crm","airmanship","history"],"CASA HF b1 p4; AC 61-08 §2"),
 T("history",G1,"Why HF Matters","大型事故多數係 human performance 問題，唔係單純機件。",["Tenerife 1977：583 死，miscommunication","Eastern 401 (1972)：專注壞燈膽，101 死","US-Bangla 2018 Kathmandu：49 死","relatively few accidents purely technical"],["hf","commfail","authgrad"],"CASA HF b1 p4"),
 T("shell",G1,"SHEL(L) Model","Software、Hardware、Environment、Liveware×2；配合唔到就出事。",["L–L：crew／handover 溝通","L–S：違規、SOP 唔清","L–H：設計差（掣太近）","SCHEL(L)O 加 culture＋organisation","Edwards 1972；第二個 L 1975"],["hf","sms_lockhart","design"],"CASA HF b1 p11; SMS b6"),
-T("crm",G1,"CRM = NTS","1970s 高事故率後出現；用晒所有 resources 減 error。",["CRM 同 NTS 係同一樣嘢","Leadership、SA、comm、DM、SOP","Stress／fatigue 管理、teamwork","Single pilot：pax、ATC 都係 resource"],["nts_map","team","singlecrm"],"Pilot in Command-NTS s3-4; CASA b5"),
+T("crm",G1,"CRM & NTS","1970s 高事故率後出現；用晒所有 resources 減 error。",["NTS＝CRM 用到嘅個人技能，好相近","Leadership、SA、comm、DM、SOP","Stress／fatigue 管理、teamwork","Single pilot：pax、ATC 都係 resource"],["nts_map","team","singlecrm"],"Pilot in Command-NTS s3-4; CASA b5"),
 T("nts_map",G1,"NTS Elements (Part 61 MOS)","CASA 嘅 NTS 單元：1.1–1.5 + 2.1–2.3 (TEM)。",["1.1 Lookout；1.2 Situation awareness","1.3 Assess situations & decide","1.4 Priorities & task management","1.5 Communications & interpersonal","2.1 Threats；2.2 Errors；2.3 UAS"],["lookout","sa","dm","workload","commproc","tem"],"Pilot in Command-NTS s4-9; AC 61-08 §2.2"),
 T("airmanship",G1,"Airmanship","consistent good judgement＋skills 達成 flight objectives (ICAO)。",["NTS 令 airmanship 可以量度","Behavioural markers＝可觀察行為","例：nav 時一直揀 forced landing area","Kern：要有 flight discipline"],["nts_map","hf"],"AC 61-08 §1.2, §2.1"),
 T("pic",G1,"Pilot in Command","你係 PIC：識規則、做足準備、安全操作、做報告。",["Rules／procedures／regs","W&B、fuel、performance、maintenance release","Manage passengers","Report damage／incident；after-flight admin"],["crm","leader","kas"],"Pilot in Command-NTS s2"),
@@ -182,7 +182,7 @@ T("stress",G6,"Stress","Acute 或 chronic；adrenaline／cortisol 提高 HR、BP
 T("arousal",G6,"Stress–Performance Curve","倒 U：太少會悶，適中最好，過多就 panic／burnout。",["No stress：lethargic","Optimum：focused、motivated","Overload：panic、anger","Prolonged：burnout","Yerkes-Dodson 一類曲線"],["stress","amygdala","tunnel"],"CASA b3 p9 fig"),
 T("stresscope",G6,"Coping with Stress","準備→ 預見→ 計劃→ 溝通→ 用 resources→ CRM→ 時間管理。",["Preparation & practice 減 stress","Anticipate & plan","Share tasks；ask for help","Avoid alcohol 作 coping","Mindfulness／運動／睡眠"],["stress","crm","i_stress"],"CASA b3 p10-13"),
 T("amygdala",G6,"Amygdala Hijack","Amygdala 快過 PFC，引致 freeze、tunnel vision。",["Goleman 提出","Thalamus → Amygdala（跳過邏輯）","Cortisol／adrenaline、淺呼吸","Fix：stabilise、box breathing、verbalise 情緒"],["arousal","tunnel","i_stress"],"ENZO Amygdala Hijack docx"),
-T("hypoxia",G6,"Hypoxia","腦部缺氧；altitude越高越易，自己可能唔察覺。",["Hypoxic：氧分壓低；Anaemic／CO 亦類似","約 10,000 ft 以上 mental／vision 變差","症狀：dizzy、tingling、判斷力差","吸煙＝+4,000–5,000 ft 效果","捐血後 2–3 日唔好飛"],["tuc","hyperv","co"],"BAK ch8 p278; ATP Test Prep"),
+T("hypoxia",G6,"Hypoxia","身體 tissues（尤其 brain）唔夠 oxygen；altitude越高越易，自己可能唔察覺。",["Hypoxic：氧分壓低；Anaemic／CO 亦類似","約 10,000 ft 以上 mental／vision 變差","症狀：dizzy、tingling、判斷力差","吸煙＝+4,000–5,000 ft 效果","捐血後停飛幾耐：跟所屬 CAA 規定"],["tuc","hyperv","co"],"BAK ch8 p278; ATP Test Prep"),
 T("tuc",G6,"Time of Useful Consciousness","突然失氧後仲有用嘅時間；越高越短。",["又叫 effective performance time (EPT)","18,000 ft 約 20–30 min","30,000 ft 約 1 min 級數","40,000 ft 約十幾秒","表 OCR 唔清；數值係參考"],["hypoxia"],"BAK ch8 Table 8-1",true),
 T("hyperv",G6,"Hyperventilation","過度呼吸沖走 CO2；症狀似 hypoxia 但 recovery 快。",["由焦慮引起；自我強化","手腳、唇麻痺","慢呼吸／講嘢／袋呼吸","冇好轉就當 hypoxia"],["hypoxia","stress"],"BAK ch8 p280; ATP"),
 T("co",G6,"Carbon Monoxide","無色無味；hb 結合 CO 多過 O2。",["來源：exhaust leak、cabin heat、煙","頭痛、dizzy、judgement 差","Cherry red 皮膚（晚期）","行動：關暖氣、通風、盡快landing","Detector 有 expiry"],["hypoxia"],"BAK ch8 p281"),
@@ -314,7 +314,7 @@ cards:X.concat([
 {e:"💡",q:"What was the lesson of Eastern 401 (1972)?",a:"The crew fixated on a faulty bulb and nobody monitored the aircraft; fixation and task prioritisation matter.",zh:"Fixation，冇人飛機。",topic:"hf.history",st:"ok"},
 {e:"🧩",q:"What does SHEL(L) stand for?",a:"Software, Hardware, Environment, Liveware (individual), Liveware (others).",zh:"人喺系統中心。",topic:"hf.shell",st:"ok"},
 {e:"⚠️",q:"Give a liveware–liveware mismatch example.",a:"Communication breakdown between pilots, or at a handover.",zh:"L–L。",topic:"hf.shell",st:"ok"},
-{e:"👥",q:"What is CRM?",a:"The effective use of all available resources — people, equipment, information — to achieve safe, efficient flight and reduce error.",zh:"CRM = NTS。",topic:"hf.crm",st:"ok"},
+{e:"👥",q:"What is CRM?",a:"The effective use of all available resources — people, equipment, information — to achieve safe, efficient flight and reduce error.",zh:"用晒人、器材、資訊。",topic:"hf.crm",st:"ok"},
 {e:"📅",q:"Why did CRM begin?",a:"It followed the high accident rate in the 1970s, with many accidents traced to human factors.",zh:"1970s 事故率高。",topic:"hf.crm",st:"ok"},
 {e:"🔢",q:"List the NTS elements in Part 61 MOS Schedule 2.",a:"1.1 lookout, 1.2 situation awareness, 1.3 decisions, 1.4 priorities and tasks, 1.5 communications, 2.1-2.3 threats, errors, UAS.",zh:"CASA 結構。",topic:"hf.nts_map",st:"ok"},
 {e:"🎯",q:"What is airmanship?",a:"The consistent use of good judgement and well-developed skills to accomplish flight objectives (ICAO).",zh:"NTS 令佢可量度。",topic:"hf.airmanship",st:"ok"},
@@ -391,7 +391,7 @@ cards:X.concat([
 {e:"🧘",q:"How can pilots cope with stress?",a:"Prepare, anticipate, plan, communicate, use resources, share tasks and manage time.",zh:"CASA 7 步。",topic:"hf.stresscope",st:"ok"},
 {e:"🧠",q:"What is an amygdala hijack?",a:"An instant emotional reaction bypassing the prefrontal cortex, causing freezing and tunnel vision.",zh:"Goleman。",topic:"hf.amygdala",st:"ok"},
 {e:"🌬️",q:"How do you recover from an amygdala hijack?",a:"Stabilise the situation, use box breathing and verbalise the feeling.",zh:"Reset。",topic:"hf.amygdala",st:"ok"},
-{e:"🫁",q:"What is hypoxia?",a:"Insufficient oxygen reaching the brain, commonly due to low partial pressure at altitude.",zh:"可能唔知。",topic:"hf.hypoxia",st:"ok"},
+{e:"🫁",q:"What is hypoxia?",a:"Insufficient oxygen reaching the body tissues, especially the brain, commonly due to low oxygen partial pressure at altitude.",zh:"可能唔知。",topic:"hf.hypoxia",st:"ok"},
 {e:"⏱️",q:"What is time of useful consciousness?",a:"The time after oxygen loss during which you can still act effectively; it shortens with altitude.",zh:"又叫 EPT。",topic:"hf.tuc",st:"ok"},
 {e:"🚬",q:"Why is smoking relevant to hypoxia?",a:"Carbon monoxide in the blood acts like adding 4,000–5,000 ft to cabin altitude.",zh:"BAK。",topic:"hf.hypoxia",st:"ok"},
 {e:"😮‍💨",q:"Hyperventilation or hypoxia?",a:"Slow your breathing; if recovery is quick it was hyperventilation, otherwise assume hypoxia.",zh:"分辨。",topic:"hf.hyperv",st:"ok"},
@@ -581,7 +581,7 @@ anims:[
   H.el("line",{x1:60,y1:140,x2:660,y2:140,stroke:"#475569"},svg);
   const act=H.el("polyline",{fill:"none",stroke:"#22d3ee","stroke-width":3},svg),sen=H.el("polyline",{fill:"none",stroke:"#f87171","stroke-width":3},svg);
   const mk=H.el("line",{y1:30,y2:250,stroke:"#fff","stroke-width":1.5},svg);
-  const l1=H.el("text",{x:70,y:34,fill:"#67e8f9","font-size":12},svg);l1.textContent="真實 roll／turnspeed";
+  const l1=H.el("text",{x:70,y:34,fill:"#67e8f9","font-size":12},svg);l1.textContent="真實 roll／turn rate";
   const l2=H.el("text",{x:70,y:50,fill:"#fca5a5","font-size":12},svg);l2.textContent="內耳感覺";
   const msg=H.el("text",{x:350,y:268,"text-anchor":"middle",fill:"#fde047","font-size":13},svg);
   let D=25,t=0;const tau=8;
