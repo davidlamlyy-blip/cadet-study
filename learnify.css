@@ -68,3 +68,12 @@ button.b.g{background:transparent!important;color:var(--ink)!important;border:1p
 .tier{flex:none;font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px;border:1px solid var(--ink)}
 .tier.i1{background:var(--orange);color:#fff;border-color:var(--orange)}.tier.i2{background:transparent;color:var(--ink)}.tier.i3{border-color:var(--line);color:var(--mute)}
 .stb .sti{width:14px;height:14px;border-width:1.5px;vertical-align:-2px}
+
+/* ---------- 動態 ---------- */
+@keyframes vin{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.view.on,#tst{animation:vin .16s ease-out}
+#cardArea .empty,#mfb>div,.done-screen{animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+.b,.opt,.tab,#rail button{transition:transform .1s ease-out,background-color .15s,border-color .15s}
+.b:active:not(:disabled),.opt:active,.tab:active,#rail button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

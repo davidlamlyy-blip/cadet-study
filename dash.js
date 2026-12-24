@@ -86,7 +86,7 @@ window.rvText=rvText;window.missUpd=missUpd;
 function startTest(id,opt){opt=opt||{};const pl=plan(),test=opt.test||pl.tests.find(t=>t.id===id);if(!test)return;const pool=opt.pool||buildPool(test,opt);
   if(!opt.test&&pool.length<8){modal(`<h3>未夠內容</h3><div class="small">呢個測驗要最少 8 題；你而家只有 ${pool.length} 題。去「📝 筆記」睇多幾章，撳「標記已睇」，嗰章先會入測驗。</div><div class="acts"><button class="b" id="tgo">去學習</button><button class="b g" id="tcl">關閉</button></div>`);$("#tgo").onclick=()=>{closeModal();show("learn")};$("#tcl").onclick=closeModal;return}
   const ans=pool.map(()=>null),topics=new Set();pool.forEach(it=>itemTopics(it).forEach(t=>topics.add(t)));
-  let i=0;const ov=document.createElement("div");ov.id="tst";document.body.appendChild(ov);document.body.style.overflow="hidden";
+  let i=0,shown=-1;const ov=document.createElement("div");ov.id="tst";document.body.appendChild(ov);document.body.style.overflow="hidden";
   const end=()=>{ov.remove();document.body.style.overflow="";show(view)};
   const lab=k=>"ABCD"[k];
   /* ---- 作答階段：唔即時顯示對錯，最後先一次過核對 ---- */
@@ -98,7 +98,8 @@ function startTest(id,opt){opt=opt||{};const pl=plan(),test=opt.test||pl.tests.f
     else if(it.t==="cmc"){body=`<div class="tq">${esc(it.c.q)}</div>`+it.opts.map((o,k)=>`<button class="opt ${ans[i]===k?"sel":""}" data-i="${k}">${lab(k)}. ${esc(o)}</button>`).join("")}
     else if(it.t==="say"){const open=it.open||ans[i]!==null;body=`<div class="tq">${esc(it.c.q)}</div><div class="small" style="margin-bottom:6px">冇選項：用英文講出嚟，或者打低，再對答案</div><textarea id="tsay" class="tin" rows="3" placeholder="Say it aloud, or type…">${esc(it.txt||"")}</textarea>`+(open?`<div class="tans"><b>${esc(it.c.a)}</b>${it.c.zh?`<div class="small">💡 ${esc(it.c.zh)}</div>`:""}</div><button class="opt ${ans[i]===true?"sel":""}" data-say="1">✅ 重點講到</button><button class="opt ${ans[i]===false?"sel":""}" data-say="0">❌ 漏咗或者講錯</button>`:`<button class="b" id="tshow">對答案</button>`)}
     else{body=`<div class="tq">${esc(it.c.q)}</div><div class="small" style="margin-bottom:6px">短答題：用英文寫出重點（最後會按關鍵字核對）</div><textarea id="tin" class="tin" rows="3" placeholder="Type your answer…">${esc(ans[i]||"")}</textarea>`}
-    ov.innerHTML=`<div class="tbox">${hd}${body}${nav}</div>`;
+    ov.innerHTML=`<div class="tbox">${hd}<div class="tstep">${body}</div>${nav}</div>`;
+    if(shown!==i){const d=i<shown?-16:16;motion(ov.querySelector(".tstep"),[{opacity:0,transform:`translateX(${d}px)`},{opacity:1,transform:"none"}],180);motion(ov.querySelector(".tbar i"),[{width:Math.max(0,shown)/pool.length*100+"%"},{width:i/pool.length*100+"%"}],250);shown=i}
     ov.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[i]=it.t==="mcq"?b.dataset.k:+b.dataset.i;ov.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
     ov.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{ans[i]=b.dataset.say==="1";i++;step()});
     const ts=$("#tsay");if(ts)ts.oninput=()=>{it.txt=ts.value};const sw=$("#tshow");if(sw)sw.onclick=()=>{it.open=true;step()};

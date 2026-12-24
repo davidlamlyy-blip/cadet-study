@@ -348,7 +348,9 @@ function draw(anim,keep){
   area.innerHTML=`<div class="scene"><div class="swipe" id="sw"><div class="flip" id="fl">
    <div class="face" style="background:${S.color}"><span class="tag">${esc(S.name)}${again}</span>${crumb?`<div class="crumb">${esc(crumb)}</div>`:""}<div class="em">${cur.e||"✈️"}</div><div class="q">${esc(cur.q)}</div><span class="tip">撳一下／空白鍵翻面</span></div>
    <div class="face back"><span class="tag">Answer${cur.st==="check"?" (to verify)":""}</span>${crumb?`<div class="crumb">${esc(S.name)} · ${esc(crumb)}</div>`:""}<div class="a">${esc(cur.a)}</div>${cur.zh?`<div class="zh">💡 ${esc(cur.zh)}</div>`:""}${cur.st==="check"?whyHTML(cur.topic,true):""}</div></div></div></div>`;
-  if(anim){$("#sw").animate([{opacity:0,transform:"translateX(40px)"},{opacity:1,transform:"none"}],{duration:200})}}
+  if(anim)motion($("#sw"),[{opacity:0,transform:"translateY(10px) scale(.96)"},{opacity:1,transform:"none"}],180)}
+/* JS 動畫一律經呢度，先會跟「減少動態效果」設定 */
+function motion(el,k,ms){if(el&&!matchMedia("(prefers-reduced-motion:reduce)").matches)el.animate(k,{duration:ms,easing:"cubic-bezier(.2,.8,.2,1)"})}
 function flip(){const f=$("#fl");if(f){flipped=!flipped;f.classList.toggle("f",flipped)}}
 const undoStack=[];let busyUntil=0;
 const cl=o=>o?JSON.parse(JSON.stringify(o)):undefined;
@@ -360,16 +362,17 @@ function undoCard(){if(Date.now()<busyUntil){setTimeout(undoCard,busyUntil-Date.
   if(cur)queue.unshift(cur);queue.unshift(e.c);cur=null;next(false);renderSide()}
 function answer(g){if(typeof g==="boolean")g=g?1:0;if(!cur||view!=="cards")return;const c=cur;pushUndo({t:"ans",c,s:cl(srs[c._k]),st:store[c._k],dn:daily.n,dok:daily.ok,again:g===0});const nw=isNew(c),d=day0();grade(c,g);if(nw)srs[c._k].cn=d;if(g>0)srs[c._k].cd=d;daily.n++;if(g>0)daily.ok++;save();
   c._again=g===0;if(g===0){const at=Math.min(3,queue.length);queue.splice(at,0,c)} // Again：幾張之後再出
-  const ok=g>0,sw=$("#sw");sw.classList.remove("drag");sw.style.transform=`translateX(${ok?130:-130}%) rotate(${ok?12:-12}deg)`;sw.style.opacity=0;cur=null;busyUntil=Date.now()+300;
-  setTimeout(()=>{next(!queue.length);renderSide()},260)}
+  const ok=g>0,sw=$("#sw");sw.classList.remove("drag");sw.classList.add(ok?"ok":"no");sw.style.transform=`translateX(${ok?130:-130}%) rotate(${ok?12:-12}deg)`;sw.style.opacity=0;cur=null;busyUntil=Date.now()+230;
+  setTimeout(()=>{next(!queue.length);renderSide()},200)}
 function skipCard(){if(!cur||view!=="cards")return;const c=cur;pushUndo({t:"skip",c});V2.skip=V2.skip||{};V2.skip[c._k]=Date.now();v2save();Cadet._v++;_M=null;queue=queue.filter(x=>x!==c);
   const sw=$("#sw");sw.classList.remove("drag");sw.style.transform="translateY(-120%)";sw.style.opacity=0;cur=null;busyUntil=Date.now()+260;setTimeout(()=>{next(!queue.length);renderSide()},220)}
 $("#skipc").onclick=skipCard;$("#undoc").onclick=undoCard;$("#know").onclick=()=>answer(1);$("#easy").onclick=()=>answer(2);$("#again").onclick=()=>answer(0);
 (function(){const area=$("#cardArea");let sx=null,dx=0,sw=null,t0=0,sy=0,dy=0;
   area.addEventListener("pointerdown",e=>{if(!cur||e.target.closest("button"))return;sw=$("#sw");sx=e.clientX;sy=e.clientY;dx=0;dy=0;t0=Date.now();sw.classList.add("drag")});
   window.addEventListener("pointermove",e=>{if(sx===null||!sw)return;dx=e.clientX-sx;dy=e.clientY-sy;sw.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`;sw.classList.toggle("ok",dx>60);sw.classList.toggle("no",dx<-60)});
-  const end=()=>{if(sx===null)return;const s=sw;sx=null;if(!s)return;s.classList.remove("drag","ok","no");s.style.transform="";
-    const dt=Date.now()-t0;if(Math.abs(dx)>90)answer(dx>0?1:0);else if(Math.abs(dx)<10&&Math.abs(dy)<10&&dt<350)flip();dx=0};
+  const end=e=>{if(sx===null)return;const s=sw;sx=null;if(!s)return;s.classList.remove("drag","ok","no");s.style.transform="";
+    const dt=Date.now()-t0;if(e.type==="pointercancel"){dx=0;return} // 系統攞咗手勢去碌頁，唔可以當答題
+    if(Math.abs(dx)>90)answer(dx>0?1:0);else if(Math.abs(dx)<10&&Math.abs(dy)<10&&dt<350)flip();dx=0};
   window.addEventListener("pointerup",end);window.addEventListener("pointercancel",end)})();
 document.addEventListener("keydown",e=>{
   if(document.querySelector("#lesson.on"))return;

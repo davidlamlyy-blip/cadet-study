@@ -103,9 +103,9 @@ svg.sim{width:100%;height:auto;background:#0b1224;border-radius:12px;display:blo
 .bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
 .stats{text-align:center}
 .scene{perspective:1000px;width:min(560px,100%);margin:10px auto 0;touch-action:pan-y;user-select:none}
-.swipe{transition:transform .3s,opacity .3s;position:relative}
+.swipe{transition:transform .2s ease-out,opacity .2s ease-out;position:relative}
 .swipe.drag{transition:none}
-.flip{display:grid;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;min-height:300px}
+.flip{display:grid;transition:transform .32s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer;min-height:300px}
 .flip.f{transform:rotateY(180deg)}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 22px 34px;text-align:center;color:#0f172a}
 .face.back{transform:rotateY(180deg);background:#e2e8f0}
