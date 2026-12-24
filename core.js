@@ -27,7 +27,7 @@ function hFor(box){const h=Object.create(H);h.loop=fn=>loops.push({fn,box});retu
 let store={},daily={d:"",n:0,ok:0};
 try{store=JSON.parse(localStorage.getItem("cadetCards")||"{}")}catch(e){}
 try{daily=JSON.parse(localStorage.getItem("cadetDaily")||"null")||daily}catch(e){}
-const today=()=>new Date().toISOString().slice(0,10);
+const day0=()=>new Date().setHours(0,0,0,0),today=()=>new Date().toLocaleDateString("en-CA");
 if(daily.d!==today())daily={d:today(),n:0,ok:0};
 /* 間隔重複（Leitner box）：b＝熟悉度 0–6，due＝下次出現時間 */
 let srs={};try{srs=JSON.parse(localStorage.getItem("cadetSRS")||"{}")}catch(e){}
@@ -35,7 +35,7 @@ const SRS_DAYS=[0,1,3,7,14,30,60];
 function grade(c,g){ // g: 0 Again／1 Good／2 Easy
   const o=srs[c._k]||{b:-1,n:0,l:0};
   if(g===0){o.b=0;o.l++;o.due=Date.now()}
-  else{o.b=o.b<0?(g===2?3:1):Math.min(6,o.b+g);o.due=Date.now()+SRS_DAYS[o.b]*864e5}
+  else{o.b=o.b<0?(g===2?3:1):Math.min(6,o.b+g);o.due=day0()+SRS_DAYS[o.b]*864e5} // 由當日零時計，下次開工幾點都出到
   o.n++;o.t=Date.now();srs[c._k]=o;store[c._k]=o.b>=3?"k":"a";save()}
 const isDue=c=>{const o=srs[c._k];return !o||o.due<=Date.now()};
 const isNew=c=>!srs[c._k];

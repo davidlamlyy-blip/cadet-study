@@ -289,14 +289,27 @@ let deck="all",topicF=null,queue=[],cur=null,forced=null,flipped=false;
 const only=()=>$("#onlyUnk").checked;
 const learnedOnly=()=>$("#onlyLearned").checked;
 const learnedSet=()=>typeof learnedTopics==="function"?learnedTopics():new Set();
-function pool(){const L=learnedOnly()?learnedSet():null;return model().cards.filter(c=>(deck==="all"||c._s===deck)&&(!topicF||c.topic===topicF)&&c.st!=="todo"&&(!L||(c.topic&&L.has(c.topic)))&&(!c.topic||impOf(c.topic)<=IMPLV()||(Cadet.subjects[c._s]||{}).optional))}
+function pool(d=deck,tf=topicF,lo=learnedOnly()){const L=lo?learnedSet():null;return model().cards.filter(c=>(d==="all"||c._s===d)&&(!tf||c.topic===tf)&&c.st!=="todo"&&(!L||(c.topic&&L.has(c.topic)))&&(!c.topic||impOf(c.topic)<=IMPLV()||(Cadet.subjects[c._s]||{}).optional))}
+/* 每日一輪：到期（熟悉度低先）→ Must 新 card → 其他新 card。srs.cd＝當日答啱、srs.cn＝當日第一次見，跟 srs 同步，所以電話同電腦共用上限 */
+const DAY={cap:20,nw:10,we:2,pause:40};let extra={d:0,n:0};
+const isDaily=()=>deck==="all"&&!topicF&&only();
+const shufC=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const byDue=(a,b)=>(srs[a._k].b-srs[b._k].b)||(srs[a._k].due-srs[b._k].due);
+function mixCh(L){const a=shufC(L),o=[],g=c=>{const f=c.topic&&Cadet.topic(c.topic);return c._s+(f?gname(f.t):"")};while(a.length){const p=o.length?g(o[o.length-1]):"",i=a.findIndex(c=>g(c)!==p);o.push(a.splice(i<0?0:i,1)[0])}return o}
+function dailyCards(lo=true){const p=pool("all",null,lo),d=day0(),x=extra.d===d?extra.n:0,m=[0,6].includes(new Date().getDay())?DAY.we:1,S=Object.values(srs),done=S.filter(o=>o.cd===d).length,seen=S.filter(o=>o.cn===d).length,
+    due=p.filter(c=>!isNew(c)&&isDue(c)).sort(byDue),fresh=shufC(p.filter(isNew)).sort((a,b)=>impOf(a.topic)-impOf(b.topic)),pause=due.length>DAY.pause,left=Math.max(0,DAY.cap*m+x-done),
+    D=due.slice(0,left),F=pause?[]:fresh.slice(0,Math.max(0,Math.min(DAY.nw*m+x-seen,left-D.length)));
+  return{list:mixCh(D).concat(mixCh(F)),due:D.length,nw:F.length,done,pause,more:due.length>D.length||(!pause&&fresh.length>F.length)}}
+function goDaily(){$("#onlyUnk").checked=$("#onlyLearned").checked=true;goDeck("all")}
+document.addEventListener("click",e=>{if(e.target.closest("[data-daily]"))goDaily()});
 function goDeck(k,t){deck=k||"all";topicF=t||null;show("cards")}
 function goCard(key){const c=model().byKey.get(key);if(!c)return;deck="all";topicF=null;forced=c;show("cards")}
 function next(rebuild){
   deckKey=deck+"|"+topicF;
   if(rebuild||!queue.length){let p=pool();
-    if(only()){ // smart review：到期（熟悉度低先）→ 新 card（每次最多 10 張）
-      const due=p.filter(c=>!isNew(c)&&isDue(c)).sort((a,b)=>(srs[a._k].b-srs[b._k].b)||(srs[a._k].due-srs[b._k].due));
+    if(isDaily())p=dailyCards(learnedOnly()).list;
+    else if(only()){ // 揀咗科目／topic 嘅 smart review：到期（熟悉度低先）→ 新 card（每次最多 10 張）
+      const due=p.filter(c=>!isNew(c)&&isDue(c)).sort(byDue);
       const nw=p.filter(isNew);for(let i=nw.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[nw[i],nw[j]]=[nw[j],nw[i]]}
       p=due.concat(nw.slice(0,10))}
     else for(let i=p.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}
@@ -325,11 +338,12 @@ $("#onlyUnk").onchange=()=>next(true);$("#onlyLearned").onchange=()=>next(true);
 function draw(anim,keep){
   renderCardHead();const P=pool(),done=P.filter(c=>store[c._k]==="k").length;
   $("#prog").style.width=(P.length?done/P.length*100:0)+"%";const dueN=P.filter(c=>!isNew(c)&&isDue(c)).length,newN=P.filter(isNew).length;$("#count").textContent=`Mastered ${done} / ${P.length} · Due ${dueN} · New ${newN}`;$("#daily").textContent=`今日練咗 ${daily.n} 張 · 識 ${daily.ok}`;$("#count").textContent+=cur?` · 今輪仲有 ${queue.length+1} 張`:"";head();renderTabs();
+  const DC=isDaily()?dailyCards(learnedOnly()):null;if(DC&&DC.done+DC.list.length)$("#daily").textContent=`今日一輪 ${DC.done} / ${DC.done+DC.list.length} 張`+(DC.pause?` · 到期多過 ${DAY.pause} 張，暫停新 card`:"");
   if(keep&&cur&&$("#sw"))return;
   const area=$("#cardArea"),btns=$("#cardBtns");
   if(!cur){btns.style.display="none";
-    area.innerHTML=P.length?`<div class="empty" style="margin-top:12px">🎉 All caught up for now. Cards come back when they are due.<br><button class="b" id="redo" style="margin-top:10px">Practise everything anyway</button></div>`:learnedOnly()?`<div class="empty" style="margin-top:12px">📚 No cards unlocked here yet.<br><span class="small">Finish a lesson in Learn first. Cards only cover topics you have learned.</span><br><button class="b" id="tolearn" style="margin-top:10px">Go to Learn</button> <button class="b g" id="showall" style="margin-top:10px">Show all cards</button></div>`:`<div class="empty" style="margin-top:12px">呢個範圍暫時未有 card 🛠️<br><span class="small">揀返其他科目，或者等資料整好。</span></div>`;
-    const r=$("#redo");if(r)r.onclick=()=>{$("#onlyUnk").checked=false;next(true)};const tl=$("#tolearn");if(tl)tl.onclick=()=>show("learn");const sa=$("#showall");if(sa)sa.onclick=()=>{$("#onlyLearned").checked=false;next(true)};return}
+    area.innerHTML=DC&&DC.done?`<div class="empty" style="margin-top:12px">✅ 今日 card 完成 · ${DC.done} 張<br><span class="small">${DC.more?"夠數就收得工。想加操先再撳。":"已解鎖嘅 card 今日全部做晒。"}</span>${DC.more?'<br><button class="b" id="more10" style="margin-top:10px">再練 10 張</button>':""}</div>`:P.length?`<div class="empty" style="margin-top:12px">🎉 All caught up for now. Cards come back when they are due.<br><button class="b" id="redo" style="margin-top:10px">Practise everything anyway</button></div>`:learnedOnly()?`<div class="empty" style="margin-top:12px">📚 No cards unlocked here yet.<br><span class="small">Finish a lesson in Learn first. Cards only cover topics you have learned.</span><br><button class="b" id="tolearn" style="margin-top:10px">Go to Learn</button> <button class="b g" id="showall" style="margin-top:10px">Show all cards</button></div>`:`<div class="empty" style="margin-top:12px">呢個範圍暫時未有 card 🛠️<br><span class="small">揀返其他科目，或者等資料整好。</span></div>`;
+    const m10=$("#more10");if(m10)m10.onclick=()=>{const d=day0();extra={d,n:(extra.d===d?extra.n:0)+10};next(true)};const r=$("#redo");if(r)r.onclick=()=>{$("#onlyUnk").checked=false;next(true)};const tl=$("#tolearn");if(tl)tl.onclick=()=>show("learn");const sa=$("#showall");if(sa)sa.onclick=()=>{$("#onlyLearned").checked=false;next(true)};return}
   btns.style.display="";const S=SUBJ(cur._s),crumb=cardCrumb(cur),again=cur._again?'<span class="again">🔁 再出</span>':"";
   area.innerHTML=`<div class="scene"><div class="swipe" id="sw"><div class="flip" id="fl">
    <div class="face" style="background:${S.color}"><span class="tag">${esc(S.name)}${again}</span>${crumb?`<div class="crumb">${esc(crumb)}</div>`:""}<div class="em">${cur.e||"✈️"}</div><div class="q">${esc(cur.q)}</div><span class="tip">撳一下／空白鍵翻面</span></div>
@@ -344,7 +358,7 @@ function undoCard(){if(Date.now()<busyUntil){setTimeout(undoCard,busyUntil-Date.
     if(e.again){const i=queue.indexOf(e.c);if(i>=0)queue.splice(i,1)}}
   else if(e.t==="skip"){if(V2.skip)delete V2.skip[e.c._k];v2save();Cadet._v++;_M=null}
   if(cur)queue.unshift(cur);queue.unshift(e.c);cur=null;next(false);renderSide()}
-function answer(g){if(typeof g==="boolean")g=g?1:0;if(!cur||view!=="cards")return;const c=cur;pushUndo({t:"ans",c,s:cl(srs[c._k]),st:store[c._k],dn:daily.n,dok:daily.ok,again:g===0});grade(c,g);daily.n++;if(g>0)daily.ok++;save();
+function answer(g){if(typeof g==="boolean")g=g?1:0;if(!cur||view!=="cards")return;const c=cur;pushUndo({t:"ans",c,s:cl(srs[c._k]),st:store[c._k],dn:daily.n,dok:daily.ok,again:g===0});const nw=isNew(c),d=day0();grade(c,g);if(nw)srs[c._k].cn=d;if(g>0)srs[c._k].cd=d;daily.n++;if(g>0)daily.ok++;save();
   c._again=g===0;if(g===0){const at=Math.min(3,queue.length);queue.splice(at,0,c)} // Again：幾張之後再出
   const ok=g>0,sw=$("#sw");sw.classList.remove("drag");sw.style.transform=`translateX(${ok?130:-130}%) rotate(${ok?12:-12}deg)`;sw.style.opacity=0;cur=null;busyUntil=Date.now()+300;
   setTimeout(()=>{next(!queue.length);renderSide()},260)}

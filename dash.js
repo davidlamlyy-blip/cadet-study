@@ -144,7 +144,7 @@ window.renderDash=function(){
   if(mi)todo.push(["🔁 錯題再出",`${Math.min(mi,10)} 條${mi>10?`（共 ${mi} 條）`:""}`,'data-rv="miss"',"開始"]);
   if(q2.length)todo.push(["📝 Full Quiz",names(q2),'data-rv="full"',"開始"]);
   if(q7.length)todo.push(["🧠 Recall Quiz",names(q7)+" · 冇選項",'data-rv="recall"',"開始"]);
-  if(due)todo.push(["🃏 到期 card",due+" 張",'data-v2go="cards"',"練習"]);
+  const DC=dailyCards();if(DC.list.length)todo.push(["🃏 今日 card",`${DC.list.length} 張（到期 ${DC.due} · 新 ${DC.nw}）`+(DC.done?` · 已做 ${DC.done}`:"")+(DC.pause?" · 到期太多，暫停新 card":""),"data-daily",DC.done?"繼續":"開始"]);
   todayT.forEach(t=>todo.push(["🏁 "+esc(t.title),`今日要考 · ${t.n} 題`,`data-tstart="${t.id}"`,"開始"]));
   const tile=(l,v,s,cls)=>`<div class="kpi ${cls||""}"><div class="kl">${l}</div><div class="kv">${v}</div><div class="ks">${s||""}</div></div>`;
   const lvRow=[1,2,3].map(l=>{const a=N.filter(x=>x.lv===l),d=a.filter(x=>x.done).length,late=pl.L[l]<today&&d<a.length;return `<div class="lvr"><b>Level ${l}</b><span class="small">截止 ${pl.L[l].slice(5)}</span><div class="lbar2"><i style="width:${a.length?d/a.length*100:0}%"></i></div><span class="small">${d}/${a.length} 關${late?' · <span class="late">落後</span>':""}</span></div>`}).join("");
@@ -153,6 +153,7 @@ window.renderDash=function(){
   <div class="panel"><div class="ph"><h3>今日要做</h3></div>
    ${todo.map(x=>`<div class="li2"><div><b>${x[0]}</b><small>${x[1]}</small></div><button class="b sm" ${x[2]}>${x[3]}</button></div>`).join("")}
    ${nextN?`<div class="li2"><div><b>📖 新 note · ${esc(nextN.t)}</b><small>${backlog>6?`有 ${backlog} 章等緊考，建議先清咗上面`:esc(SUBJ(nextN.k).name)+" · 讀完做 MC，再標記已睇"}</small></div><button class="b ${todo.length?"g":""} sm" data-note="${esc(nextN.id)}">睇</button></div>`:""}
+   ${DC.done&&!DC.list.length?`<div class="li2"><div><b>✅ 今日 card 完成</b><small>${DC.done} 張</small></div></div>`:""}
    ${!todo.length&&!nextN?'<div class="small">今日冇嘢要做 🎉</div>':""}</div>
   <div class="ph2"><h2>My courses</h2><div class="pills">${[0,1,2,3].map(l=>`<button class="tab ${dashLv===l?"on":""}" data-dlv="${l}">${l?"Level "+l:"All courses"}</button>`).join("")}</div></div>
   <div class="cgrid3">${Cadet.order.filter(k=>!SUBJ(k).optional&&(!dashLv||Cadet.groupsOf(k).some(g=>Cadet.levelOf(k,g)===dashLv))).map(k=>{const S=SUBJ(k),a=N.filter(x=>x.n.k===k&&(!dashLv||x.lv===dashLv)),d=a.filter(x=>x.done).length,lvs=[...new Set(Cadet.groupsOf(k).map(g=>Cadet.levelOf(k,g)))].sort(),next=a.find(x=>!x.done);
